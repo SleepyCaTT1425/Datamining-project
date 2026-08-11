@@ -1,44 +1,104 @@
 # Formula 1 Streamlit Dashboard
 
-Interactive dashboard backed directly by `03_Data_Warehouse/f1_dw.duckdb`.
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sleepycatt1425-datamining-project-dashboardapp.streamlit.app/)
 
-## Install
+Interactive Dashboard ที่ query ข้อมูลจาก `03_Data_Warehouse/f1_dw.duckdb` และเชื่อมทุกกราฟกับ Business Questions ที่กำหนดไว้
 
-From the project root:
+## Live App
+
+https://sleepycatt1425-datamining-project-dashboardapp.streamlit.app/
+
+## Install and Run
+
+รันจาก project root:
 
 ```powershell
 python -m pip install -r requirements.txt
-```
-
-## Run
-
-Disconnect DBeaver or any other process that currently has the DuckDB file open, then run:
-
-```powershell
 python -m streamlit run 04_Dashboard/app.py
 ```
 
-Streamlit will open the app at `http://localhost:8501`.
+Local URL: `http://localhost:8501`
 
-For deployment or testing, `F1_DW_PATH` may point the app to another DuckDB file.
+ตัวแปร `F1_DW_PATH` สามารถชี้ไปยัง DuckDB อื่นสำหรับ testing/deployment ได้
 
-## Deploy on Streamlit Community Cloud
+## Files
 
-Use these GitHub coordinates in the Deploy form:
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `app.py` | Streamlit layout, controls, KPI cards, charts และ insight rendering |
+| `dashboard_data.py` | DuckDB queries, filtering, metric calculations และ insight builders |
+| `test_dashboard_data.py` | tests สำหรับ query helpers, metrics, filters และ business logic |
 
-- Repository: `SleepyCaTT1425/Datamining-project`
-- Branch: `main`
-- Main file path: `04_Dashboard/app.py`
+## Dashboard Requirements Coverage
 
-The tracked `03_Data_Warehouse/f1_dw.duckdb` snapshot and root-level
-`requirements.txt` provide the data and Python dependencies required by the app.
+| Requirement | Implementation | สถานะ |
+|---|---|:---:|
+| Headline measures ≥3 | Total Points, DNF Rate, Average Valid Pit Stop | ✓ |
+| Charts ≥5 | 6 Plotly charts | ✓ |
+| Time analysis ≥1 | points by season และ pit performance by season | ✓ |
+| Comparison chart ≥1 | teams, circuits, drivers, tyres และ pit strategies | ✓ |
+| Interactive controls ≥2 | season range, constructor, driver, circuit | ✓ |
+| Insights/recommendations ≥5 | filter-aware generator รับประกันอย่างน้อย 5 ข้อ | ✓ |
 
-## Dashboard coverage
+## Business Question to Chart Mapping
 
-- 3 headline KPIs: Total Points, DNF Rate, Average Valid Pit Stop
-- 6 charts mapped to Business Questions BQ1–BQ6
-- 4 global controls: season range, constructor, driver, circuit
-- Filter-aware insights and recommendations
-- CSV download for the filtered constructor-points summary
+| BQ | กราฟ | Chart type | Measure |
+|---|---|---|---|
+| BQ1 | Team Points by Season | line chart | Total Points |
+| BQ2 | Average Valid Pit-stop Time by Team and Season | line chart | Avg Pit Stop Duration |
+| BQ3 | Highest DNF-rate Circuits and Main Cause | horizontal bar | DNF Rate % |
+| BQ4 | Tyre and Weather Strategy | grouped bar | Avg Stint Length, Pit Stops |
+| BQ5 | Average Positions Gained by Driver | horizontal bar | Avg Positions Gained |
+| BQ6 | Pit Strategy vs Finish Position by Circuit | grouped bar | Avg Finish Position by stop strategy |
 
-Race results cover 2000–2024, pit-stop data begins in 2011, and detailed tyre/weather enrichment from OpenF1 covers 2023–2024.
+ทุกกราฟใช้ global filters เดียวกันและแสดงข้อความอธิบายเมื่อ sample size หรือ enrichment coverage ไม่เพียงพอ
+
+## Interactive Controls
+
+- Season range slider
+- Constructor multiselect
+- Driver multiselect
+- Circuit multiselect
+- CSV download สำหรับ constructor-points summary หลังใช้ filters
+
+## Insights and Recommendations
+
+ระบบสร้างข้อความจากข้อมูลที่ผ่าน filters เช่น:
+
+- ทีมที่ทำคะแนนรวมสูงสุดในช่วงที่เลือก
+- ทีมที่มี valid pit-stop average ต่ำที่สุดโดยกำหนด sample threshold
+- สนามที่มี DNF rate สูงพร้อมสาเหตุหลัก
+- นักขับที่ไต่อันดับเฉลี่ยดีที่สุด
+- tyre/weather combination ที่มี stint ยาว
+- กลยุทธ์ pit ที่สัมพันธ์กับอันดับปลายทางดีที่สุด
+
+ข้อความเหล่านี้เป็น descriptive insights ไม่ใช่ causal conclusions และมี fallback notes เรื่อง sample size, coverage และการเปรียบเทียบกับภาพรวม
+
+## Data Coverage and Limitations
+
+- race-result analysis: 2000–2024
+- pit-stop analysis: 2011–2024
+- detailed tyre/weather enrichment: 2023–2024
+- average pit time กรองเฉพาะ 15–60 วินาทีเพื่อตัด non-standard stops
+- tyre/weather และ strategy results แสดงความสัมพันธ์เชิงพรรณนา ไม่พิสูจน์เหตุและผล
+- filters ที่แคบมากอาจไม่มีข้อมูลหรือมี sample size ต่ำ ระบบจะแสดง warning แทนกราฟที่ชวนเข้าใจผิด
+
+## Streamlit Community Cloud Deployment
+
+| Setting | Value |
+|---|---|
+| Repository | `SleepyCaTT1425/Datamining-project` |
+| Branch | `main` |
+| Main file | `04_Dashboard/app.py` |
+| Database | `03_Data_Warehouse/f1_dw.duckdb` |
+| Dependencies | root `requirements.txt` |
+
+เมื่อ push เข้า `main` Streamlit จะ redeploy จาก source และ database snapshot ที่ track อยู่ใน GitHub
+
+## Test
+
+```powershell
+python -m pytest -q
+```
+
+ผลล่าสุด: 12/12 repository tests ผ่าน โดยครอบคลุม query, filter, metric และ insight helpers ส่วน UI runtime ควร smoke-test จาก live app หลัง deployment ทุกครั้ง

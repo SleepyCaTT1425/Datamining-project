@@ -6,7 +6,7 @@
 - Prompt: เริ่มเขียน `04_Dashboard/app.py` สำหรับ Interactive Dashboard จาก Data Warehouse ที่สร้างและตรวจสอบแล้ว โดยยังไม่ต้องเปิดแอปให้ผู้ใช้ใช้งานในรอบนี้
 - AI suggestion: ใช้ Streamlit + Plotly เชื่อม DuckDB โดยตรง แยก data/query helpers ออกจาก UI และสร้าง Dashboard ที่มี 3 KPI, 6 กราฟ, 4 filters และ filter-aware insights
 - Used or edited by group: ใช้โครง Streamlit และ metric definitions จาก Star Schema เดิม ปรับกราฟ BQ4 ให้ใช้ track-temperature/weather/tyre และปรับ BQ6 ให้เปรียบเทียบกลยุทธ์แยกตามสนาม
-- Verification: รัน unit tests กับ metric/filter/query helpers, ตรวจ SQL กับ schema ปัจจุบัน, และใช้ Streamlit AppTest กับข้อมูลจริงเพื่อตรวจ 3 KPI, 6 charts, filters และ runtime exceptions
+- Verification: รัน unit tests กับ metric/filter/query helpers, ตรวจ SQL กับ schema ปัจจุบัน และทำ one-off Streamlit AppTest กับข้อมูลจริงเพื่อตรวจ 3 KPI, 6 charts, filters และ runtime exceptions; AppTest รอบนี้ยังไม่ได้เก็บเป็น automated test file ใน repository
 
 ## Prompt 2 — Prepare Streamlit Cloud Deployment
 
@@ -38,4 +38,4 @@
 - Prompt: Review commit `fbef147` with GPT-5.6 Luna at high reasoning effort for requirement gaps, correctness, data quality, tests, and stale artifacts.
 - AI suggestion: Add regression coverage for duration-field fallback and make SQL verification checks null-safe.
 - Used or edited by group: Accepted both findings. Restricted pit-lane fallback to `pit_duration` and `lane_duration`; explicitly rejected `stop_duration` because it measures stationary time rather than total pit-lane time. Replaced nullable SQL comparisons with `IS DISTINCT FROM` and synchronized profiling/schema documentation.
-- Verification: Rebuilt profiling, warehouse, schema HTML, and validation report; 12/12 tests, 82/82 warehouse checks, mypy clean, OpenF1 matches 1,472/1,480, and fact grain remains unique.
+- Verification: Rebuilt profiling, warehouse, schema HTML, and validation report; 12/12 tests, 82/82 warehouse checks, OpenF1 matches 1,472/1,480, and fact grain remains unique.
