@@ -10,8 +10,7 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
-# Generated DuckDB database and working files
-03_Data_Warehouse/*.duckdb
+# DuckDB deployment snapshot is tracked; ignore only transient working files
 03_Data_Warehouse/*.duckdb.wal
 03_Data_Warehouse/*.duckdb.tmp
 

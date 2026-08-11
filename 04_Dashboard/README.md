@@ -22,6 +22,17 @@ Streamlit will open the app at `http://localhost:8501`.
 
 For deployment or testing, `F1_DW_PATH` may point the app to another DuckDB file.
 
+## Deploy on Streamlit Community Cloud
+
+Use these GitHub coordinates in the Deploy form:
+
+- Repository: `SleepyCaTT1425/Datamining-project`
+- Branch: `main`
+- Main file path: `04_Dashboard/app.py`
+
+The tracked `03_Data_Warehouse/f1_dw.duckdb` snapshot and root-level
+`requirements.txt` provide the data and Python dependencies required by the app.
+
 ## Dashboard coverage
 
 - 3 headline KPIs: Total Points, DNF Rate, Average Valid Pit Stop
