@@ -1,7 +1,7 @@
 # Data Quality Assessment Report
 
 โปรเจกต์: Mini Data Warehouse — Formula 1  
-สร้างโดย `02_ETL/02_profile_data.py` เมื่อ 2026-08-10 19:56
+สร้างโดย `02_ETL/02_profile_data.py` เมื่อ 2026-08-12 00:17
 
 ---
 
@@ -248,7 +248,7 @@
 | DQ-02 | Missing Values | results.csv | fastestLapTime/fastestLapSpeed/rank ว่างทั้งหมดก่อนปี 2004 (structural missing) | 69% ของทั้งไฟล์, 100% ในทศวรรษ 1950-1990 |
 | DQ-03 | Missing Values | qualifying.csv | q2/q3 ว่างสำหรับนักขับที่ตกรอบคัดเลือกรอบแรก (เป็นค่าว่างที่มีความหมาย) | q3 ว่าง 65%, q2 ว่าง 44% |
 | DQ-04 | Missing Values | drivers.csv | number/code ว่างสำหรับนักขับยุคเก่า (permanent number เริ่มใช้ปี 2014) | number ว่าง 93%, code ว่าง 88% |
-| DQ-05 | Missing Values | openf1_pit_stops.csv (API) | OpenF1 เปลี่ยนชื่อฟิลด์กลางคัน stop_duration -> lane_duration/pit_duration (schema drift) | stop_duration ว่าง 1,331 / 1,480 แถว |
+| DQ-05 | Semantic Consistency | openf1_pit_stops.csv (API) | stop_duration คือเวลาที่รถหยุดนิ่ง ไม่ใช่เวลารวมใน pit lane แบบ pit_duration/lane_duration | stop_duration ว่าง 1,331 / 1,480 แถว และมีหน่วยเวลาแต่คนละความหมาย |
 | DQ-06 | Duplicate Records | results.csv | มีมากกว่า 1 แถวต่อ (raceId, driverId) จากกรณีนักขับเปลี่ยนรถ/ขับร่วมคันในยุคแรก | 91 แถว ในช่วงปี 1950–1978 |
 | DQ-07 | Mismatched Keys | openf1_drivers.csv <-> drivers.csv | driver_number จาก API ไม่มีใน drivers.csv (เบอร์ 1 ของแชมป์โลก และเบอร์นักขับสำรอง) | เบอร์ที่ไม่แมตช์: [1, 50] |
 | DQ-08 | Mismatched Keys | openf1_sessions.csv <-> circuits.csv | ชื่อสถานที่จัดแข่งเขียนไม่ตรงกันระหว่าง 2 แหล่ง (รวมปัญหาอักขระ non-ASCII เช่น Montréal) | ไม่แมตช์ 5 ชื่อ: Lusail, Monaco, Montréal, Spa-Francorchamps, Yas Island |
@@ -270,11 +270,12 @@
 
 | category | n_issues |
 |---|---|
-| Missing Values | 5 |
 | Invalid Value | 5 |
+| Missing Values | 4 |
 | Inconsistent Category | 4 |
 | Mismatched Keys | 2 |
 | หน่วยวัดไม่ตรงกัน | 2 |
+| Semantic Consistency | 1 |
 | Duplicate Records | 1 |
 | Date Format | 1 |
 | Data Type | 1 |

@@ -113,6 +113,25 @@ def nullable_int(series: pd.Series) -> pd.Series:
     return pd.to_numeric(series, errors="coerce").round().astype("Int64")
 
 
+def openf1_pit_lane_duration(frame: pd.DataFrame) -> pd.Series:
+    """Return total pit-lane time without mixing in stationary stop time."""
+    duration_columns = [
+        column
+        for column in ["pit_duration", "lane_duration"]
+        if column in frame.columns
+    ]
+    if not duration_columns:
+        raise ValueError(
+            "OpenF1 pit stops contain neither pit_duration nor lane_duration"
+        )
+    return (
+        frame[duration_columns]
+        .apply(pd.to_numeric, errors="coerce")
+        .bfill(axis=1)
+        .iloc[:, 0]
+    )
+
+
 def duration_to_ms(value):
     """Parse s.mmm, m:ss.mmm, or h:mm:ss.mmm into integer milliseconds."""
     if value is None or pd.isna(value):
@@ -549,18 +568,8 @@ def build_facts(sources, dims, race_map, weather_by_session):
     pits["tyre_key"] = pits["tyre_key"].fillna(-1).astype(int)
 
     openf1_pits = sources["openf1_pit_stops_scope"].copy()
-    duration_columns = [
-        column
-        for column in ["pit_duration", "lane_duration", "stop_duration"]
-        if column in openf1_pits.columns
-    ]
-    if not duration_columns:
-        raise ValueError("OpenF1 pit stops contain no supported duration column")
-    openf1_pits["openf1_pit_duration_sec"] = (
-        openf1_pits[duration_columns]
-        .apply(pd.to_numeric, errors="coerce")
-        .bfill(axis=1)
-        .iloc[:, 0]
+    openf1_pits["openf1_pit_duration_sec"] = openf1_pit_lane_duration(
+        openf1_pits
     )
     openf1_pits["session_key"] = nullable_int(openf1_pits["session_key"])
     openf1_pits["driver_number"] = nullable_int(openf1_pits["driver_number"])

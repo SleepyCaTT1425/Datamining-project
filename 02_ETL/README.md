@@ -30,5 +30,5 @@ Pipeline สร้าง DB ผ่าน temporary file แล้ว replace เ
 - Formula 1 CSV: ผลการแข่งขัน ทีม นักขับ สนาม สถานะ และ pit stops
 - Ergast/Jolpica API: ตรวจสอบรายการแข่ง 46 สนาม และสร้าง driver/constructor standing snapshots หลังจบแต่ละรอบ
 - OpenF1 API: session, driver, pit-stop duration verification, stint/tyre และ weather enrichment
-- `openf1_pit_stops.csv`: coalesce schema drift ตามลำดับ `pit_duration`, `lane_duration`, `stop_duration` แล้วเชื่อมด้วย race session + หมายเลขรถ + lap; เชื่อมได้ 1,472/1,480 แถว และเวลาตรงกับ canonical CSV ภายใน 100 ms ทุกแถวที่เชื่อมได้
+- `openf1_pit_stops.csv`: coalesce เวลารวมใน pit lane ตามลำดับ `pit_duration`, `lane_duration` แล้วเชื่อมด้วย race session + หมายเลขรถ + lap; ไม่ใช้ `stop_duration` เพราะเป็นเวลาที่รถหยุดนิ่งซึ่งเป็นคนละ measure; เชื่อมได้ 1,472/1,480 แถว และเวลาตรงกับ canonical CSV ภายใน 100 ms ทุกแถวที่เชื่อมได้
 - `fact_pit_stop` ยังคง grain และระยะเวลาหลักจาก `pit_stops.csv` เพื่อรักษาประวัติครบช่วงปี 2011–2024; ค่า OpenF1, delta และ verification flag ถูกเก็บเพิ่มโดยไม่สร้างแถวซ้ำ ส่วน fact ที่ไม่มีคู่ OpenF1 ยังคงใช้ค่า canonical เดิม

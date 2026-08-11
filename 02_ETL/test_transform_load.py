@@ -5,6 +5,9 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pandas as pd
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "02_ETL" / "03_transform_load.py"
@@ -113,3 +116,26 @@ def test_openf1_pit_stops_reconcile_without_changing_fact_grain() -> None:
     assert pits.loc[
         pits["openf1_pit_duration_sec"].isna(), "pit_duration_ms"
     ].notna().all()
+
+
+def test_openf1_pit_duration_falls_back_to_lane_duration() -> None:
+    etl = load_etl_module()
+    frame = pd.DataFrame(
+        {
+            "pit_duration": ["24.125", None, "invalid"],
+            "lane_duration": [24.125, 25.25, 26.375],
+            "stop_duration": [3.1, 3.2, 3.3],
+        }
+    )
+
+    actual = etl.openf1_pit_lane_duration(frame)
+
+    assert actual.tolist() == [24.125, 25.25, 26.375]
+
+
+def test_openf1_stationary_stop_duration_is_not_used_as_pit_lane_time() -> None:
+    etl = load_etl_module()
+    frame = pd.DataFrame({"stop_duration": [3.1, 3.2]})
+
+    with pytest.raises(ValueError, match="pit_duration nor lane_duration"):
+        etl.openf1_pit_lane_duration(frame)

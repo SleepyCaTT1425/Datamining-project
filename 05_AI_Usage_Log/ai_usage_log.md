@@ -31,3 +31,11 @@
 - AI suggestion: คง `pit_stops.csv` เป็น canonical fact เพื่อรักษาประวัติครบทุกปี แล้วจับคู่ OpenF1 ด้วย session + หมายเลขรถ + lap; coalesce ฟิลด์ที่เปลี่ยนชื่อและเก็บ duration, delta และ cross-source verification flag เพิ่ม
 - Used or edited by group: เพิ่ม OpenF1 pit-stop staging เป็น input ของ transform, เพิ่ม 3 คอลัมน์ใน fact/schema และเพิ่ม source-level validation โดยไม่เพิ่มแถวจาก OpenF1 ที่ไม่มีคู่ canonical
 - Verification: ใช้ red-green test ที่ seam staging-to-fact, ตรวจ fact คงที่ 11,371 แถวและ grain ไม่ซ้ำ, เชื่อมได้ 1,472/1,480 แถว, delta ไม่เกิน 100 ms ทุกแถวที่เชื่อมได้ และรัน warehouse validation 82/82 checks
+
+## Prompt 5 — Luna Review of OpenF1 Pit-stop Integration
+
+- Date: 2026-08-12
+- Prompt: Review commit `fbef147` with GPT-5.6 Luna at high reasoning effort for requirement gaps, correctness, data quality, tests, and stale artifacts.
+- AI suggestion: Add regression coverage for duration-field fallback and make SQL verification checks null-safe.
+- Used or edited by group: Accepted both findings. Restricted pit-lane fallback to `pit_duration` and `lane_duration`; explicitly rejected `stop_duration` because it measures stationary time rather than total pit-lane time. Replaced nullable SQL comparisons with `IS DISTINCT FROM` and synchronized profiling/schema documentation.
+- Verification: Rebuilt profiling, warehouse, schema HTML, and validation report; 12/12 tests, 82/82 warehouse checks, mypy clean, OpenF1 matches 1,472/1,480, and fact grain remains unique.

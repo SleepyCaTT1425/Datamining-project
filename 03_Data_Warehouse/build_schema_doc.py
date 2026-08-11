@@ -86,7 +86,7 @@ SCHEMA = [
             ("lap_number", "SMALLINT", "DD", "", "เข้าพิทที่รอบที่เท่าไร"),
             ("pit_duration_ms", "INTEGER", "M", "", "เวลาในพิท (ms) — ใช้ milliseconds ไม่ใช่ duration (DQ-16)"),
             ("pit_duration_sec", "DECIMAL(8,3)", "M", "", "pit_duration_ms / 1000 เพื่อให้อ่านง่ายบน Dashboard"),
-            ("openf1_pit_duration_sec", "DECIMAL(8,3)", "M", "", "เวลาใน pit lane จาก OpenF1 หลัง coalesce pit_duration → lane_duration → stop_duration"),
+            ("openf1_pit_duration_sec", "DECIMAL(8,3)", "M", "", "เวลารวมใน pit lane จาก OpenF1 หลัง coalesce pit_duration → lane_duration; ไม่ใช้ stop_duration ซึ่งเป็นเวลาหยุดนิ่ง"),
             ("pit_duration_delta_ms", "INTEGER", "M", "", "OpenF1 duration − canonical CSV duration ใช้ตรวจสอบข้ามแหล่ง"),
             ("is_openf1_verified", "BOOLEAN", "M", "", "จับคู่ OpenF1 ได้และระยะเวลาต่างจาก canonical CSV ไม่เกิน 100 ms"),
             ("is_valid_pitstop", "BOOLEAN", "M", "", "อยู่ในช่วง 15-60 วินาที (กรอง outlier — DQ-20)"),

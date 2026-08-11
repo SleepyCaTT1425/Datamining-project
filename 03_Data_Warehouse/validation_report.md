@@ -1,6 +1,6 @@
 # Data Warehouse Validation Report
 
-สร้างเมื่อ: 2026-08-11T16:19:22+00:00
+สร้างเมื่อ: 2026-08-11T17:17:19+00:00
 Database: `f1_dw.duckdb`
 
 ## สรุป: PASS — 82/82 checks ผ่าน

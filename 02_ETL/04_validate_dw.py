@@ -182,14 +182,15 @@ def main() -> None:
             delta_errors = scalar(connection, """
                 SELECT COUNT(*) FROM fact_pit_stop
                 WHERE openf1_pit_duration_sec IS NOT NULL
-                  AND pit_duration_delta_ms <>
+                  AND pit_duration_delta_ms IS DISTINCT FROM
                       ROUND(openf1_pit_duration_sec * 1000 - pit_duration_ms)
             """)
             check("OpenF1 pit-stop delta formula", delta_errors, 0)
             verification_flag_errors = scalar(connection, """
                 SELECT COUNT(*) FROM fact_pit_stop
-                WHERE is_openf1_verified <>
+                WHERE is_openf1_verified IS DISTINCT FROM
                     (openf1_pit_duration_sec IS NOT NULL
+                     AND pit_duration_delta_ms IS NOT NULL
                      AND ABS(pit_duration_delta_ms) <= 100)
             """)
             check("OpenF1 pit-stop verification flag", verification_flag_errors, 0)

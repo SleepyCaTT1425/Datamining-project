@@ -1,12 +1,12 @@
 {
-  "started_at_utc": "2026-08-11T16:14:27+00:00",
-  "finished_at_utc": "2026-08-11T16:14:28+00:00",
+  "started_at_utc": "2026-08-11T17:16:34+00:00",
+  "finished_at_utc": "2026-08-11T17:16:34+00:00",
   "scope": {
     "from": 2000,
     "to": 2024
   },
   "database": "03_Data_Warehouse\\f1_dw.duckdb",
-  "database_sha256": "8639e9a23cb93ee11087414a97d5d008e212b7d7be844940e76ed7d224f95ddf",
+  "database_sha256": "b07b4da1613d26b1da6dac88f923f15377769e38d4e1a1f0858e3e645c9260da",
   "source_rows": {
     "races_scope": 479,
     "results_scope": 10079,

@@ -160,11 +160,11 @@ def sec_missing(raw, stg):
     if "openf1_pit_stops.csv" in stg:
         p = stg["openf1_pit_stops.csv"]
         if "stop_duration" in p:
-            issue("DQ-05", "Missing Values", "openf1_pit_stops.csv (API)",
-                  "OpenF1 เปลี่ยนชื่อฟิลด์กลางคัน stop_duration -> lane_duration/pit_duration (schema drift)",
-                  f"stop_duration ว่าง {int(p['stop_duration'].isna().sum()):,} / {len(p):,} แถว",
-                  "ถ้าเลือกคอลัมน์ผิดจะได้ค่า pit stop เป็น NULL เกือบทั้งชุด",
-                  "coalesce(pit_duration, lane_duration, stop_duration) ตอน Transform")
+            issue("DQ-05", "Semantic Consistency", "openf1_pit_stops.csv (API)",
+                  "stop_duration คือเวลาที่รถหยุดนิ่ง ไม่ใช่เวลารวมใน pit lane แบบ pit_duration/lane_duration",
+                  f"stop_duration ว่าง {int(p['stop_duration'].isna().sum()):,} / {len(p):,} แถว และมีหน่วยเวลาแต่คนละความหมาย",
+                  "ถ้าใช้ stop_duration เป็น fallback จะเปรียบเทียบคนละ measure กับ canonical pit duration",
+                  "coalesce เฉพาะ pit_duration และ lane_duration; เก็บ stop_duration แยกจาก pit-lane duration")
 
 
 # ================================================================ 3. DUPLICATES
