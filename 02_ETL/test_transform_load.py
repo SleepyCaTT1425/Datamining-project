@@ -87,3 +87,29 @@ def test_ergast_standings_respect_requested_year_scope() -> None:
 
     assert len(facts["fact_driver_standing_snapshot"]) == 462
     assert len(facts["fact_constructor_standing_snapshot"]) == 220
+
+
+def test_openf1_pit_stops_reconcile_without_changing_fact_grain() -> None:
+    etl = load_etl_module()
+    sources = etl.load_sources(2000, 2024)
+    openf1_race_map = etl.build_openf1_race_map(sources)
+    ergast_race_map = etl.build_ergast_race_map(sources)
+    dimensions, weather_by_session = etl.build_dimensions(
+        sources, openf1_race_map, ergast_race_map
+    )
+
+    facts = etl.build_facts(
+        sources, dimensions, openf1_race_map, weather_by_session
+    )
+    pits = facts["fact_pit_stop"]
+
+    assert len(pits) == 11_371
+    assert pits["pit_stop_key"].is_unique
+    assert pits["openf1_pit_duration_sec"].notna().sum() == 1_472
+    assert pits["is_openf1_verified"].sum() == 1_472
+    assert pits.loc[
+        pits["is_openf1_verified"], "pit_duration_delta_ms"
+    ].abs().max() <= 100
+    assert pits.loc[
+        pits["openf1_pit_duration_sec"].isna(), "pit_duration_ms"
+    ].notna().all()

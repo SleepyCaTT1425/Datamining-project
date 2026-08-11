@@ -159,6 +159,46 @@ def main() -> None:
             if expected_pit_ms is not None:
                 actual_pit_ms = int(scalar(connection, "SELECT COALESCE(SUM(pit_duration_ms), 0) FROM fact_pit_stop"))
                 check("Total pit duration preserved", actual_pit_ms, expected_pit_ms)
+            expected_openf1_pits = summary.get("openf1_pit_stops_matched")
+            matched_openf1_pits = scalar(connection, """
+                SELECT COUNT(*) FROM fact_pit_stop
+                WHERE openf1_pit_duration_sec IS NOT NULL
+            """)
+            if expected_openf1_pits is not None:
+                check(
+                    "OpenF1 pit-stop match coverage",
+                    matched_openf1_pits,
+                    expected_openf1_pits,
+                )
+            staged_openf1_pits = summary.get("source_rows", {}).get("openf1_pit_stops")
+            if staged_openf1_pits:
+                match_rate = matched_openf1_pits / staged_openf1_pits
+                check(
+                    "OpenF1 pit-stop source used (>=99% matched)",
+                    match_rate >= 0.99,
+                    True,
+                    f"{matched_openf1_pits:,}/{staged_openf1_pits:,} = {match_rate:.2%}",
+                )
+            delta_errors = scalar(connection, """
+                SELECT COUNT(*) FROM fact_pit_stop
+                WHERE openf1_pit_duration_sec IS NOT NULL
+                  AND pit_duration_delta_ms <>
+                      ROUND(openf1_pit_duration_sec * 1000 - pit_duration_ms)
+            """)
+            check("OpenF1 pit-stop delta formula", delta_errors, 0)
+            verification_flag_errors = scalar(connection, """
+                SELECT COUNT(*) FROM fact_pit_stop
+                WHERE is_openf1_verified <>
+                    (openf1_pit_duration_sec IS NOT NULL
+                     AND ABS(pit_duration_delta_ms) <= 100)
+            """)
+            check("OpenF1 pit-stop verification flag", verification_flag_errors, 0)
+            duration_disagreements = scalar(connection, """
+                SELECT COUNT(*) FROM fact_pit_stop
+                WHERE openf1_pit_duration_sec IS NOT NULL
+                  AND ABS(pit_duration_delta_ms) > 100
+            """)
+            check("OpenF1 matched pit durations agree within 100 ms", duration_disagreements, 0)
 
         if "fact_driver_standing_snapshot" in tables:
             expected = summary.get("source_rows", {}).get("ergast_driver_standings")
@@ -198,6 +238,8 @@ def main() -> None:
 
         openf1_matches = scalar(connection, "SELECT COUNT(*) FROM dim_race WHERE openf1_session_key IS NOT NULL") if "dim_race" in tables else 0
         known_tyre_rows = scalar(connection, "SELECT COUNT(*) FROM fact_pit_stop WHERE tyre_key <> -1") if "fact_pit_stop" in tables else 0
+        openf1_pit_matches = scalar(connection, "SELECT COUNT(*) FROM fact_pit_stop WHERE openf1_pit_duration_sec IS NOT NULL") if "fact_pit_stop" in tables else 0
+        openf1_pit_verified = scalar(connection, "SELECT COUNT(*) FROM fact_pit_stop WHERE is_openf1_verified") if "fact_pit_stop" in tables else 0
         ergast_verified = scalar(connection, "SELECT COUNT(*) FROM dim_race WHERE ergast_verified") if "dim_race" in tables else 0
         expected_ergast_verified = summary.get("ergast_races_verified")
         if expected_ergast_verified is not None:
@@ -217,6 +259,8 @@ def main() -> None:
         "", "## Coverage", "",
         f"- Race sessions ที่เชื่อม OpenF1 ได้: **{openf1_matches:,}**",
         f"- Races ที่ตรวจตรงกับ Ergast/Jolpica API: **{ergast_verified:,}**",
+        f"- Pit-stop rows ที่เชื่อม OpenF1 ได้: **{openf1_pit_matches:,}**",
+        f"- Pit-stop rows ที่ระยะเวลาตรงกันภายใน 100 ms: **{openf1_pit_verified:,}**",
         f"- Pit-stop rows ที่เชื่อมชนิดยางได้: **{known_tyre_rows:,}**", "",
         "## Checks", "", "| result | check | actual | expected | detail |", "|---|---|---:|---:|---|",
     ]

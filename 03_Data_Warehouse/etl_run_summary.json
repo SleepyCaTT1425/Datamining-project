@@ -1,16 +1,17 @@
 {
-  "started_at_utc": "2026-08-11T15:30:47+00:00",
-  "finished_at_utc": "2026-08-11T15:30:48+00:00",
+  "started_at_utc": "2026-08-11T16:14:27+00:00",
+  "finished_at_utc": "2026-08-11T16:14:28+00:00",
   "scope": {
     "from": 2000,
     "to": 2024
   },
   "database": "03_Data_Warehouse\\f1_dw.duckdb",
-  "database_sha256": "c2611598a0af8075a0c4d7e8d8a074d02a095199bad63635e3d45f2a3d8f19ab",
+  "database_sha256": "8639e9a23cb93ee11087414a97d5d008e212b7d7be844940e76ed7d224f95ddf",
   "source_rows": {
     "races_scope": 479,
     "results_scope": 10079,
     "pit_scope": 11371,
+    "openf1_pit_stops": 1480,
     "ergast_races": 46,
     "ergast_driver_standings": 981,
     "ergast_constructor_standings": 460
@@ -34,5 +35,8 @@
     "fact_constructor_standing_snapshot": 460
   },
   "openf1_races_matched": 46,
+  "openf1_pit_stops_matched": 1472,
+  "openf1_pit_stops_verified": 1472,
+  "openf1_pit_stops_unmatched": 8,
   "ergast_races_verified": 46
 }

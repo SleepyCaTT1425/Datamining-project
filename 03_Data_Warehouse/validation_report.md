@@ -1,9 +1,9 @@
 # Data Warehouse Validation Report
 
-สร้างเมื่อ: 2026-08-11T15:30:48+00:00
+สร้างเมื่อ: 2026-08-11T16:19:22+00:00
 Database: `f1_dw.duckdb`
 
-## สรุป: PASS — 77/77 checks ผ่าน
+## สรุป: PASS — 82/82 checks ผ่าน
 
 ## จำนวนแถว
 
@@ -26,6 +26,8 @@ Database: `f1_dw.duckdb`
 
 - Race sessions ที่เชื่อม OpenF1 ได้: **46**
 - Races ที่ตรวจตรงกับ Ergast/Jolpica API: **46**
+- Pit-stop rows ที่เชื่อม OpenF1 ได้: **1,472**
+- Pit-stop rows ที่ระยะเวลาตรงกันภายใน 100 ms: **1,472**
 - Pit-stop rows ที่เชื่อมชนิดยางได้: **1,730**
 
 ## Checks
@@ -102,6 +104,11 @@ Database: `f1_dw.duckdb`
 | PASS | Race progress range | 0 | 0 |  |
 | PASS | Pit-stop business grain unique | 0 | 0 |  |
 | PASS | Total pit duration preserved | 969155965 | 969155965 |  |
+| PASS | OpenF1 pit-stop match coverage | 1472 | 1472 |  |
+| PASS | OpenF1 pit-stop source used (>=99% matched) | True | True | 1,472/1,480 = 99.46% |
+| PASS | OpenF1 pit-stop delta formula | 0 | 0 |  |
+| PASS | OpenF1 pit-stop verification flag | 0 | 0 |  |
+| PASS | OpenF1 matched pit durations agree within 100 ms | 0 | 0 |  |
 | PASS | Driver-standing fact row count matches Ergast staging | 981 | 981 |  |
 | PASS | Driver-standing snapshot grain unique | 0 | 0 |  |
 | PASS | Driver-standing measures valid | 0 | 0 |  |

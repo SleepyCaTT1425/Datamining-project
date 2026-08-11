@@ -72,7 +72,7 @@ SCHEMA = [
         "grain": "1 แถว = การเข้าพิท 1 ครั้ง ของนักขับ 1 คน ใน 1 การแข่งขัน",
         "grain_note": "เป็น Fact คนละ grain กับ fact_race_result (ละเอียดกว่า) จึงต้องแยกตาราง ห้ามยัดรวมกัน",
         "event": "บันทึกเหตุการณ์ 'รถเข้าช่องพิทเพื่อเปลี่ยนยาง' แต่ละครั้ง",
-        "source": "pit_stops.csv (2011+) + openf1_stints.csv (2023-2024)",
+        "source": "pit_stops.csv (canonical grain/duration) + openf1_pit_stops.csv (duration verification) + openf1_stints.csv (tyre enrichment)",
         "columns": [
             ("pit_stop_key", "BIGINT", "PK", "", "Surrogate key"),
             ("date_key", "INTEGER", "FK", "dim_date", "วันที่แข่ง"),
@@ -86,6 +86,9 @@ SCHEMA = [
             ("lap_number", "SMALLINT", "DD", "", "เข้าพิทที่รอบที่เท่าไร"),
             ("pit_duration_ms", "INTEGER", "M", "", "เวลาในพิท (ms) — ใช้ milliseconds ไม่ใช่ duration (DQ-16)"),
             ("pit_duration_sec", "DECIMAL(8,3)", "M", "", "pit_duration_ms / 1000 เพื่อให้อ่านง่ายบน Dashboard"),
+            ("openf1_pit_duration_sec", "DECIMAL(8,3)", "M", "", "เวลาใน pit lane จาก OpenF1 หลัง coalesce pit_duration → lane_duration → stop_duration"),
+            ("pit_duration_delta_ms", "INTEGER", "M", "", "OpenF1 duration − canonical CSV duration ใช้ตรวจสอบข้ามแหล่ง"),
+            ("is_openf1_verified", "BOOLEAN", "M", "", "จับคู่ OpenF1 ได้และระยะเวลาต่างจาก canonical CSV ไม่เกิน 100 ms"),
             ("is_valid_pitstop", "BOOLEAN", "M", "", "อยู่ในช่วง 15-60 วินาที (กรอง outlier — DQ-20)"),
             ("tyre_age_at_start_laps", "SMALLINT", "M", "", "อายุยางตอนใส่ (รอบ) — จาก OpenF1"),
             ("stint_length_laps", "SMALLINT", "M", "", "จำนวนรอบที่วิ่งด้วยยางชุดนั้น"),

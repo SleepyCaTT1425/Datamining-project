@@ -185,6 +185,7 @@ def load_sources(scope_from: int, scope_to: int) -> dict[str, pd.DataFrame]:
         "ergast_constructor_standings_by_round.csv": read_stage("ergast_constructor_standings_by_round.csv"),
         "openf1_sessions.csv": read_stage("openf1_sessions.csv"),
         "openf1_drivers.csv": read_stage("openf1_drivers.csv"),
+        "openf1_pit_stops.csv": read_stage("openf1_pit_stops.csv"),
         "openf1_stints.csv": read_stage("openf1_stints.csv"),
         "openf1_weather.csv": read_stage("openf1_weather.csv"),
     })
@@ -201,6 +202,11 @@ def load_sources(scope_from: int, scope_to: int) -> dict[str, pd.DataFrame]:
         frame = sources[source_name].copy()
         seasons = pd.to_numeric(frame["season"], errors="raise")
         sources[scope_name] = frame[seasons.between(scope_from, scope_to)].copy()
+    openf1_pits = sources["openf1_pit_stops.csv"].copy()
+    openf1_pit_years = pd.to_numeric(openf1_pits["_year"], errors="raise")
+    sources["openf1_pit_stops_scope"] = openf1_pits[
+        openf1_pit_years.between(scope_from, scope_to)
+    ].copy()
     return sources
 
 
@@ -504,7 +510,7 @@ def build_facts(sources, dims, race_map, weather_by_session):
 
     pits = sources["pit_scope"].copy()
     result_car = results.sort_values("resultId").drop_duplicates(["raceId", "driverId"], keep="last")
-    result_car = result_car[["raceId", "driverId", "constructorId"]]
+    result_car = result_car[["raceId", "driverId", "constructorId", "number"]]
     pits = pits.merge(result_car, on=["raceId", "driverId"], how="left", validate="many_to_one")
     pits = pits.merge(races, on="raceId", how="left", validate="many_to_one")
     pits = pits.merge(race_lookup, left_on="raceId", right_on="race_id", validate="many_to_one")
@@ -541,9 +547,44 @@ def build_facts(sources, dims, race_map, weather_by_session):
     tyre_lookup = dims["dim_tyre"][["compound", "tyre_key"]]
     pits = pits.merge(tyre_lookup, on="compound", how="left", validate="many_to_one")
     pits["tyre_key"] = pits["tyre_key"].fillna(-1).astype(int)
+
+    openf1_pits = sources["openf1_pit_stops_scope"].copy()
+    duration_columns = [
+        column
+        for column in ["pit_duration", "lane_duration", "stop_duration"]
+        if column in openf1_pits.columns
+    ]
+    if not duration_columns:
+        raise ValueError("OpenF1 pit stops contain no supported duration column")
+    openf1_pits["openf1_pit_duration_sec"] = (
+        openf1_pits[duration_columns]
+        .apply(pd.to_numeric, errors="coerce")
+        .bfill(axis=1)
+        .iloc[:, 0]
+    )
+    openf1_pits["session_key"] = nullable_int(openf1_pits["session_key"])
+    openf1_pits["driver_number"] = nullable_int(openf1_pits["driver_number"])
+    openf1_pits["lap_number"] = nullable_int(openf1_pits["lap_number"])
+    openf1_grain = ["session_key", "driver_number", "lap_number"]
+    if openf1_pits.duplicated(openf1_grain).any():
+        raise ValueError("Duplicate OpenF1 pit-stop grain: session + driver number + lap")
+    pits = pits.merge(
+        openf1_pits[openf1_grain + ["openf1_pit_duration_sec"]],
+        left_on=["openf1_session_key", "number", "lap"],
+        right_on=openf1_grain,
+        how="left",
+        validate="many_to_one",
+    )
     pits["date_key"] = pd.to_datetime(pits["date"]).dt.strftime("%Y%m%d").astype(int)
     pits["pit_duration_ms"] = nullable_int(pits["milliseconds"])
     pits["pit_duration_sec"] = pd.to_numeric(pits["milliseconds"], errors="coerce") / 1000
+    pits["pit_duration_delta_ms"] = nullable_int(
+        pits["openf1_pit_duration_sec"] * 1000 - pits["pit_duration_ms"]
+    )
+    pits["is_openf1_verified"] = (
+        pits["openf1_pit_duration_sec"].notna()
+        & pits["pit_duration_delta_ms"].abs().le(100)
+    )
     pits["is_valid_pitstop"] = pits["pit_duration_sec"].between(15, 60)
     pits["race_progress_pct"] = (pd.to_numeric(pits["lap"], errors="coerce") / pd.to_numeric(pits["total_laps"], errors="coerce") * 100).round(2)
     pits = pits.sort_values(["raceId", "driverId", "stop"]).reset_index(drop=True)
@@ -554,6 +595,9 @@ def build_facts(sources, dims, race_map, weather_by_session):
         "tyre_key": pits["tyre_key"], "weather_key": pits["weather_key"],
         "stop_number": nullable_int(pits["stop"]), "lap_number": nullable_int(pits["lap"]),
         "pit_duration_ms": pits["pit_duration_ms"], "pit_duration_sec": pits["pit_duration_sec"],
+        "openf1_pit_duration_sec": pits["openf1_pit_duration_sec"],
+        "pit_duration_delta_ms": pits["pit_duration_delta_ms"],
+        "is_openf1_verified": pits["is_openf1_verified"],
         "is_valid_pitstop": pits["is_valid_pitstop"],
         "tyre_age_at_start_laps": nullable_int(pits["tyre_age_at_start"]),
         "stint_length_laps": nullable_int(pits["stint_length_laps"]),
@@ -714,6 +758,13 @@ def main() -> None:
     load_database(args.db, tables)
 
     table_rows = {name: len(frame) for name, frame in tables.items()}
+    openf1_pit_stops_staged = int(len(sources["openf1_pit_stops_scope"]))
+    openf1_pit_stops_matched = int(
+        facts["fact_pit_stop"]["openf1_pit_duration_sec"].notna().sum()
+    )
+    openf1_pit_stops_verified = int(
+        facts["fact_pit_stop"]["is_openf1_verified"].sum()
+    )
     summary = {
         "started_at_utc": started.isoformat(timespec="seconds"),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -724,6 +775,7 @@ def main() -> None:
             "races_scope": len(sources["races_scope"]),
             "results_scope": len(sources["results_scope"]),
             "pit_scope": len(sources["pit_scope"]),
+            "openf1_pit_stops": openf1_pit_stops_staged,
             "ergast_races": len(sources["ergast_races_scope"]),
             "ergast_driver_standings": len(sources["ergast_driver_standings_scope"]),
             "ergast_constructor_standings": len(sources["ergast_constructor_standings_scope"]),
@@ -734,6 +786,11 @@ def main() -> None:
         },
         "table_rows": table_rows,
         "openf1_races_matched": int(race_map["session_key"].notna().sum()),
+        "openf1_pit_stops_matched": openf1_pit_stops_matched,
+        "openf1_pit_stops_verified": openf1_pit_stops_verified,
+        "openf1_pit_stops_unmatched": (
+            openf1_pit_stops_staged - openf1_pit_stops_matched
+        ),
         "ergast_races_verified": int(ergast_race_map["ergast_verified"].sum()),
     }
     SUMMARY_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -741,6 +798,11 @@ def main() -> None:
     for name, count in table_rows.items():
         print(f"  {name:<22} {count:>8,}")
     print(f"OpenF1 race matches: {summary['openf1_races_matched']}")
+    print(
+        "OpenF1 pit matches: "
+        f"{openf1_pit_stops_matched} / {openf1_pit_stops_staged} "
+        f"({openf1_pit_stops_verified} verified)"
+    )
     print(f"Ergast race verifications: {summary['ergast_races_verified']}")
     print(f"Summary: {SUMMARY_PATH.relative_to(ROOT)}")
 
