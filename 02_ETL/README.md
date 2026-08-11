@@ -24,3 +24,10 @@ python 02_ETL/04_validate_dw.py
 - `03_Data_Warehouse/validation_report.md`
 
 Pipeline สร้าง DB ผ่าน temporary file แล้ว replace เมื่อสำเร็จ จึงรันซ้ำได้โดยไม่สะสมแถวซ้ำ
+
+## Source lineage ปัจจุบัน
+
+- Formula 1 CSV: ผลการแข่งขัน ทีม นักขับ สนาม สถานะ และ pit stops
+- Ergast/Jolpica API: ตรวจสอบรายการแข่ง 46 สนาม และสร้าง driver/constructor standing snapshots หลังจบแต่ละรอบ
+- OpenF1 API: session, driver, stint/tyre และ weather enrichment
+- `openf1_pit_stops.csv` ถูกสร้างใน staging แต่ยังรอขั้น reconciliation กับ `pit_stops.csv`; ยังไม่อ้างว่า Load แล้ว

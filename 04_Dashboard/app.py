@@ -396,6 +396,6 @@ with st.expander("ดูข้อมูลสรุปและดาวน์�
     )
 
 st.caption(
-    "Source: Formula 1 CSV + Ergast API + OpenF1 API · Warehouse: DuckDB · "
+    "Dashboard facts: Formula 1 CSV + OpenF1 API · DuckDB also stores Ergast standings snapshots · "
     "Valid pit stop = 15–60 seconds"
 )

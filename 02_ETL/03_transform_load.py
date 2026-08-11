@@ -180,6 +180,9 @@ def load_sources(scope_from: int, scope_to: int) -> dict[str, pd.DataFrame]:
     ]
     sources = {name: read_raw(name) for name in raw_names}
     sources.update({
+        "ergast_races.csv": read_stage("ergast_races.csv"),
+        "ergast_driver_standings_by_round.csv": read_stage("ergast_driver_standings_by_round.csv"),
+        "ergast_constructor_standings_by_round.csv": read_stage("ergast_constructor_standings_by_round.csv"),
         "openf1_sessions.csv": read_stage("openf1_sessions.csv"),
         "openf1_drivers.csv": read_stage("openf1_drivers.csv"),
         "openf1_stints.csv": read_stage("openf1_stints.csv"),
@@ -190,6 +193,14 @@ def load_sources(scope_from: int, scope_to: int) -> dict[str, pd.DataFrame]:
     race_ids = set(sources["races_scope"]["raceId"])
     sources["results_scope"] = sources["results.csv"][sources["results.csv"]["raceId"].isin(race_ids)].copy()
     sources["pit_scope"] = sources["pit_stops.csv"][sources["pit_stops.csv"]["raceId"].isin(race_ids)].copy()
+    for source_name, scope_name in [
+        ("ergast_races.csv", "ergast_races_scope"),
+        ("ergast_driver_standings_by_round.csv", "ergast_driver_standings_scope"),
+        ("ergast_constructor_standings_by_round.csv", "ergast_constructor_standings_scope"),
+    ]:
+        frame = sources[source_name].copy()
+        seasons = pd.to_numeric(frame["season"], errors="raise")
+        sources[scope_name] = frame[seasons.between(scope_from, scope_to)].copy()
     return sources
 
 
@@ -221,6 +232,48 @@ def build_openf1_race_map(sources: dict[str, pd.DataFrame]) -> pd.DataFrame:
         race_map[column] = race_map[column].fillna(fallback[column])
     race_map = race_map.reset_index()
     return race_map
+
+
+def build_ergast_race_map(sources: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Match Ergast/Jolpica race records to scoped CSV races and verify identity."""
+    api = sources["ergast_races_scope"].copy()
+    api["season"] = pd.to_numeric(api["season"], errors="raise").astype(int)
+    api["round"] = pd.to_numeric(api["round"], errors="raise").astype(int)
+    if api.duplicated(["season", "round"]).any():
+        raise ValueError("Duplicate Ergast race grain: season + round")
+
+    csv_races = sources["races_scope"][["raceId", "year", "round", "date", "circuitId"]].copy()
+    csv_races = csv_races.merge(
+        sources["circuits.csv"][["circuitId", "circuitRef"]],
+        on="circuitId",
+        how="left",
+        validate="many_to_one",
+    )
+    api = api.rename(columns={
+        "season": "year",
+        "date": "ergast_date",
+        "circuit_id": "ergast_circuit_ref",
+        "url": "ergast_race_url",
+    })
+    matched = csv_races.merge(
+        api[["year", "round", "ergast_date", "ergast_circuit_ref", "ergast_race_url"]],
+        on=["year", "round"],
+        how="left",
+        validate="one_to_one",
+    )
+    has_api = matched["ergast_date"].notna()
+    date_matches = pd.to_datetime(matched["date"], errors="coerce").eq(
+        pd.to_datetime(matched["ergast_date"], errors="coerce")
+    )
+    circuit_matches = matched["circuitRef"].eq(matched["ergast_circuit_ref"])
+    matched["ergast_verified"] = has_api & date_matches & circuit_matches
+
+    mismatches = matched[has_api & ~matched["ergast_verified"]]
+    if not mismatches.empty:
+        examples = mismatches[["year", "round", "date", "ergast_date", "circuitRef", "ergast_circuit_ref"]]
+        raise ValueError(f"Ergast race mismatch:\n{examples.to_string(index=False)}")
+
+    return matched[["raceId", "ergast_verified", "ergast_race_url"]]
 
 
 def build_weather(sources: dict[str, pd.DataFrame], race_map: pd.DataFrame):
@@ -257,7 +310,11 @@ def build_weather(sources: dict[str, pd.DataFrame], race_map: pd.DataFrame):
     return dim_weather, weather_by_session
 
 
-def build_dimensions(sources: dict[str, pd.DataFrame], race_map: pd.DataFrame):
+def build_dimensions(
+    sources: dict[str, pd.DataFrame],
+    race_map: pd.DataFrame,
+    ergast_race_map: pd.DataFrame,
+):
     races = sources["races_scope"].copy().sort_values(["year", "round"])
     results = sources["results_scope"]
 
@@ -365,6 +422,7 @@ def build_dimensions(sources: dict[str, pd.DataFrame], race_map: pd.DataFrame):
 
     lap_totals = results.groupby("raceId", as_index=False)["laps"].max().rename(columns={"laps": "total_laps"})
     race_base = races.merge(race_map[["raceId", "meeting_key", "session_key"]], on="raceId", how="left", validate="one_to_one")
+    race_base = race_base.merge(ergast_race_map, on="raceId", how="left", validate="one_to_one")
     race_base = race_base.merge(lap_totals, on="raceId", how="left", validate="one_to_one")
     race_base = race_base.sort_values(["year", "round"]).reset_index(drop=True)
     date_text = race_base["date"].astype(str) + " " + race_base["time"].fillna("00:00:00").astype(str).str.rstrip("Z")
@@ -380,6 +438,8 @@ def build_dimensions(sources: dict[str, pd.DataFrame], race_map: pd.DataFrame):
         "total_laps": nullable_int(race_base["total_laps"]),
         "openf1_meeting_key": nullable_int(race_base["meeting_key"]),
         "openf1_session_key": nullable_int(race_base["session_key"]),
+        "ergast_verified": race_base["ergast_verified"].fillna(False).astype(bool),
+        "ergast_race_url": race_base["ergast_race_url"].map(normalize_text),
     })
 
     dim_weather, weather_by_session = build_weather(sources, race_map)
@@ -502,6 +562,103 @@ def build_facts(sources, dims, race_map, weather_by_session):
     return {"fact_race_result": fact_race_result, "fact_pit_stop": fact_pit_stop}
 
 
+def build_standing_facts(
+    sources: dict[str, pd.DataFrame],
+    dims: dict[str, pd.DataFrame],
+) -> dict[str, pd.DataFrame]:
+    """Build periodic snapshot facts from Ergast standings after each round."""
+    race_lookup = sources["races_scope"][["raceId", "year", "round", "date"]].merge(
+        dims["dim_race"][["race_id", "race_key"]],
+        left_on="raceId",
+        right_on="race_id",
+        how="left",
+        validate="one_to_one",
+    )
+    race_lookup["date_key"] = pd.to_datetime(race_lookup["date"]).dt.strftime("%Y%m%d").astype(int)
+
+    driver_lookup = dims["dim_driver"][["driver_key", "driver_ref"]]
+    constructor_lookup = sources["constructors.csv"][["constructorId", "constructorRef"]].merge(
+        dims["dim_constructor"][["constructor_id", "constructor_key"]],
+        left_on="constructorId",
+        right_on="constructor_id",
+        how="inner",
+        validate="one_to_one",
+    )[["constructorRef", "constructor_key"]]
+
+    driver_stage = sources["ergast_driver_standings_scope"].copy()
+    driver_stage["season"] = pd.to_numeric(driver_stage["season"], errors="raise").astype(int)
+    driver_stage["round"] = pd.to_numeric(driver_stage["round"], errors="raise").astype(int)
+    if driver_stage.duplicated(["season", "round", "driver_id"]).any():
+        raise ValueError("Duplicate Ergast driver-standing grain: season + round + driver")
+    driver_stage = driver_stage.merge(
+        race_lookup[["year", "round", "date_key", "race_key"]],
+        left_on=["season", "round"],
+        right_on=["year", "round"],
+        how="left",
+        validate="many_to_one",
+    )
+    driver_stage = driver_stage.merge(
+        driver_lookup,
+        left_on="driver_id",
+        right_on="driver_ref",
+        how="left",
+        validate="many_to_one",
+    )
+    driver_keys = ["date_key", "race_key", "driver_key"]
+    if driver_stage[driver_keys].isna().any().any():
+        missing = driver_stage[driver_stage[driver_keys].isna().any(axis=1)]
+        raise ValueError(f"Unmatched Ergast driver standings: {len(missing)} rows")
+    driver_stage = driver_stage.sort_values(["season", "round", "position", "driver_id"]).reset_index(drop=True)
+    fact_driver_standing = pd.DataFrame({
+        "driver_standing_snapshot_key": range(1, len(driver_stage) + 1),
+        "date_key": driver_stage["date_key"].astype(int),
+        "race_key": driver_stage["race_key"].astype(int),
+        "driver_key": driver_stage["driver_key"].astype(int),
+        "championship_position": nullable_int(driver_stage["position"]),
+        "championship_points": pd.to_numeric(driver_stage["points"], errors="raise"),
+        "championship_wins": nullable_int(driver_stage["wins"]),
+    })
+
+    constructor_stage = sources["ergast_constructor_standings_scope"].copy()
+    constructor_stage["season"] = pd.to_numeric(constructor_stage["season"], errors="raise").astype(int)
+    constructor_stage["round"] = pd.to_numeric(constructor_stage["round"], errors="raise").astype(int)
+    if constructor_stage.duplicated(["season", "round", "constructor_id"]).any():
+        raise ValueError("Duplicate Ergast constructor-standing grain: season + round + constructor")
+    constructor_stage = constructor_stage.merge(
+        race_lookup[["year", "round", "date_key", "race_key"]],
+        left_on=["season", "round"],
+        right_on=["year", "round"],
+        how="left",
+        validate="many_to_one",
+    )
+    constructor_stage = constructor_stage.merge(
+        constructor_lookup,
+        left_on="constructor_id",
+        right_on="constructorRef",
+        how="left",
+        validate="many_to_one",
+    )
+    constructor_keys = ["date_key", "race_key", "constructor_key"]
+    if constructor_stage[constructor_keys].isna().any().any():
+        missing = constructor_stage[constructor_stage[constructor_keys].isna().any(axis=1)]
+        raise ValueError(f"Unmatched Ergast constructor standings: {len(missing)} rows")
+    constructor_stage = constructor_stage.sort_values(["season", "round", "position", "constructor_id"]).reset_index(drop=True)
+    fact_constructor_standing = pd.DataFrame({
+        "constructor_standing_snapshot_key": range(1, len(constructor_stage) + 1),
+        "date_key": constructor_stage["date_key"].astype(int),
+        "race_key": constructor_stage["race_key"].astype(int),
+        "constructor_key": constructor_stage["constructor_key"].astype(int),
+        "championship_position": nullable_int(constructor_stage["position"]),
+        "championship_points": pd.to_numeric(constructor_stage["points"], errors="raise"),
+        "championship_wins": nullable_int(constructor_stage["wins"]),
+    })
+
+    return {
+        "fact_driver_standing_snapshot": fact_driver_standing,
+        "fact_constructor_standing_snapshot": fact_constructor_standing,
+    }
+
+
 def load_database(db_path: Path, tables: dict[str, pd.DataFrame]) -> None:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = db_path.with_suffix(db_path.suffix + ".tmp")
@@ -513,6 +670,7 @@ def load_database(db_path: Path, tables: dict[str, pd.DataFrame]) -> None:
             order = [
                 "dim_date", "dim_driver", "dim_constructor", "dim_circuit", "dim_race",
                 "dim_status", "dim_tyre", "dim_weather", "fact_race_result", "fact_pit_stop",
+                "fact_driver_standing_snapshot", "fact_constructor_standing_snapshot",
             ]
             for table_name in order:
                 frame = tables[table_name]
@@ -548,11 +706,14 @@ def main() -> None:
     print(f"Target: {args.db}")
     sources = load_sources(args.scope_from, args.scope_to)
     race_map = build_openf1_race_map(sources)
-    dims, weather_by_session = build_dimensions(sources, race_map)
+    ergast_race_map = build_ergast_race_map(sources)
+    dims, weather_by_session = build_dimensions(sources, race_map, ergast_race_map)
     facts = build_facts(sources, dims, race_map, weather_by_session)
-    tables = {**dims, **facts}
+    standing_facts = build_standing_facts(sources, dims)
+    tables = {**dims, **facts, **standing_facts}
     load_database(args.db, tables)
 
+    table_rows = {name: len(frame) for name, frame in tables.items()}
     summary = {
         "started_at_utc": started.isoformat(timespec="seconds"),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -563,19 +724,24 @@ def main() -> None:
             "races_scope": len(sources["races_scope"]),
             "results_scope": len(sources["results_scope"]),
             "pit_scope": len(sources["pit_scope"]),
+            "ergast_races": len(sources["ergast_races_scope"]),
+            "ergast_driver_standings": len(sources["ergast_driver_standings_scope"]),
+            "ergast_constructor_standings": len(sources["ergast_constructor_standings_scope"]),
         },
         "source_metrics": {
             "total_points": float(pd.to_numeric(sources["results_scope"]["points"], errors="coerce").sum()),
             "total_pit_duration_ms": int(pd.to_numeric(sources["pit_scope"]["milliseconds"], errors="coerce").sum()),
         },
-        "table_rows": {name: len(frame) for name, frame in tables.items()},
+        "table_rows": table_rows,
         "openf1_races_matched": int(race_map["session_key"].notna().sum()),
+        "ergast_races_verified": int(ergast_race_map["ergast_verified"].sum()),
     }
     SUMMARY_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\nLoaded:")
-    for name, count in summary["table_rows"].items():
+    for name, count in table_rows.items():
         print(f"  {name:<22} {count:>8,}")
     print(f"OpenF1 race matches: {summary['openf1_races_matched']}")
+    print(f"Ergast race verifications: {summary['ergast_races_verified']}")
     print(f"Summary: {SUMMARY_PATH.relative_to(ROOT)}")
 
 

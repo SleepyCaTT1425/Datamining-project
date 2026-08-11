@@ -15,3 +15,11 @@
 - AI suggestion: Track the validated DuckDB snapshot used by the app, preserve ignores for DuckDB WAL/temp files, document the Community Cloud repository coordinates, and push the deployment state to `main`
 - Used or edited by group: ใช้แนวทาง track เฉพาะ `f1_dw.duckdb` สำหรับ deploy โดยยัง ignore working files
 - Verification: ตรวจ database SHA-256 กับ ETL summary, ตรวจว่าไฟล์ไม่ถูก ignore, รัน Dashboard tests และตรวจสถานะ remote หลัง push
+
+## Prompt 3 — Repair Ergast Source Lineage
+
+- Date: 2026-08-11
+- Prompt: ตรวจพบว่า Ergast API ถูกดึงและ profile แล้ว แต่ transform/load ไม่ได้นำ staging ไปใช้ ให้ย้อนซ่อม ETL ทีละส่วน โดยเริ่มจาก Ergast races และ driver/constructor standings
+- AI suggestion: ใช้ `ergast_races.csv` ตรวจ conformance ของวันและสนามใน `dim_race`; แยก standings เป็น periodic snapshot facts เพื่อไม่รวมคะแนนสะสมกับคะแนนรายสนามและไม่ทำให้เกิด double counting
+- Used or edited by group: เพิ่ม Ergast staging เป็น input, เพิ่ม `ergast_verified`/source URL ใน `dim_race`, สร้าง `fact_driver_standing_snapshot` และ `fact_constructor_standing_snapshot`, และเพิ่ม source-level validation
+- Verification: ใช้ red-green tests, ตรวจ race match 46/46, driver snapshots 981 แถว, constructor snapshots 460 แถว, ตรวจ grain/PK/FK/range และรัน warehouse validation 77/77 checks

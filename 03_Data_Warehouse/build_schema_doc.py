@@ -5,7 +5,7 @@ build_schema_doc.py  --  ขั้นตอนที่ 3: ออกแบบ Da
   03_Data_Warehouse/star_schema.html   <- เอกสารพร้อมแผนภาพความสัมพันธ์ เปิดด้วยเบราว์เซอร์
   03_Data_Warehouse/create_tables.sql  <- DDL สำหรับสร้างตารางจริง (DuckDB / SQLite)
 
-ออกแบบตาม Kimball: 2 Fact + 8 Dimension (โจทย์ขอ 1 Fact + 5 Dimension เป็นอย่างน้อย)
+ออกแบบตาม Kimball: 4 Fact + 8 Dimension (โจทย์ขอ 1 Fact + 5 Dimension เป็นอย่างน้อย)
 จำนวนแถวโดยประมาณอ่านจากไฟล์จริงใน 01_Raw_Data ตอน build ไม่ได้พิมพ์ทิ้งไว้
 
 การใช้งาน:  python 03_Data_Warehouse/build_schema_doc.py
@@ -37,7 +37,7 @@ SCHEMA = [
         "grain": "1 แถว = ผลการลงแข่งของนักขับ 1 คน ด้วยรถ 1 คัน ใน 1 การแข่งขัน",
         "grain_note": "ประกาศ grain ระดับ 'คันรถ' ไม่ใช่ 'นักขับ' เพื่อรองรับกรณีนักขับเปลี่ยนรถกลางการแข่ง (DQ-06)",
         "event": "บันทึกเหตุการณ์ 'รถคันหนึ่งจบการแข่งขันหนึ่งรายการ' ไม่ว่าจะจบครบระยะหรือออกจากการแข่งกลางคัน",
-        "source": "results.csv + status.csv + races.csv (+ ergast_driver_standings_by_round.csv)",
+        "source": "results.csv + status.csv + races.csv + OpenF1 weather enrichment",
         "columns": [
             ("race_result_key", "BIGINT", "PK", "", "Surrogate key เรียงลำดับ"),
             ("result_id", "INTEGER", "DD", "", "รหัสเดิมจาก results.csv ใช้สืบกลับต้นทาง"),
@@ -72,7 +72,7 @@ SCHEMA = [
         "grain": "1 แถว = การเข้าพิท 1 ครั้ง ของนักขับ 1 คน ใน 1 การแข่งขัน",
         "grain_note": "เป็น Fact คนละ grain กับ fact_race_result (ละเอียดกว่า) จึงต้องแยกตาราง ห้ามยัดรวมกัน",
         "event": "บันทึกเหตุการณ์ 'รถเข้าช่องพิทเพื่อเปลี่ยนยาง' แต่ละครั้ง",
-        "source": "pit_stops.csv (2011+) + openf1_pit_stops.csv & openf1_stints.csv (2023-2024)",
+        "source": "pit_stops.csv (2011+) + openf1_stints.csv (2023-2024)",
         "columns": [
             ("pit_stop_key", "BIGINT", "PK", "", "Surrogate key"),
             ("date_key", "INTEGER", "FK", "dim_date", "วันที่แข่ง"),
@@ -90,6 +90,40 @@ SCHEMA = [
             ("tyre_age_at_start_laps", "SMALLINT", "M", "", "อายุยางตอนใส่ (รอบ) — จาก OpenF1"),
             ("stint_length_laps", "SMALLINT", "M", "", "จำนวนรอบที่วิ่งด้วยยางชุดนั้น"),
             ("race_progress_pct", "DECIMAL(5,2)", "M", "", "lap_number ÷ จำนวนรอบทั้งหมด × 100"),
+        ],
+    },
+    {
+        "name": "fact_driver_standing_snapshot", "type": "fact",
+        "title": "อันดับสะสมนักขับหลังจบแต่ละสนาม",
+        "grain": "1 แถว = อันดับสะสมของนักขับ 1 คน หลังจบการแข่งขัน 1 รอบ",
+        "grain_note": "Periodic snapshot แยกจากผลการแข่งขัน เพื่อไม่ให้นำคะแนนสะสมไป SUM ซ้ำกับคะแนนรายสนาม",
+        "event": "บันทึกสถานะคะแนนและอันดับแชมป์โลกของนักขับหลังจบแต่ละสนาม",
+        "source": "ergast_driver_standings_by_round.csv (Ergast/Jolpica API)",
+        "columns": [
+            ("driver_standing_snapshot_key", "BIGINT", "PK", "", "Surrogate key"),
+            ("date_key", "INTEGER", "FK", "dim_date", "วันที่จบการแข่งขันรอบนั้น"),
+            ("race_key", "INTEGER", "FK", "dim_race", "การแข่งขันรอบที่ snapshot ถูกบันทึก"),
+            ("driver_key", "INTEGER", "FK", "dim_driver", "นักขับ"),
+            ("championship_position", "SMALLINT", "M", "", "อันดับแชมป์โลกสะสมหลังจบรอบ"),
+            ("championship_points", "DECIMAL(8,2)", "M", "", "คะแนนแชมป์โลกสะสมหลังจบรอบ (non-additive ข้ามเวลา)"),
+            ("championship_wins", "SMALLINT", "M", "", "จำนวนชัยชนะสะสมหลังจบรอบ"),
+        ],
+    },
+    {
+        "name": "fact_constructor_standing_snapshot", "type": "fact",
+        "title": "อันดับสะสมทีมหลังจบแต่ละสนาม",
+        "grain": "1 แถว = อันดับสะสมของทีม 1 ทีม หลังจบการแข่งขัน 1 รอบ",
+        "grain_note": "Periodic snapshot แยกจากผลการแข่งขัน เพราะคะแนนสะสมเป็น non-additive ข้ามเวลา",
+        "event": "บันทึกสถานะคะแนนและอันดับแชมป์โลกประเภททีมหลังจบแต่ละสนาม",
+        "source": "ergast_constructor_standings_by_round.csv (Ergast/Jolpica API)",
+        "columns": [
+            ("constructor_standing_snapshot_key", "BIGINT", "PK", "", "Surrogate key"),
+            ("date_key", "INTEGER", "FK", "dim_date", "วันที่จบการแข่งขันรอบนั้น"),
+            ("race_key", "INTEGER", "FK", "dim_race", "การแข่งขันรอบที่ snapshot ถูกบันทึก"),
+            ("constructor_key", "INTEGER", "FK", "dim_constructor", "ทีมแข่ง"),
+            ("championship_position", "SMALLINT", "M", "", "อันดับแชมป์โลกประเภททีมหลังจบรอบ"),
+            ("championship_points", "DECIMAL(8,2)", "M", "", "คะแนนทีมสะสมหลังจบรอบ (non-additive ข้ามเวลา)"),
+            ("championship_wins", "SMALLINT", "M", "", "จำนวนชัยชนะสะสมหลังจบรอบ"),
         ],
     },
     # ---------------------------------------------------------------- DIMENSIONS
@@ -150,7 +184,7 @@ SCHEMA = [
     {
         "name": "dim_circuit", "type": "dim", "title": "มิติสนามแข่ง",
         "grain": "1 แถว = 1 สนาม", "scd": "Type 1",
-        "source": "circuits.csv + circuit_alias.csv (mapping ชื่อจาก OpenF1)",
+        "source": "circuits.csv + location จาก OpenF1 session ที่เชื่อมผ่านรายการแข่ง",
         "columns": [
             ("circuit_key", "INTEGER", "PK", "", "Surrogate key"),
             ("circuit_id", "INTEGER", "A", "", "Natural key"),
@@ -180,6 +214,8 @@ SCHEMA = [
             ("total_laps", "SMALLINT", "A", "", "จำนวนรอบทั้งหมดของรายการ"),
             ("openf1_meeting_key", "INTEGER", "A", "", "คีย์เชื่อมกลับ OpenF1 API"),
             ("openf1_session_key", "INTEGER", "A", "", "คีย์ session ของรอบ Race"),
+            ("ergast_verified", "BOOLEAN", "A", "", "วันที่และสนามตรงกับ Ergast/Jolpica API"),
+            ("ergast_race_url", "VARCHAR(300)", "A", "", "URL รายการแข่งขันจาก Ergast/Jolpica API"),
         ],
     },
     {
@@ -228,6 +264,8 @@ STAR = {
                          "dim_status", "dim_constructor", "dim_driver"],
     "fact_pit_stop": ["dim_date", "dim_race", "dim_circuit", "dim_weather",
                       "dim_tyre", "dim_constructor", "dim_driver"],
+    "fact_driver_standing_snapshot": ["dim_date", "dim_race", "dim_driver"],
+    "fact_constructor_standing_snapshot": ["dim_date", "dim_race", "dim_constructor"],
 }
 
 MEASURES = [
@@ -281,6 +319,10 @@ def estimate_rows():
     }
     if (STAGE / "openf1_stints.csv").exists():
         est["dim_tyre"] = int(pd.read_csv(STAGE / "openf1_stints.csv")["compound"].nunique()) + 1
+    if (STAGE / "ergast_driver_standings_by_round.csv").exists():
+        est["fact_driver_standing_snapshot"] = len(pd.read_csv(STAGE / "ergast_driver_standings_by_round.csv"))
+    if (STAGE / "ergast_constructor_standings_by_round.csv").exists():
+        est["fact_constructor_standing_snapshot"] = len(pd.read_csv(STAGE / "ergast_constructor_standings_by_round.csv"))
     return est
 
 
@@ -538,7 +580,7 @@ def build_html(est):
   <span class="chip"><b>{len(dims)}</b> Dimension Tables</span>
   <span class="chip"><b>{total_m}</b> Measures</span>
   <span class="chip"><b>3</b> แหล่งข้อมูล (CSV + OpenF1 API + Ergast API)</span>
-  <span class="chip">~<b>{est.get('fact_race_result', 0) + est.get('fact_pit_stop', 0):,}</b> แถวใน Fact</span>
+  <span class="chip">~<b>{sum(est.get(f['name'], 0) for f in facts):,}</b> แถวใน Fact</span>
 </div>
 <p class="lead" style="font-size:.9rem">คลิกกล่องใดก็ได้ในแผนภาพเพื่อกระโดดไปดูรายละเอียดคอลัมน์ของตารางนั้น</p>
 <nav class="toc">{toc}</nav>
@@ -549,9 +591,9 @@ def build_html(est):
 <h2>2. เหตุผลของการออกแบบ</h2>
 <div class="panel">
 <ul>
-<li><b>ทำไมต้อง 2 Fact:</b> ผลการแข่งขันมี grain ระดับ "1 นักขับต่อ 1 สนาม" ส่วนการเข้าพิทมี grain ระดับ
+<li><b>ทำไมต้องแยก Fact:</b> ผลการแข่งขันมี grain ระดับ "1 นักขับต่อ 1 สนาม" ส่วนการเข้าพิทมี grain ระดับ
 "1 ครั้งที่เข้าพิท" ซึ่งละเอียดกว่า ถ้ายัดไว้ตารางเดียวกันคะแนนจะถูกนับซ้ำตามจำนวนครั้งที่เข้าพิท
-(fan-out) จึงต้องแยกเป็น 2 Fact ที่ใช้ Dimension ร่วมกัน (Conformed Dimensions)</li>
+(fan-out) ส่วน standings เป็น periodic snapshot ที่มีคะแนนสะสมแบบ non-additive จึงแยกอีก 2 Fact และใช้ Dimension ร่วมกัน</li>
 <li><b>ทำไมขอบเขตเริ่มปี {SCOPE_FROM}:</b> ก่อนหน้านั้น <code>fastestLapTime</code> ว่าง 100%
 (FIA เริ่มบันทึกปี 2004) และ <code>constructorId</code> ถูกใช้ซ้ำข้ามยุคจนสถิติทีมเพี้ยน
 ตามที่พบในรายงานคุณภาพข้อมูล DQ-02 และ DQ-10</li>
@@ -564,8 +606,7 @@ def build_html(est):
 
 <h2>3. Bus Matrix — Dimension ที่ใช้ร่วมกัน</h2>
 <div class="panel">{bus_matrix()}
-<p class="lead" style="margin:12px 0 0;font-size:.86rem">Dimension 5 ตัวถูกใช้ร่วมกันทั้ง 2 Fact
-(Conformed) จึงเปรียบเทียบข้าม Fact ได้ เช่น ถามว่า "ทีมที่เข้าพิทเร็วที่สุด ทำคะแนนดีกว่าจริงไหม"</p></div>
+<p class="lead" style="margin:12px 0 0;font-size:.86rem">Conformed Dimensions ทำให้เชื่อมผลการแข่งขัน การเข้าพิท และ snapshot standings ได้โดยไม่ผสม grain</p></div>
 
 <h2>4. Measures สำหรับวัด Business Performance</h2>
 <div class="panel">

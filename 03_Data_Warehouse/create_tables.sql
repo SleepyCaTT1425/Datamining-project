@@ -72,7 +72,9 @@ CREATE TABLE IF NOT EXISTS dim_race (
     is_sprint_weekend          BOOLEAN,
     total_laps                 SMALLINT,
     openf1_meeting_key         INTEGER,
-    openf1_session_key         INTEGER
+    openf1_session_key         INTEGER,
+    ergast_verified            BOOLEAN,
+    ergast_race_url            VARCHAR(300)
 );
 
 -- dim_status: 1 แถว = 1 สถานะ
@@ -165,4 +167,32 @@ CREATE TABLE IF NOT EXISTS fact_pit_stop (
     FOREIGN KEY (circuit_key) REFERENCES dim_circuit(circuit_key),
     FOREIGN KEY (tyre_key) REFERENCES dim_tyre(tyre_key),
     FOREIGN KEY (weather_key) REFERENCES dim_weather(weather_key)
+);
+
+-- fact_driver_standing_snapshot: 1 แถว = อันดับสะสมของนักขับ 1 คน หลังจบการแข่งขัน 1 รอบ
+CREATE TABLE IF NOT EXISTS fact_driver_standing_snapshot (
+    driver_standing_snapshot_key BIGINT PRIMARY KEY,
+    date_key                   INTEGER NOT NULL,
+    race_key                   INTEGER NOT NULL,
+    driver_key                 INTEGER NOT NULL,
+    championship_position      SMALLINT,
+    championship_points        DECIMAL(8,2),
+    championship_wins          SMALLINT,
+    FOREIGN KEY (date_key) REFERENCES dim_date(date_key),
+    FOREIGN KEY (race_key) REFERENCES dim_race(race_key),
+    FOREIGN KEY (driver_key) REFERENCES dim_driver(driver_key)
+);
+
+-- fact_constructor_standing_snapshot: 1 แถว = อันดับสะสมของทีม 1 ทีม หลังจบการแข่งขัน 1 รอบ
+CREATE TABLE IF NOT EXISTS fact_constructor_standing_snapshot (
+    constructor_standing_snapshot_key BIGINT PRIMARY KEY,
+    date_key                   INTEGER NOT NULL,
+    race_key                   INTEGER NOT NULL,
+    constructor_key            INTEGER NOT NULL,
+    championship_position      SMALLINT,
+    championship_points        DECIMAL(8,2),
+    championship_wins          SMALLINT,
+    FOREIGN KEY (date_key) REFERENCES dim_date(date_key),
+    FOREIGN KEY (race_key) REFERENCES dim_race(race_key),
+    FOREIGN KEY (constructor_key) REFERENCES dim_constructor(constructor_key)
 );

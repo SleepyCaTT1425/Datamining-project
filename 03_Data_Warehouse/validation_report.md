@@ -1,9 +1,9 @@
 # Data Warehouse Validation Report
 
-สร้างเมื่อ: 2026-08-11T06:20:42+00:00
+สร้างเมื่อ: 2026-08-11T15:30:48+00:00
 Database: `f1_dw.duckdb`
 
-## สรุป: PASS — 58/58 checks ผ่าน
+## สรุป: PASS — 77/77 checks ผ่าน
 
 ## จำนวนแถว
 
@@ -19,17 +19,20 @@ Database: `f1_dw.duckdb`
 | dim_weather | 14 |
 | fact_race_result | 10,079 |
 | fact_pit_stop | 11,371 |
+| fact_driver_standing_snapshot | 981 |
+| fact_constructor_standing_snapshot | 460 |
 
 ## Coverage
 
 - Race sessions ที่เชื่อม OpenF1 ได้: **46**
+- Races ที่ตรวจตรงกับ Ergast/Jolpica API: **46**
 - Pit-stop rows ที่เชื่อมชนิดยางได้: **1,730**
 
 ## Checks
 
 | result | check | actual | expected | detail |
 |---|---|---:|---:|---|
-| PASS | Expected table set | ['dim_circuit', 'dim_constructor', 'dim_date', 'dim_driver', 'dim_race', 'dim_status', 'dim_tyre', 'dim_weather', 'fact_pit_stop', 'fact_race_result'] | ['dim_circuit', 'dim_constructor', 'dim_date', 'dim_driver', 'dim_race', 'dim_status', 'dim_tyre', 'dim_weather', 'fact_pit_stop', 'fact_race_result'] | 2 facts + 8 dimensions |
+| PASS | Expected table set | ['dim_circuit', 'dim_constructor', 'dim_date', 'dim_driver', 'dim_race', 'dim_status', 'dim_tyre', 'dim_weather', 'fact_constructor_standing_snapshot', 'fact_driver_standing_snapshot', 'fact_pit_stop', 'fact_race_result'] | ['dim_circuit', 'dim_constructor', 'dim_date', 'dim_driver', 'dim_race', 'dim_status', 'dim_tyre', 'dim_weather', 'fact_constructor_standing_snapshot', 'fact_driver_standing_snapshot', 'fact_pit_stop', 'fact_race_result'] | 4 facts + 8 dimensions |
 | PASS | dim_date not empty | True | True |  |
 | PASS | dim_date.date_key unique | 0 | 0 |  |
 | PASS | dim_date.date_key not null | 0 | 0 |  |
@@ -60,6 +63,12 @@ Database: `f1_dw.duckdb`
 | PASS | fact_pit_stop not empty | True | True |  |
 | PASS | fact_pit_stop.pit_stop_key unique | 0 | 0 |  |
 | PASS | fact_pit_stop.pit_stop_key not null | 0 | 0 |  |
+| PASS | fact_driver_standing_snapshot not empty | True | True |  |
+| PASS | fact_driver_standing_snapshot.driver_standing_snapshot_key unique | 0 | 0 |  |
+| PASS | fact_driver_standing_snapshot.driver_standing_snapshot_key not null | 0 | 0 |  |
+| PASS | fact_constructor_standing_snapshot not empty | True | True |  |
+| PASS | fact_constructor_standing_snapshot.constructor_standing_snapshot_key unique | 0 | 0 |  |
+| PASS | fact_constructor_standing_snapshot.constructor_standing_snapshot_key not null | 0 | 0 |  |
 | PASS | FK fact_race_result.date_key -> dim_date.date_key | 0 | 0 |  |
 | PASS | FK fact_race_result.race_key -> dim_race.race_key | 0 | 0 |  |
 | PASS | FK fact_race_result.driver_key -> dim_driver.driver_key | 0 | 0 |  |
@@ -74,6 +83,12 @@ Database: `f1_dw.duckdb`
 | PASS | FK fact_pit_stop.circuit_key -> dim_circuit.circuit_key | 0 | 0 |  |
 | PASS | FK fact_pit_stop.tyre_key -> dim_tyre.tyre_key | 0 | 0 |  |
 | PASS | FK fact_pit_stop.weather_key -> dim_weather.weather_key | 0 | 0 |  |
+| PASS | FK fact_driver_standing_snapshot.date_key -> dim_date.date_key | 0 | 0 |  |
+| PASS | FK fact_driver_standing_snapshot.race_key -> dim_race.race_key | 0 | 0 |  |
+| PASS | FK fact_driver_standing_snapshot.driver_key -> dim_driver.driver_key | 0 | 0 |  |
+| PASS | FK fact_constructor_standing_snapshot.date_key -> dim_date.date_key | 0 | 0 |  |
+| PASS | FK fact_constructor_standing_snapshot.race_key -> dim_race.race_key | 0 | 0 |  |
+| PASS | FK fact_constructor_standing_snapshot.constructor_key -> dim_constructor.constructor_key | 0 | 0 |  |
 | PASS | Race fact row count matches scoped source | 10079 | 10079 |  |
 | PASS | positions_gained formula | 0 | 0 |  |
 | PASS | is_win formula | 0 | 0 |  |
@@ -87,3 +102,10 @@ Database: `f1_dw.duckdb`
 | PASS | Race progress range | 0 | 0 |  |
 | PASS | Pit-stop business grain unique | 0 | 0 |  |
 | PASS | Total pit duration preserved | 969155965 | 969155965 |  |
+| PASS | Driver-standing fact row count matches Ergast staging | 981 | 981 |  |
+| PASS | Driver-standing snapshot grain unique | 0 | 0 |  |
+| PASS | Driver-standing measures valid | 0 | 0 |  |
+| PASS | Constructor-standing fact row count matches Ergast staging | 460 | 460 |  |
+| PASS | Constructor-standing snapshot grain unique | 0 | 0 |  |
+| PASS | Constructor-standing measures valid | 0 | 0 |  |
+| PASS | Ergast race verification coverage | 46 | 46 |  |

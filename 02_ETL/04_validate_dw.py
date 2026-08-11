@@ -24,6 +24,8 @@ EXPECTED_TABLES = {
     "dim_circuit": "circuit_key", "dim_race": "race_key", "dim_status": "status_key",
     "dim_tyre": "tyre_key", "dim_weather": "weather_key",
     "fact_race_result": "race_result_key", "fact_pit_stop": "pit_stop_key",
+    "fact_driver_standing_snapshot": "driver_standing_snapshot_key",
+    "fact_constructor_standing_snapshot": "constructor_standing_snapshot_key",
 }
 
 FOREIGN_KEYS = [
@@ -41,6 +43,12 @@ FOREIGN_KEYS = [
     ("fact_pit_stop", "circuit_key", "dim_circuit", "circuit_key"),
     ("fact_pit_stop", "tyre_key", "dim_tyre", "tyre_key"),
     ("fact_pit_stop", "weather_key", "dim_weather", "weather_key"),
+    ("fact_driver_standing_snapshot", "date_key", "dim_date", "date_key"),
+    ("fact_driver_standing_snapshot", "race_key", "dim_race", "race_key"),
+    ("fact_driver_standing_snapshot", "driver_key", "dim_driver", "driver_key"),
+    ("fact_constructor_standing_snapshot", "date_key", "dim_date", "date_key"),
+    ("fact_constructor_standing_snapshot", "race_key", "dim_race", "race_key"),
+    ("fact_constructor_standing_snapshot", "constructor_key", "dim_constructor", "constructor_key"),
 ]
 
 
@@ -66,7 +74,7 @@ def main() -> None:
 
     with duckdb.connect(str(args.db), read_only=True) as connection:
         tables = {row[0] for row in connection.execute("SHOW TABLES").fetchall()}
-        check("Expected table set", sorted(tables), sorted(EXPECTED_TABLES), "2 facts + 8 dimensions")
+        check("Expected table set", sorted(tables), sorted(EXPECTED_TABLES), "4 facts + 8 dimensions")
 
         row_counts = {}
         for table, primary_key in EXPECTED_TABLES.items():
@@ -152,8 +160,48 @@ def main() -> None:
                 actual_pit_ms = int(scalar(connection, "SELECT COALESCE(SUM(pit_duration_ms), 0) FROM fact_pit_stop"))
                 check("Total pit duration preserved", actual_pit_ms, expected_pit_ms)
 
+        if "fact_driver_standing_snapshot" in tables:
+            expected = summary.get("source_rows", {}).get("ergast_driver_standings")
+            if expected is not None:
+                check("Driver-standing fact row count matches Ergast staging", row_counts["fact_driver_standing_snapshot"], expected)
+            duplicate_driver_snapshots = scalar(connection, """
+                SELECT COUNT(*) FROM (
+                    SELECT race_key, driver_key
+                    FROM fact_driver_standing_snapshot
+                    GROUP BY ALL HAVING COUNT(*) > 1
+                )
+            """)
+            check("Driver-standing snapshot grain unique", duplicate_driver_snapshots, 0)
+            invalid_driver_standings = scalar(connection, """
+                SELECT COUNT(*) FROM fact_driver_standing_snapshot
+                WHERE championship_position < 1 OR championship_points < 0 OR championship_wins < 0
+            """)
+            check("Driver-standing measures valid", invalid_driver_standings, 0)
+
+        if "fact_constructor_standing_snapshot" in tables:
+            expected = summary.get("source_rows", {}).get("ergast_constructor_standings")
+            if expected is not None:
+                check("Constructor-standing fact row count matches Ergast staging", row_counts["fact_constructor_standing_snapshot"], expected)
+            duplicate_constructor_snapshots = scalar(connection, """
+                SELECT COUNT(*) FROM (
+                    SELECT race_key, constructor_key
+                    FROM fact_constructor_standing_snapshot
+                    GROUP BY ALL HAVING COUNT(*) > 1
+                )
+            """)
+            check("Constructor-standing snapshot grain unique", duplicate_constructor_snapshots, 0)
+            invalid_constructor_standings = scalar(connection, """
+                SELECT COUNT(*) FROM fact_constructor_standing_snapshot
+                WHERE championship_position < 1 OR championship_points < 0 OR championship_wins < 0
+            """)
+            check("Constructor-standing measures valid", invalid_constructor_standings, 0)
+
         openf1_matches = scalar(connection, "SELECT COUNT(*) FROM dim_race WHERE openf1_session_key IS NOT NULL") if "dim_race" in tables else 0
         known_tyre_rows = scalar(connection, "SELECT COUNT(*) FROM fact_pit_stop WHERE tyre_key <> -1") if "fact_pit_stop" in tables else 0
+        ergast_verified = scalar(connection, "SELECT COUNT(*) FROM dim_race WHERE ergast_verified") if "dim_race" in tables else 0
+        expected_ergast_verified = summary.get("ergast_races_verified")
+        if expected_ergast_verified is not None:
+            check("Ergast race verification coverage", ergast_verified, expected_ergast_verified)
 
     passed_count = sum(item["passed"] for item in checks)
     failed = [item for item in checks if not item["passed"]]
@@ -168,6 +216,7 @@ def main() -> None:
     lines += [
         "", "## Coverage", "",
         f"- Race sessions ที่เชื่อม OpenF1 ได้: **{openf1_matches:,}**",
+        f"- Races ที่ตรวจตรงกับ Ergast/Jolpica API: **{ergast_verified:,}**",
         f"- Pit-stop rows ที่เชื่อมชนิดยางได้: **{known_tyre_rows:,}**", "",
         "## Checks", "", "| result | check | actual | expected | detail |", "|---|---|---:|---:|---|",
     ]

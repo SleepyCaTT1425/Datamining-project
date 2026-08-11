@@ -1,0 +1,89 @@
+"""Integration tests for source-to-warehouse ETL lineage."""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PATH = ROOT / "02_ETL" / "03_transform_load.py"
+
+
+def load_etl_module():
+    spec = importlib.util.spec_from_file_location("transform_load", MODULE_PATH)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_ergast_races_enrich_race_dimension() -> None:
+    etl = load_etl_module()
+    sources = etl.load_sources(2000, 2024)
+
+    openf1_race_map = etl.build_openf1_race_map(sources)
+    ergast_race_map = etl.build_ergast_race_map(sources)
+    dimensions, _ = etl.build_dimensions(
+        sources, openf1_race_map, ergast_race_map
+    )
+
+    races = dimensions["dim_race"]
+    verified = races[races["ergast_verified"]]
+
+    assert len(verified) == 46
+    assert verified["race_key"].is_unique
+    assert verified["ergast_race_url"].notna().all()
+
+
+def test_ergast_standings_become_snapshot_facts() -> None:
+    etl = load_etl_module()
+    sources = etl.load_sources(2000, 2024)
+    openf1_race_map = etl.build_openf1_race_map(sources)
+    ergast_race_map = etl.build_ergast_race_map(sources)
+    dimensions, _ = etl.build_dimensions(
+        sources, openf1_race_map, ergast_race_map
+    )
+
+    facts = etl.build_standing_facts(sources, dimensions)
+    drivers = facts["fact_driver_standing_snapshot"]
+    constructors = facts["fact_constructor_standing_snapshot"]
+
+    assert len(drivers) == 981
+    assert len(constructors) == 460
+    assert not drivers.duplicated(["race_key", "driver_key"]).any()
+    assert not constructors.duplicated(["race_key", "constructor_key"]).any()
+    assert drivers[["date_key", "race_key", "driver_key"]].notna().all().all()
+    assert constructors[["date_key", "race_key", "constructor_key"]].notna().all().all()
+
+    driver_final = (
+        drivers.merge(
+            dimensions["dim_race"][["race_key", "season_year", "round_no"]],
+            on="race_key",
+            validate="many_to_one",
+        )
+        .merge(
+            dimensions["dim_driver"][["driver_key", "driver_ref"]],
+            on="driver_key",
+            validate="many_to_one",
+        )
+        .query("season_year == 2024 and round_no == 24 and driver_ref == 'max_verstappen'")
+        .iloc[0]
+    )
+    assert driver_final["championship_position"] == 1
+    assert driver_final["championship_points"] == 437
+
+
+def test_ergast_standings_respect_requested_year_scope() -> None:
+    etl = load_etl_module()
+    sources = etl.load_sources(2023, 2023)
+    openf1_race_map = etl.build_openf1_race_map(sources)
+    ergast_race_map = etl.build_ergast_race_map(sources)
+    dimensions, _ = etl.build_dimensions(
+        sources, openf1_race_map, ergast_race_map
+    )
+
+    facts = etl.build_standing_facts(sources, dimensions)
+
+    assert len(facts["fact_driver_standing_snapshot"]) == 462
+    assert len(facts["fact_constructor_standing_snapshot"]) == 220
