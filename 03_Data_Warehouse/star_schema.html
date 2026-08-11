@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Schema — Mini Data Warehouse: Formula 1</title>
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --fact:#dc2626; --factbg:#fef2f2; --dim:#2563eb; --dimbg:#eff6ff; --accent:#0f172a;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1020;--panel:#131a2c;--ink:#e5e7eb;--muted:#9ca3af;--line:#26304a;
+        --factbg:#2a1416;--dimbg:#101d38;--accent:#e5e7eb;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Segoe UI","Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:1.9rem;margin:0 0 6px}
+h2{font-size:1.35rem;margin:44px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{margin:0;font-size:1.1rem;font-family:ui-monospace,Consolas,monospace}
+.lead{color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem}
+.chip b{color:var(--fact)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--dim);background:var(--dimbg);
+          border:1px solid var(--line);border-radius:7px;padding:5px 11px}
+nav.toc a:hover{filter:brightness(.95)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.star{width:100%;height:auto;display:block}
+.star .rel{stroke:var(--dim);stroke-width:1.6;opacity:.45}
+.star .node rect{fill:var(--dimbg);stroke:var(--dim);stroke-width:1.6}
+.star .node.fact rect{fill:var(--factbg);stroke:var(--fact);stroke-width:2.4}
+.star .node{cursor:pointer}
+.star .node:hover rect{filter:brightness(1.06);stroke-width:3}
+.star text{text-anchor:middle;fill:var(--ink);font-family:inherit}
+.star .nname{font-size:15px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.star .fname{font-size:18px;fill:var(--fact)}
+.star .nmeta{font-size:12px;fill:var(--muted)}
+.star .nrows{font-size:14px;font-weight:700}
+.star .fklabel{font-size:11px;fill:var(--muted);font-family:ui-monospace,Consolas,monospace;
+               paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.star .card1,.star .cardN{font-size:12px;font-weight:700;fill:var(--dim);
+               paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.grid{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;scroll-margin-top:14px}
+.card.fact{border-left:5px solid var(--fact)}
+.card.dim{border-left:5px solid var(--dim)}
+.card>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.subtitle{color:var(--muted);font-size:.92rem}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;color:#fff}
+.t-fact{background:var(--fact)} .t-dim{background:var(--dim)}
+dl.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:0 0 14px;font-size:.9rem}
+dl.meta dt{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+dl.meta dd{margin:0 0 4px}
+dd.grain{font-weight:700;color:var(--fact)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.col-name{font-family:ui-monospace,Consolas,monospace;font-weight:600;white-space:nowrap}
+.col-type{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.col-note{color:var(--muted)}
+tr.k-PK .col-name{color:#c026d3} tr.k-FK .col-name{color:#2563eb} tr.k-M .col-name{color:#dc2626}
+.badge{font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:5px;color:#fff;white-space:nowrap}
+.b-PK{background:#c026d3}.b-FK{background:#2563eb}.b-DD{background:#0891b2}
+.b-M{background:#dc2626}.b-A{background:#94a3b8}
+.bus td{text-align:center;font-size:1rem}
+.bus .yes{color:var(--fact);font-weight:800}
+.bus .no{color:var(--line)}
+.bus th{font-family:ui-monospace,Consolas,monospace;font-size:.75rem}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:#fde68a55}100%{background:transparent}}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;
+    overflow-x:auto;font-size:.8rem;line-height:1.5}
+footer{margin-top:50px;color:var(--muted);font-size:.82rem;text-align:center}
+@media(max-width:760px){dl.meta{grid-template-columns:1fr}.wrap{padding:20px 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Data Warehouse Design — Formula 1 Performance Analytics</h1>
+<p class="lead">Dimensional Model แบบ Star Schema · ขอบเขตข้อมูลปี 2000–2024 ·
+สร้างจาก <code>03_Data_Warehouse/build_schema_doc.py</code></p>
+
+<div class="chips">
+  <span class="chip"><b>2</b> Fact Tables</span>
+  <span class="chip"><b>8</b> Dimension Tables</span>
+  <span class="chip"><b>21</b> Measures</span>
+  <span class="chip"><b>3</b> แหล่งข้อมูล (CSV + OpenF1 API + Ergast API)</span>
+  <span class="chip">~<b>21,450</b> แถวใน Fact</span>
+</div>
+<p class="lead" style="font-size:.9rem">คลิกกล่องใดก็ได้ในแผนภาพเพื่อกระโดดไปดูรายละเอียดคอลัมน์ของตารางนั้น</p>
+<nav class="toc"><a href="#fact_race_result">fact_race_result</a><a href="#fact_pit_stop">fact_pit_stop</a><a href="#dim_date">dim_date</a><a href="#dim_driver">dim_driver</a><a href="#dim_constructor">dim_constructor</a><a href="#dim_circuit">dim_circuit</a><a href="#dim_race">dim_race</a><a href="#dim_status">dim_status</a><a href="#dim_tyre">dim_tyre</a><a href="#dim_weather">dim_weather</a></nav>
+
+<h2>1. แผนภาพความสัมพันธ์ (Star Schema)</h2>
+<div class="panel"><h3 style="margin-bottom:2px">fact_race_result</h3><p class="lead" style="margin:2px 0 6px">1 แถว = ผลการลงแข่งของนักขับ 1 คน ด้วยรถ 1 คัน ใน 1 การแข่งขัน</p><svg viewBox="0 0 960 660" class="star" role="img" aria-label="แผนภาพ star schema ของ fact_race_result">
+<line x1="117" y1="105" x2="480" y2="330" class="rel"/>
+<text x="199" y="156" class="card1">1</text>
+<text x="380" y="268" class="cardN">N</text>
+<text x="306" y="222" class="fklabel">date_key</text>
+<line x1="480" y1="43" x2="480" y2="330" class="rel"/>
+<text x="480" y="139" class="card1">1</text>
+<text x="480" y="212" class="cardN">N</text>
+<text x="480" y="192" class="fklabel">race_key</text>
+<line x1="843" y1="105" x2="480" y2="330" class="rel"/>
+<text x="761" y="156" class="card1">1</text>
+<text x="580" y="268" class="cardN">N</text>
+<text x="654" y="222" class="fklabel">circuit_key</text>
+<line x1="857" y1="330" x2="480" y2="330" class="rel"/>
+<text x="761" y="330" class="card1">1</text>
+<text x="598" y="330" class="cardN">N</text>
+<text x="661" y="330" class="fklabel">weather_key</text>
+<line x1="843" y1="555" x2="480" y2="330" class="rel"/>
+<text x="761" y="504" class="card1">1</text>
+<text x="580" y="392" class="cardN">N</text>
+<text x="654" y="438" class="fklabel">status_key</text>
+<line x1="480" y1="617" x2="480" y2="330" class="rel"/>
+<text x="480" y="521" class="card1">1</text>
+<text x="480" y="448" class="cardN">N</text>
+<text x="480" y="468" class="fklabel">constructor_key</text>
+<line x1="117" y1="555" x2="480" y2="330" class="rel"/>
+<text x="199" y="504" class="card1">1</text>
+<text x="380" y="392" class="cardN">N</text>
+<text x="306" y="438" class="fklabel">driver_key</text>
+<g class="node dim" data-goto="dim_date">
+<rect x="28" y="74" width="178" height="62" rx="9"/>
+<text x="117" y="99" class="nname">dim_date</text>
+<text x="117" y="119" class="nmeta">12 attr · ~9,132 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_race">
+<rect x="391" y="12" width="178" height="62" rx="9"/>
+<text x="480" y="37" class="nname">dim_race</text>
+<text x="480" y="57" class="nmeta">9 attr · ~479 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_circuit">
+<rect x="754" y="74" width="178" height="62" rx="9"/>
+<text x="843" y="99" class="nname">dim_circuit</text>
+<text x="843" y="119" class="nmeta">10 attr · ~38 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_weather">
+<rect x="768" y="299" width="178" height="62" rx="9"/>
+<text x="857" y="324" class="nname">dim_weather</text>
+<text x="857" y="344" class="nmeta">5 attr · ~27 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_status">
+<rect x="754" y="524" width="178" height="62" rx="9"/>
+<text x="843" y="549" class="nname">dim_status</text>
+<text x="843" y="569" class="nmeta">5 attr · ~139 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_constructor">
+<rect x="391" y="586" width="178" height="62" rx="9"/>
+<text x="480" y="611" class="nname">dim_constructor</text>
+<text x="480" y="631" class="nmeta">9 attr · ~38 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_driver">
+<rect x="28" y="524" width="178" height="62" rx="9"/>
+<text x="117" y="549" class="nname">dim_driver</text>
+<text x="117" y="569" class="nmeta">9 attr · ~126 แถว</text>
+</g>
+<g class="node fact" data-goto="fact_race_result">
+<rect x="355" y="264" width="250" height="132" rx="11"/>
+<text x="480" y="298" class="nname fname">fact_race_result</text>
+<text x="480" y="324" class="nmeta">7 FK · 15 measures</text>
+<text x="480" y="352" class="nrows">~10,079 แถว</text>
+<text x="480" y="374" class="nmeta">ผลการแข่งขันรายนักขับ</text>
+</g></svg></div><div class="panel"><h3 style="margin-bottom:2px">fact_pit_stop</h3><p class="lead" style="margin:2px 0 6px">1 แถว = การเข้าพิท 1 ครั้ง ของนักขับ 1 คน ใน 1 การแข่งขัน</p><svg viewBox="0 0 960 660" class="star" role="img" aria-label="แผนภาพ star schema ของ fact_pit_stop">
+<line x1="117" y1="105" x2="480" y2="330" class="rel"/>
+<text x="199" y="156" class="card1">1</text>
+<text x="380" y="268" class="cardN">N</text>
+<text x="306" y="222" class="fklabel">date_key</text>
+<line x1="480" y1="43" x2="480" y2="330" class="rel"/>
+<text x="480" y="139" class="card1">1</text>
+<text x="480" y="212" class="cardN">N</text>
+<text x="480" y="192" class="fklabel">race_key</text>
+<line x1="843" y1="105" x2="480" y2="330" class="rel"/>
+<text x="761" y="156" class="card1">1</text>
+<text x="580" y="268" class="cardN">N</text>
+<text x="654" y="222" class="fklabel">circuit_key</text>
+<line x1="857" y1="330" x2="480" y2="330" class="rel"/>
+<text x="761" y="330" class="card1">1</text>
+<text x="598" y="330" class="cardN">N</text>
+<text x="661" y="330" class="fklabel">weather_key</text>
+<line x1="843" y1="555" x2="480" y2="330" class="rel"/>
+<text x="761" y="504" class="card1">1</text>
+<text x="580" y="392" class="cardN">N</text>
+<text x="654" y="438" class="fklabel">tyre_key</text>
+<line x1="480" y1="617" x2="480" y2="330" class="rel"/>
+<text x="480" y="521" class="card1">1</text>
+<text x="480" y="448" class="cardN">N</text>
+<text x="480" y="468" class="fklabel">constructor_key</text>
+<line x1="117" y1="555" x2="480" y2="330" class="rel"/>
+<text x="199" y="504" class="card1">1</text>
+<text x="380" y="392" class="cardN">N</text>
+<text x="306" y="438" class="fklabel">driver_key</text>
+<g class="node dim" data-goto="dim_date">
+<rect x="28" y="74" width="178" height="62" rx="9"/>
+<text x="117" y="99" class="nname">dim_date</text>
+<text x="117" y="119" class="nmeta">12 attr · ~9,132 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_race">
+<rect x="391" y="12" width="178" height="62" rx="9"/>
+<text x="480" y="37" class="nname">dim_race</text>
+<text x="480" y="57" class="nmeta">9 attr · ~479 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_circuit">
+<rect x="754" y="74" width="178" height="62" rx="9"/>
+<text x="843" y="99" class="nname">dim_circuit</text>
+<text x="843" y="119" class="nmeta">10 attr · ~38 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_weather">
+<rect x="768" y="299" width="178" height="62" rx="9"/>
+<text x="857" y="324" class="nname">dim_weather</text>
+<text x="857" y="344" class="nmeta">5 attr · ~27 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_tyre">
+<rect x="754" y="524" width="178" height="62" rx="9"/>
+<text x="843" y="549" class="nname">dim_tyre</text>
+<text x="843" y="569" class="nmeta">4 attr · ~7 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_constructor">
+<rect x="391" y="586" width="178" height="62" rx="9"/>
+<text x="480" y="611" class="nname">dim_constructor</text>
+<text x="480" y="631" class="nmeta">9 attr · ~38 แถว</text>
+</g>
+<g class="node dim" data-goto="dim_driver">
+<rect x="28" y="524" width="178" height="62" rx="9"/>
+<text x="117" y="549" class="nname">dim_driver</text>
+<text x="117" y="569" class="nmeta">9 attr · ~126 แถว</text>
+</g>
+<g class="node fact" data-goto="fact_pit_stop">
+<rect x="355" y="264" width="250" height="132" rx="11"/>
+<text x="480" y="298" class="nname fname">fact_pit_stop</text>
+<text x="480" y="324" class="nmeta">7 FK · 6 measures</text>
+<text x="480" y="352" class="nrows">~11,371 แถว</text>
+<text x="480" y="374" class="nmeta">การเข้าพิทรายครั้ง</text>
+</g></svg></div>
+
+<h2>2. เหตุผลของการออกแบบ</h2>
+<div class="panel">
+<ul>
+<li><b>ทำไมต้อง 2 Fact:</b> ผลการแข่งขันมี grain ระดับ "1 นักขับต่อ 1 สนาม" ส่วนการเข้าพิทมี grain ระดับ
+"1 ครั้งที่เข้าพิท" ซึ่งละเอียดกว่า ถ้ายัดไว้ตารางเดียวกันคะแนนจะถูกนับซ้ำตามจำนวนครั้งที่เข้าพิท
+(fan-out) จึงต้องแยกเป็น 2 Fact ที่ใช้ Dimension ร่วมกัน (Conformed Dimensions)</li>
+<li><b>ทำไมขอบเขตเริ่มปี 2000:</b> ก่อนหน้านั้น <code>fastestLapTime</code> ว่าง 100%
+(FIA เริ่มบันทึกปี 2004) และ <code>constructorId</code> ถูกใช้ซ้ำข้ามยุคจนสถิติทีมเพี้ยน
+ตามที่พบในรายงานคุณภาพข้อมูล DQ-02 และ DQ-10</li>
+<li><b>ทำไมมี dim_tyre และ dim_weather:</b> เป็นข้อมูลที่ CSV เดิมไม่มีเลย ได้มาจาก OpenF1 API
+ซึ่งทำให้ตอบคำถามเชิงกลยุทธ์ได้ ไม่ใช่แค่รายงานผลการแข่ง</li>
+<li><b>Surrogate Key ทุก Dimension:</b> ไม่ใช้ natural key เป็น PK เพราะต้องรองรับ SCD Type 2 ของ
+<code>dim_constructor</code> และรองรับ Unknown member (key = -1) สำหรับข้อมูลปีที่ API ยังไม่ครอบคลุม</li>
+</ul>
+</div>
+
+<h2>3. Bus Matrix — Dimension ที่ใช้ร่วมกัน</h2>
+<div class="panel"><table class="bus"><thead><tr><th>Fact \ Dimension</th><th>dim_date</th><th>dim_driver</th><th>dim_constructor</th><th>dim_circuit</th><th>dim_race</th><th>dim_status</th><th>dim_tyre</th><th>dim_weather</th></tr></thead><tbody><tr><th>fact_race_result</th><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="no">—</td><td class="yes">●</td></tr><tr><th>fact_pit_stop</th><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="no">—</td><td class="yes">●</td><td class="yes">●</td></tr></tbody></table>
+<p class="lead" style="margin:12px 0 0;font-size:.86rem">Dimension 5 ตัวถูกใช้ร่วมกันทั้ง 2 Fact
+(Conformed) จึงเปรียบเทียบข้าม Fact ได้ เช่น ถามว่า "ทีมที่เข้าพิทเร็วที่สุด ทำคะแนนดีกว่าจริงไหม"</p></div>
+
+<h2>4. Measures สำหรับวัด Business Performance</h2>
+<div class="panel">
+<table><thead><tr><th>Measure</th><th>วิธีคำนวณ</th><th>Fact ที่ใช้</th><th>ความหมาย</th><th>ประโยชน์ต่อการวิเคราะห์</th></tr></thead>
+<tbody><tr><td><b>Total Points</b></td><td class='col-type'>SUM(points)</td><td class='col-name'>fact_race_result</td><td>คะแนนรวมของนักขับ/ทีม</td><td class='col-note'>ตัวชี้วัดผลงานหลักของกีฬานี้ ใช้จัดอันดับและวัดความสำเร็จของฤดูกาล</td></tr><tr><td><b>Avg Points per Race</b></td><td class='col-type'>SUM(points) / COUNT(DISTINCT race_key)</td><td class='col-name'>fact_race_result</td><td>คะแนนเฉลี่ยต่อสนาม</td><td class='col-note'>เทียบทีมข้ามฤดูกาลที่มีจำนวนสนามไม่เท่ากันได้อย่างเป็นธรรม</td></tr><tr><td><b>DNF Rate %</b></td><td class='col-type'>SUM(is_dnf) × 100 / COUNT(*)</td><td class='col-name'>fact_race_result</td><td>สัดส่วนการออกจากการแข่งก่อนจบ</td><td class='col-note'>วัดความน่าเชื่อถือของรถ ซึ่งเป็นต้นทุนแฝงที่ทำให้เสียคะแนน</td></tr><tr><td><b>Podium Rate %</b></td><td class='col-type'>SUM(is_podium) × 100 / COUNT(*)</td><td class='col-name'>fact_race_result</td><td>สัดส่วนการขึ้นโพเดียม</td><td class='col-note'>วัดความสม่ำเสมอระดับหัวตาราง ไม่ใช่แค่ชนะหรือไม่ชนะ</td></tr><tr><td><b>Avg Positions Gained</b></td><td class='col-type'>AVG(positions_gained)</td><td class='col-name'>fact_race_result</td><td>อันดับที่ไต่ขึ้นได้เฉลี่ย</td><td class='col-note'>แยกฝีมือวันแข่งออกจากความเร็วในรอบคัดเลือก</td></tr><tr><td><b>Avg Pit Stop Duration</b></td><td class='col-type'>AVG(pit_duration_sec) WHERE is_valid_pitstop</td><td class='col-name'>fact_pit_stop</td><td>เวลาเข้าพิทเฉลี่ย (วินาที)</td><td class='col-note'>ตัวชี้วัดประสิทธิภาพทีมช่าง เป็นจุดที่ปรับปรุงแล้วเห็นผลเร็วที่สุด</td></tr><tr><td><b>Pit Stops per Race</b></td><td class='col-type'>COUNT(*) / COUNT(DISTINCT race_key)</td><td class='col-name'>fact_pit_stop</td><td>จำนวนครั้งเข้าพิทเฉลี่ยต่อสนาม</td><td class='col-note'>สะท้อนกลยุทธ์ยาง เข้าพิทมากกว่า = เสียเวลามากกว่าแต่ยางสดกว่า</td></tr><tr><td><b>Avg Stint Length</b></td><td class='col-type'>AVG(stint_length_laps)</td><td class='col-name'>fact_pit_stop</td><td>จำนวนรอบเฉลี่ยต่อยาง 1 ชุด</td><td class='col-note'>วัดการบริหารยาง ยิ่งยืดได้นานยิ่งลดจำนวนครั้งเข้าพิท</td></tr></tbody></table>
+</div>
+
+<h2>5. Business Questions ที่ Schema นี้ตอบได้</h2>
+<div class="panel">
+<table><thead><tr><th>#</th><th>คำถาม</th><th>ตารางที่ใช้</th><th>Measure</th></tr></thead>
+<tbody><tr><td><b>BQ1</b></td><td>ทีมไหนทำคะแนนได้ดีที่สุดในแต่ละฤดูกาล และแนวโน้มเป็นอย่างไร</td><td class='col-name'>fact_race_result × dim_constructor × dim_date</td><td class='col-note'>Total Points, Avg Points per Race</td></tr><tr><td><b>BQ2</b></td><td>ทีมช่างของทีมไหนเข้าพิทได้เร็วที่สุด และดีขึ้นหรือแย่ลงเมื่อเทียบกับฤดูกาลก่อน</td><td class='col-name'>fact_pit_stop × dim_constructor × dim_date</td><td class='col-note'>Avg Pit Stop Duration</td></tr><tr><td><b>BQ3</b></td><td>สนามไหนมีอัตราการออกจากการแข่งสูงที่สุด และสาเหตุหลักคืออะไร</td><td class='col-name'>fact_race_result × dim_circuit × dim_status</td><td class='col-note'>DNF Rate %</td></tr><tr><td><b>BQ4</b></td><td>สภาพอากาศและอุณหภูมิพื้นแทร็กส่งผลต่อกลยุทธ์ยางและจำนวนครั้งเข้าพิทอย่างไร</td><td class='col-name'>fact_pit_stop × dim_weather × dim_tyre</td><td class='col-note'>Pit Stops per Race, Avg Stint Length</td></tr><tr><td><b>BQ5</b></td><td>นักขับคนไหนไต่อันดับจากกริดได้เก่งที่สุด (ทำผลงานเกินคุณภาพรถ)</td><td class='col-name'>fact_race_result × dim_driver</td><td class='col-note'>Avg Positions Gained</td></tr><tr><td><b>BQ6</b></td><td>กลยุทธ์เข้าพิท 1 ครั้ง กับ 2 ครั้ง แบบไหนให้อันดับปลายทางดีกว่าในแต่ละสนาม</td><td class='col-name'>fact_pit_stop + fact_race_result × dim_circuit</td><td class='col-note'>Pit Stops per Race, Avg Positions Gained</td></tr></tbody></table>
+</div>
+
+<h2>6. รายละเอียดตาราง</h2>
+<div class="grid">
+<section class="card fact" id="fact_race_result">
+  <header>
+    <span class="tag t-fact">FACT</span>
+    <h3>fact_race_result</h3>
+    <span class="subtitle">ผลการแข่งขันรายนักขับ</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = ผลการลงแข่งของนักขับ 1 คน ด้วยรถ 1 คัน ใน 1 การแข่งขัน</dd></div><div><dt>หมายเหตุ Grain</dt><dd>ประกาศ grain ระดับ &#x27;คันรถ&#x27; ไม่ใช่ &#x27;นักขับ&#x27; เพื่อรองรับกรณีนักขับเปลี่ยนรถกลางการแข่ง (DQ-06)</dd></div><div><dt>เหตุการณ์ที่บันทึก</dt><dd>บันทึกเหตุการณ์ &#x27;รถคันหนึ่งจบการแข่งขันหนึ่งรายการ&#x27; ไม่ว่าจะจบครบระยะหรือออกจากการแข่งกลางคัน</dd></div><div><dt>แหล่งข้อมูล</dt><dd>results.csv + status.csv + races.csv (+ ergast_driver_standings_by_round.csv)</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~10,079 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">race_result_key</td><td class="col-type">BIGINT</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key เรียงลำดับ</td></tr><tr class="k-DD"><td class="col-name">result_id</td><td class="col-type">INTEGER</td><td><span class="badge b-DD">DD</span></td><td class="col-note">รหัสเดิมจาก results.csv ใช้สืบกลับต้นทาง</td></tr><tr class="k-FK"><td class="col-name">date_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">วันที่แข่ง → <a href="#dim_date">dim_date</a></td></tr><tr class="k-FK"><td class="col-name">race_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">รายการแข่ง → <a href="#dim_race">dim_race</a></td></tr><tr class="k-FK"><td class="col-name">driver_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">นักขับ → <a href="#dim_driver">dim_driver</a></td></tr><tr class="k-FK"><td class="col-name">constructor_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">ทีม → <a href="#dim_constructor">dim_constructor</a></td></tr><tr class="k-FK"><td class="col-name">circuit_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">สนาม → <a href="#dim_circuit">dim_circuit</a></td></tr><tr class="k-FK"><td class="col-name">status_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">สถานะการจบการแข่ง → <a href="#dim_status">dim_status</a></td></tr><tr class="k-FK"><td class="col-name">weather_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">สภาพอากาศของการแข่งนั้น → <a href="#dim_weather">dim_weather</a></td></tr><tr class="k-DD"><td class="col-name">driver_number</td><td class="col-type">INTEGER</td><td><span class="badge b-DD">DD</span></td><td class="col-note">เบอร์รถในรายการนั้น (ไม่ใช้ join — DQ-07)</td></tr><tr class="k-M"><td class="col-name">grid_position</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">อันดับออกตัว (0 = ออกจากพิท แปลงเป็น NULL — DQ-21)</td></tr><tr class="k-M"><td class="col-name">finish_position</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">อันดับที่จบ NULL ถ้าไม่จบการแข่ง</td></tr><tr class="k-M"><td class="col-name">positions_gained</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">grid_position − finish_position</td></tr><tr class="k-M"><td class="col-name">points</td><td class="col-type">DECIMAL(5,2)</td><td><span class="badge b-M">Measure</span></td><td class="col-note">คะแนนที่ได้จากรายการนั้น</td></tr><tr class="k-M"><td class="col-name">laps_completed</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">จำนวนรอบที่วิ่งได้</td></tr><tr class="k-M"><td class="col-name">race_time_ms</td><td class="col-type">BIGINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">เวลารวมทั้งการแข่ง (ms) — ใช้ milliseconds ไม่ใช่ time (DQ-17)</td></tr><tr class="k-M"><td class="col-name">gap_to_winner_ms</td><td class="col-type">BIGINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">ส่วนต่างจากผู้ชนะ คำนวณใหม่ตอน ETL</td></tr><tr class="k-M"><td class="col-name">fastest_lap_ms</td><td class="col-type">INTEGER</td><td><span class="badge b-M">Measure</span></td><td class="col-note">รอบที่เร็วที่สุด (ms) — มีข้อมูลตั้งแต่ปี 2004 (DQ-02)</td></tr><tr class="k-M"><td class="col-name">fastest_lap_speed_kph</td><td class="col-type">DECIMAL(6,3)</td><td><span class="badge b-M">Measure</span></td><td class="col-note">ความเร็วเฉลี่ยของรอบที่เร็วที่สุด</td></tr><tr class="k-M"><td class="col-name">is_classified</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">จบการแข่งอย่างเป็นทางการหรือไม่</td></tr><tr class="k-M"><td class="col-name">is_win</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">finish_position = 1</td></tr><tr class="k-M"><td class="col-name">is_podium</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">finish_position ≤ 3</td></tr><tr class="k-M"><td class="col-name">is_points_finish</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">points &gt; 0</td></tr><tr class="k-M"><td class="col-name">is_dnf</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">ออกจากการแข่งก่อนจบ</td></tr><tr class="k-M"><td class="col-name">started_from_pitlane</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">flag แทนค่า grid = 0 (DQ-21)</td></tr></tbody>
+  </table>
+</section>
+<section class="card fact" id="fact_pit_stop">
+  <header>
+    <span class="tag t-fact">FACT</span>
+    <h3>fact_pit_stop</h3>
+    <span class="subtitle">การเข้าพิทรายครั้ง</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = การเข้าพิท 1 ครั้ง ของนักขับ 1 คน ใน 1 การแข่งขัน</dd></div><div><dt>หมายเหตุ Grain</dt><dd>เป็น Fact คนละ grain กับ fact_race_result (ละเอียดกว่า) จึงต้องแยกตาราง ห้ามยัดรวมกัน</dd></div><div><dt>เหตุการณ์ที่บันทึก</dt><dd>บันทึกเหตุการณ์ &#x27;รถเข้าช่องพิทเพื่อเปลี่ยนยาง&#x27; แต่ละครั้ง</dd></div><div><dt>แหล่งข้อมูล</dt><dd>pit_stops.csv (2011+) + openf1_pit_stops.csv &amp; openf1_stints.csv (2023-2024)</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~11,371 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">pit_stop_key</td><td class="col-type">BIGINT</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-FK"><td class="col-name">date_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">วันที่แข่ง → <a href="#dim_date">dim_date</a></td></tr><tr class="k-FK"><td class="col-name">race_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">รายการแข่ง → <a href="#dim_race">dim_race</a></td></tr><tr class="k-FK"><td class="col-name">driver_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">นักขับ → <a href="#dim_driver">dim_driver</a></td></tr><tr class="k-FK"><td class="col-name">constructor_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">ทีม (ตัวชี้วัดประสิทธิภาพช่าง) → <a href="#dim_constructor">dim_constructor</a></td></tr><tr class="k-FK"><td class="col-name">circuit_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">สนาม → <a href="#dim_circuit">dim_circuit</a></td></tr><tr class="k-FK"><td class="col-name">tyre_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">ยางที่ใส่ออกไป (จาก OpenF1) → <a href="#dim_tyre">dim_tyre</a></td></tr><tr class="k-FK"><td class="col-name">weather_key</td><td class="col-type">INTEGER</td><td><span class="badge b-FK">FK</span></td><td class="col-note">สภาพอากาศ → <a href="#dim_weather">dim_weather</a></td></tr><tr class="k-DD"><td class="col-name">stop_number</td><td class="col-type">SMALLINT</td><td><span class="badge b-DD">DD</span></td><td class="col-note">เข้าพิทครั้งที่เท่าไรของนักขับคนนั้น</td></tr><tr class="k-DD"><td class="col-name">lap_number</td><td class="col-type">SMALLINT</td><td><span class="badge b-DD">DD</span></td><td class="col-note">เข้าพิทที่รอบที่เท่าไร</td></tr><tr class="k-M"><td class="col-name">pit_duration_ms</td><td class="col-type">INTEGER</td><td><span class="badge b-M">Measure</span></td><td class="col-note">เวลาในพิท (ms) — ใช้ milliseconds ไม่ใช่ duration (DQ-16)</td></tr><tr class="k-M"><td class="col-name">pit_duration_sec</td><td class="col-type">DECIMAL(8,3)</td><td><span class="badge b-M">Measure</span></td><td class="col-note">pit_duration_ms / 1000 เพื่อให้อ่านง่ายบน Dashboard</td></tr><tr class="k-M"><td class="col-name">is_valid_pitstop</td><td class="col-type">BOOLEAN</td><td><span class="badge b-M">Measure</span></td><td class="col-note">อยู่ในช่วง 15-60 วินาที (กรอง outlier — DQ-20)</td></tr><tr class="k-M"><td class="col-name">tyre_age_at_start_laps</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">อายุยางตอนใส่ (รอบ) — จาก OpenF1</td></tr><tr class="k-M"><td class="col-name">stint_length_laps</td><td class="col-type">SMALLINT</td><td><span class="badge b-M">Measure</span></td><td class="col-note">จำนวนรอบที่วิ่งด้วยยางชุดนั้น</td></tr><tr class="k-M"><td class="col-name">race_progress_pct</td><td class="col-type">DECIMAL(5,2)</td><td><span class="badge b-M">Measure</span></td><td class="col-note">lap_number ÷ จำนวนรอบทั้งหมด × 100</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_date">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_date</h3>
+    <span class="subtitle">มิติวันที่ (บังคับตามโจทย์)</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 วัน</dd></div><div><dt>ประเภท SCD</dt><dd>Static</dd></div><div><dt>แหล่งข้อมูล</dt><dd>generate ขึ้นเองจากช่วงวันที่ของ races.csv</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~9,132 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">date_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">รูปแบบ YYYYMMDD เช่น 20240302</td></tr><tr class="k-A"><td class="col-name">full_date</td><td class="col-type">DATE</td><td><span class="badge b-A">Attr</span></td><td class="col-note">วันที่จริง</td></tr><tr class="k-A"><td class="col-name">year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ปี ค.ศ.</td></tr><tr class="k-A"><td class="col-name">quarter</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ไตรมาส 1-4</td></tr><tr class="k-A"><td class="col-name">month</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เดือน 1-12</td></tr><tr class="k-A"><td class="col-name">month_name</td><td class="col-type">VARCHAR(12)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อเดือน</td></tr><tr class="k-A"><td class="col-name">day_of_month</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">วันที่ 1-31</td></tr><tr class="k-A"><td class="col-name">day_of_week</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">1=จันทร์ ... 7=อาทิตย์</td></tr><tr class="k-A"><td class="col-name">day_name</td><td class="col-type">VARCHAR(10)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อวัน</td></tr><tr class="k-A"><td class="col-name">week_of_year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">สัปดาห์ที่</td></tr><tr class="k-A"><td class="col-name">is_weekend</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เสาร์-อาทิตย์</td></tr><tr class="k-A"><td class="col-name">season_year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ฤดูกาลแข่ง (= year ในกีฬานี้)</td></tr><tr class="k-A"><td class="col-name">season_phase</td><td class="col-type">VARCHAR(12)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Early / Mid / Late season ใช้ดูฟอร์มช่วงท้ายฤดูกาล</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_driver">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_driver</h3>
+    <span class="subtitle">มิตินักขับ</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = นักขับ 1 คน</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1 (ทับค่าเดิม)</dd></div><div><dt>แหล่งข้อมูล</dt><dd>drivers.csv + openf1_drivers.csv (join ด้วย code ↔ name_acronym)</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~126 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">driver_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-A"><td class="col-name">driver_id</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Natural key จาก drivers.csv</td></tr><tr class="k-A"><td class="col-name">driver_ref</td><td class="col-type">VARCHAR(30)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เช่น hamilton</td></tr><tr class="k-A"><td class="col-name">driver_code</td><td class="col-type">CHAR(3)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เช่น HAM — ใช้เป็นสะพาน join ไป OpenF1 (DQ-07)</td></tr><tr class="k-A"><td class="col-name">full_name</td><td class="col-type">VARCHAR(60)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อ-นามสกุล normalize เป็น NFC แล้ว (DQ-12)</td></tr><tr class="k-A"><td class="col-name">nationality</td><td class="col-type">VARCHAR(30)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">สัญชาติ</td></tr><tr class="k-A"><td class="col-name">date_of_birth</td><td class="col-type">DATE</td><td><span class="badge b-A">Attr</span></td><td class="col-note">วันเกิด</td></tr><tr class="k-A"><td class="col-name">permanent_number</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เบอร์ประจำตัว (ว่าง 93% ในยุคเก่า — DQ-04)</td></tr><tr class="k-A"><td class="col-name">headshot_url</td><td class="col-type">VARCHAR(200)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">รูปจาก OpenF1 ใช้ตกแต่ง Dashboard</td></tr><tr class="k-A"><td class="col-name">has_openf1_data</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">มีข้อมูลจาก API หรือไม่ (2023+)</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_constructor">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_constructor</h3>
+    <span class="subtitle">มิติทีมแข่ง</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 ทีมใน 1 ยุค</dd></div><div><dt>ประเภท SCD</dt><dd>Type 2 (เก็บประวัติการเปลี่ยนชื่อ)</dd></div><div><dt>แหล่งข้อมูล</dt><dd>constructors.csv (+ ตาราง mapping สายทีมที่สร้างเอง)</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~38 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">constructor_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-A"><td class="col-name">constructor_id</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Natural key จาก constructors.csv</td></tr><tr class="k-A"><td class="col-name">constructor_name</td><td class="col-type">VARCHAR(60)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อทีม decode HTML entity แล้ว (DQ-11)</td></tr><tr class="k-A"><td class="col-name">team_lineage_key</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">รหัสสายทีม รวม Toro Rosso/AlphaTauri/RB เป็นทีมเดียว (DQ-09)</td></tr><tr class="k-A"><td class="col-name">team_lineage_name</td><td class="col-type">VARCHAR(60)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อที่ใช้แสดงบนกราฟเปรียบเทียบข้ามยุค</td></tr><tr class="k-A"><td class="col-name">era_seq</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ลำดับยุคของ constructor_id เดียวกัน (DQ-10)</td></tr><tr class="k-A"><td class="col-name">era_start_year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ปีแรกของยุคนั้น</td></tr><tr class="k-A"><td class="col-name">era_end_year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ปีสุดท้ายของยุคนั้น</td></tr><tr class="k-A"><td class="col-name">nationality</td><td class="col-type">VARCHAR(30)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">สัญชาติทีม</td></tr><tr class="k-A"><td class="col-name">is_current</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">แถวปัจจุบันของ SCD2</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_circuit">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_circuit</h3>
+    <span class="subtitle">มิติสนามแข่ง</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 สนาม</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1</dd></div><div><dt>แหล่งข้อมูล</dt><dd>circuits.csv + circuit_alias.csv (mapping ชื่อจาก OpenF1)</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~38 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">circuit_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-A"><td class="col-name">circuit_id</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Natural key</td></tr><tr class="k-A"><td class="col-name">circuit_ref</td><td class="col-type">VARCHAR(30)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เช่น albert_park — ตรงกับ Ergast API (DQ-08)</td></tr><tr class="k-A"><td class="col-name">circuit_name</td><td class="col-type">VARCHAR(80)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อสนามเต็ม</td></tr><tr class="k-A"><td class="col-name">city</td><td class="col-type">VARCHAR(40)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เมือง normalize NFC</td></tr><tr class="k-A"><td class="col-name">country</td><td class="col-type">VARCHAR(40)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ประเทศ</td></tr><tr class="k-A"><td class="col-name">continent</td><td class="col-type">VARCHAR(20)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ทวีป ใช้ filter ระดับภูมิภาค</td></tr><tr class="k-A"><td class="col-name">latitude</td><td class="col-type">DECIMAL(9,6)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ละติจูด — ใช้ทำแผนที่บน Dashboard</td></tr><tr class="k-A"><td class="col-name">longitude</td><td class="col-type">DECIMAL(9,6)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ลองจิจูด</td></tr><tr class="k-A"><td class="col-name">altitude_m</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ความสูงเหนือระดับน้ำทะเล</td></tr><tr class="k-A"><td class="col-name">openf1_location</td><td class="col-type">VARCHAR(40)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อที่ OpenF1 ใช้ (Montréal, Yas Island — DQ-08)</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_race">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_race</h3>
+    <span class="subtitle">มิติรายการแข่ง</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 การแข่งขัน (Grand Prix)</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1</dd></div><div><dt>แหล่งข้อมูล</dt><dd>races.csv + ergast_races.csv + openf1_sessions.csv</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~479 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">race_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-A"><td class="col-name">race_id</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Natural key จาก races.csv</td></tr><tr class="k-A"><td class="col-name">season_year</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ฤดูกาล</td></tr><tr class="k-A"><td class="col-name">round_no</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">สนามที่เท่าไรของฤดูกาล</td></tr><tr class="k-A"><td class="col-name">race_name</td><td class="col-type">VARCHAR(60)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ชื่อรายการ</td></tr><tr class="k-A"><td class="col-name">race_datetime_utc</td><td class="col-type">TIMESTAMP</td><td><span class="badge b-A">Attr</span></td><td class="col-note">รวม date+time เป็น UTC เดียว (DQ-15)</td></tr><tr class="k-A"><td class="col-name">is_sprint_weekend</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">สุดสัปดาห์ที่มี Sprint หรือไม่</td></tr><tr class="k-A"><td class="col-name">total_laps</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">จำนวนรอบทั้งหมดของรายการ</td></tr><tr class="k-A"><td class="col-name">openf1_meeting_key</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">คีย์เชื่อมกลับ OpenF1 API</td></tr><tr class="k-A"><td class="col-name">openf1_session_key</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">คีย์ session ของรอบ Race</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_status">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_status</h3>
+    <span class="subtitle">มิติสถานะการจบการแข่ง</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 สถานะ</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1</dd></div><div><dt>แหล่งข้อมูล</dt><dd>status.csv + กฎการจัดกลุ่มที่กำหนดเอง</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~139 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">status_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key</td></tr><tr class="k-A"><td class="col-name">status_id</td><td class="col-type">INTEGER</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Natural key</td></tr><tr class="k-A"><td class="col-name">status_text</td><td class="col-type">VARCHAR(40)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ข้อความเดิม 139 ค่า</td></tr><tr class="k-A"><td class="col-name">status_group</td><td class="col-type">VARCHAR(24)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">จัดกลุ่มเหลือ 6: Finished / Lapped / Mechanical / Accident / Disqualified / Other (DQ-13)</td></tr><tr class="k-A"><td class="col-name">is_finished</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">จบการแข่งครบระยะ</td></tr><tr class="k-A"><td class="col-name">is_mechanical_failure</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">เสียเพราะเครื่องยนต์/ระบบส่งกำลัง</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_tyre">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_tyre</h3>
+    <span class="subtitle">มิติยาง (จาก API)</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 ชนิดยาง</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1</dd></div><div><dt>แหล่งข้อมูล</dt><dd>openf1_stints.csv — ข้อมูลที่ CSV เดิมไม่มีเลย</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~7 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">tyre_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key (-1 = Unknown member — DQ-14)</td></tr><tr class="k-A"><td class="col-name">compound</td><td class="col-type">VARCHAR(16)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">SOFT / MEDIUM / HARD / INTERMEDIATE / WET</td></tr><tr class="k-A"><td class="col-name">compound_group</td><td class="col-type">VARCHAR(10)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Slick หรือ Wet</td></tr><tr class="k-A"><td class="col-name">is_slick</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">ยางแห้งหรือไม่</td></tr><tr class="k-A"><td class="col-name">relative_softness</td><td class="col-type">SMALLINT</td><td><span class="badge b-A">Attr</span></td><td class="col-note">1 = แข็งสุด ... 3 = อ่อนสุด ใช้เรียงลำดับบนกราฟ</td></tr></tbody>
+  </table>
+</section>
+<section class="card dim" id="dim_weather">
+  <header>
+    <span class="tag t-dim">DIMENSION</span>
+    <h3>dim_weather</h3>
+    <span class="subtitle">มิติสภาพอากาศ (Junk Dimension จาก API)</span>
+  </header>
+  <dl class="meta"><div><dt>Grain</dt><dd class="grain">1 แถว = 1 ชุดเงื่อนไขสภาพอากาศที่เป็นไปได้</dd></div><div><dt>ประเภท SCD</dt><dd>Type 1</dd></div><div><dt>แหล่งข้อมูล</dt><dd>openf1_weather.csv (time series ทุก ~1 นาที) สรุปเป็นระดับการแข่งขัน</dd></div><div><dt>ขนาดโดยประมาณ</dt><dd>~27 แถว</dd></div></dl>
+  <table class="cols">
+    <thead><tr><th>คอลัมน์</th><th>ชนิดข้อมูล</th><th>บทบาท</th><th>คำอธิบาย</th></tr></thead>
+    <tbody><tr class="k-PK"><td class="col-name">weather_key</td><td class="col-type">INTEGER</td><td><span class="badge b-PK">PK</span></td><td class="col-note">Surrogate key (-1 = ไม่มีข้อมูล สำหรับปีก่อน 2023)</td></tr><tr class="k-A"><td class="col-name">track_condition</td><td class="col-type">VARCHAR(10)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Dry / Damp / Wet — จากสัดส่วนเวลาที่ rainfall &gt; 0</td></tr><tr class="k-A"><td class="col-name">air_temp_band</td><td class="col-type">VARCHAR(12)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">Cool &lt;20°C / Mild 20-30°C / Hot &gt;30°C</td></tr><tr class="k-A"><td class="col-name">track_temp_band</td><td class="col-type">VARCHAR(12)</td><td><span class="badge b-A">Attr</span></td><td class="col-note">แบ่งช่วงเดียวกับ air_temp_band</td></tr><tr class="k-A"><td class="col-name">is_rain_affected</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">มีฝนระหว่างการแข่งหรือไม่</td></tr><tr class="k-A"><td class="col-name">is_night_race</td><td class="col-type">BOOLEAN</td><td><span class="badge b-A">Attr</span></td><td class="col-note">แข่งกลางคืน (อธิบายเคส Las Vegas ในรายงาน DQ §7.1)</td></tr></tbody>
+  </table>
+</section></div>
+
+<h2>7. DDL สำหรับสร้างตาราง</h2>
+<div class="panel">
+<details open><summary>create_tables.sql (generate อัตโนมัติจากนิยามด้านบน)</summary>
+<pre>-- Star Schema DDL (DuckDB / SQLite compatible)
+-- generate จาก 03_Data_Warehouse/build_schema_doc.py -- ห้ามแก้ไฟล์นี้โดยตรง
+
+-- dim_date: 1 แถว = 1 วัน
+CREATE TABLE IF NOT EXISTS dim_date (
+    date_key                   INTEGER PRIMARY KEY,
+    full_date                  DATE,
+    year                       SMALLINT,
+    quarter                    SMALLINT,
+    month                      SMALLINT,
+    month_name                 VARCHAR(12),
+    day_of_month               SMALLINT,
+    day_of_week                SMALLINT,
+    day_name                   VARCHAR(10),
+    week_of_year               SMALLINT,
+    is_weekend                 BOOLEAN,
+    season_year                SMALLINT,
+    season_phase               VARCHAR(12)
+);
+
+-- dim_driver: 1 แถว = นักขับ 1 คน
+CREATE TABLE IF NOT EXISTS dim_driver (
+    driver_key                 INTEGER PRIMARY KEY,
+    driver_id                  INTEGER,
+    driver_ref                 VARCHAR(30),
+    driver_code                CHAR(3),
+    full_name                  VARCHAR(60),
+    nationality                VARCHAR(30),
+    date_of_birth              DATE,
+    permanent_number           SMALLINT,
+    headshot_url               VARCHAR(200),
+    has_openf1_data            BOOLEAN
+);
+
+-- dim_constructor: 1 แถว = 1 ทีมใน 1 ยุค
+CREATE TABLE IF NOT EXISTS dim_constructor (
+    constructor_key            INTEGER PRIMARY KEY,
+    constructor_id             INTEGER,
+    constructor_name           VARCHAR(60),
+    team_lineage_key           INTEGER,
+    team_lineage_name          VARCHAR(60),
+    era_seq                    SMALLINT,
+    era_start_year             SMALLINT,
+    era_end_year               SMALLINT,
+    nationality                VARCHAR(30),
+    is_current                 BOOLEAN
+);
+
+-- dim_circuit: 1 แถว = 1 สนาม
+CREATE TABLE IF NOT EXISTS dim_circuit (
+    circuit_key                INTEGER PRIMARY KEY,
+    circuit_id                 INTEGER,
+    circuit_ref                VARCHAR(30),
+    circuit_name               VARCHAR(80),
+    city                       VARCHAR(40),
+    country                    VARCHAR(40),
+    continent                  VARCHAR(20),
+    latitude                   DECIMAL(9,6),
+    longitude                  DECIMAL(9,6),
+    altitude_m                 SMALLINT,
+    openf1_location            VARCHAR(40)
+);
+
+-- dim_race: 1 แถว = 1 การแข่งขัน (Grand Prix)
+CREATE TABLE IF NOT EXISTS dim_race (
+    race_key                   INTEGER PRIMARY KEY,
+    race_id                    INTEGER,
+    season_year                SMALLINT,
+    round_no                   SMALLINT,
+    race_name                  VARCHAR(60),
+    race_datetime_utc          TIMESTAMP,
+    is_sprint_weekend          BOOLEAN,
+    total_laps                 SMALLINT,
+    openf1_meeting_key         INTEGER,
+    openf1_session_key         INTEGER
+);
+
+-- dim_status: 1 แถว = 1 สถานะ
+CREATE TABLE IF NOT EXISTS dim_status (
+    status_key                 INTEGER PRIMARY KEY,
+    status_id                  INTEGER,
+    status_text                VARCHAR(40),
+    status_group               VARCHAR(24),
+    is_finished                BOOLEAN,
+    is_mechanical_failure      BOOLEAN
+);
+
+-- dim_tyre: 1 แถว = 1 ชนิดยาง
+CREATE TABLE IF NOT EXISTS dim_tyre (
+    tyre_key                   INTEGER PRIMARY KEY,
+    compound                   VARCHAR(16),
+    compound_group             VARCHAR(10),
+    is_slick                   BOOLEAN,
+    relative_softness          SMALLINT
+);
+
+-- dim_weather: 1 แถว = 1 ชุดเงื่อนไขสภาพอากาศที่เป็นไปได้
+CREATE TABLE IF NOT EXISTS dim_weather (
+    weather_key                INTEGER PRIMARY KEY,
+    track_condition            VARCHAR(10),
+    air_temp_band              VARCHAR(12),
+    track_temp_band            VARCHAR(12),
+    is_rain_affected           BOOLEAN,
+    is_night_race              BOOLEAN
+);
+
+-- fact_race_result: 1 แถว = ผลการลงแข่งของนักขับ 1 คน ด้วยรถ 1 คัน ใน 1 การแข่งขัน
+CREATE TABLE IF NOT EXISTS fact_race_result (
+    race_result_key            BIGINT PRIMARY KEY,
+    result_id                  INTEGER,
+    date_key                   INTEGER NOT NULL,
+    race_key                   INTEGER NOT NULL,
+    driver_key                 INTEGER NOT NULL,
+    constructor_key            INTEGER NOT NULL,
+    circuit_key                INTEGER NOT NULL,
+    status_key                 INTEGER NOT NULL,
+    weather_key                INTEGER NOT NULL,
+    driver_number              INTEGER,
+    grid_position              SMALLINT,
+    finish_position            SMALLINT,
+    positions_gained           SMALLINT,
+    points                     DECIMAL(5,2),
+    laps_completed             SMALLINT,
+    race_time_ms               BIGINT,
+    gap_to_winner_ms           BIGINT,
+    fastest_lap_ms             INTEGER,
+    fastest_lap_speed_kph      DECIMAL(6,3),
+    is_classified              BOOLEAN,
+    is_win                     BOOLEAN,
+    is_podium                  BOOLEAN,
+    is_points_finish           BOOLEAN,
+    is_dnf                     BOOLEAN,
+    started_from_pitlane       BOOLEAN,
+    FOREIGN KEY (date_key) REFERENCES dim_date(date_key),
+    FOREIGN KEY (race_key) REFERENCES dim_race(race_key),
+    FOREIGN KEY (driver_key) REFERENCES dim_driver(driver_key),
+    FOREIGN KEY (constructor_key) REFERENCES dim_constructor(constructor_key),
+    FOREIGN KEY (circuit_key) REFERENCES dim_circuit(circuit_key),
+    FOREIGN KEY (status_key) REFERENCES dim_status(status_key),
+    FOREIGN KEY (weather_key) REFERENCES dim_weather(weather_key)
+);
+
+-- fact_pit_stop: 1 แถว = การเข้าพิท 1 ครั้ง ของนักขับ 1 คน ใน 1 การแข่งขัน
+CREATE TABLE IF NOT EXISTS fact_pit_stop (
+    pit_stop_key               BIGINT PRIMARY KEY,
+    date_key                   INTEGER NOT NULL,
+    race_key                   INTEGER NOT NULL,
+    driver_key                 INTEGER NOT NULL,
+    constructor_key            INTEGER NOT NULL,
+    circuit_key                INTEGER NOT NULL,
+    tyre_key                   INTEGER NOT NULL,
+    weather_key                INTEGER NOT NULL,
+    stop_number                SMALLINT,
+    lap_number                 SMALLINT,
+    pit_duration_ms            INTEGER,
+    pit_duration_sec           DECIMAL(8,3),
+    is_valid_pitstop           BOOLEAN,
+    tyre_age_at_start_laps     SMALLINT,
+    stint_length_laps          SMALLINT,
+    race_progress_pct          DECIMAL(5,2),
+    FOREIGN KEY (date_key) REFERENCES dim_date(date_key),
+    FOREIGN KEY (race_key) REFERENCES dim_race(race_key),
+    FOREIGN KEY (driver_key) REFERENCES dim_driver(driver_key),
+    FOREIGN KEY (constructor_key) REFERENCES dim_constructor(constructor_key),
+    FOREIGN KEY (circuit_key) REFERENCES dim_circuit(circuit_key),
+    FOREIGN KEY (tyre_key) REFERENCES dim_tyre(tyre_key),
+    FOREIGN KEY (weather_key) REFERENCES dim_weather(weather_key)
+);
+</pre></details>
+</div>
+
+<footer>Mini Data Warehouse &amp; Analytics Dashboard — Formula 1 ·
+แผนภาพและ DDL generate จากนิยามชุดเดียวกัน แก้ที่ <code>build_schema_doc.py</code> แล้ว build ใหม่</footer>
+</div>
+<script>
+document.querySelectorAll('[data-goto]').forEach(function(n){
+  n.addEventListener('click', function(){
+    var el = document.getElementById(n.getAttribute('data-goto'));
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  });
+});
+</script>
+</body>
+</html>

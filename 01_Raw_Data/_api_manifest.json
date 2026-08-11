@@ -1,0 +1,2146 @@
+[
+ {
+  "file": "01_Raw_Data/api_ergast/2024/races.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/races.json?limit=100",
+  "rows": 1,
+  "bytes": 21146,
+  "sha256": "fcd986aa61203f15",
+  "fetched_at": "2026-08-10T12:32:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r01.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/1/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13277,
+  "sha256": "f3061a473e264b80",
+  "fetched_at": "2026-08-10T12:32:48+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r01.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/1/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3440,
+  "sha256": "90f3b3cfee7310fa",
+  "fetched_at": "2026-08-10T12:32:49+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r02.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/2/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13924,
+  "sha256": "5c22b78443c26b6a",
+  "fetched_at": "2026-08-10T12:32:50+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r02.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/2/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3441,
+  "sha256": "1ebe2c9d73c5d35b",
+  "fetched_at": "2026-08-10T12:32:51+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r03.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/3/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13924,
+  "sha256": "21ab3bfb67d07dba",
+  "fetched_at": "2026-08-10T12:32:52+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r03.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/3/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3441,
+  "sha256": "2e4f11a1cf12545f",
+  "fetched_at": "2026-08-10T12:32:53+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r04.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/4/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13925,
+  "sha256": "2ccc2a0fe1fc7cae",
+  "fetched_at": "2026-08-10T12:32:54+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r04.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/4/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3443,
+  "sha256": "45b0afca26d9a2a3",
+  "fetched_at": "2026-08-10T12:32:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r05.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/5/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13926,
+  "sha256": "93732be82946a86f",
+  "fetched_at": "2026-08-10T12:32:56+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r05.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/5/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3443,
+  "sha256": "ce81e4093706adb5",
+  "fetched_at": "2026-08-10T12:32:57+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r06.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/6/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13928,
+  "sha256": "18b3dde84344481f",
+  "fetched_at": "2026-08-10T12:32:58+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r06.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/6/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3445,
+  "sha256": "d122a8196e8c2230",
+  "fetched_at": "2026-08-10T12:32:59+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r07.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/7/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14116,
+  "sha256": "fe113e24f3dba63c",
+  "fetched_at": "2026-08-10T12:33:00+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r07.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/7/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3445,
+  "sha256": "ae16c5b16cb7189d",
+  "fetched_at": "2026-08-10T12:33:01+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r08.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/8/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14117,
+  "sha256": "d026200306d589d5",
+  "fetched_at": "2026-08-10T12:33:02+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r08.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/8/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3445,
+  "sha256": "10b1e9373c1d331e",
+  "fetched_at": "2026-08-10T12:33:03+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r09.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/9/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14117,
+  "sha256": "57332c0d025db786",
+  "fetched_at": "2026-08-10T12:33:04+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r09.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/9/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3446,
+  "sha256": "0ef2bec32b40b26f",
+  "fetched_at": "2026-08-10T12:33:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r10.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/10/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14120,
+  "sha256": "5c9491d408cfbc85",
+  "fetched_at": "2026-08-10T12:33:06+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r10.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/10/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3449,
+  "sha256": "8fd459376739366d",
+  "fetched_at": "2026-08-10T12:33:07+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r11.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/11/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14124,
+  "sha256": "10db1bb896048836",
+  "fetched_at": "2026-08-10T12:33:08+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r11.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/11/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3450,
+  "sha256": "6eeb6b918b31759f",
+  "fetched_at": "2026-08-10T12:33:09+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r12.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/12/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14125,
+  "sha256": "4992906c5b7f930a",
+  "fetched_at": "2026-08-10T12:33:10+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r12.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/12/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3450,
+  "sha256": "6d438928144861ef",
+  "fetched_at": "2026-08-10T12:33:11+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r13.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/13/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14125,
+  "sha256": "a80f6693adb4e52f",
+  "fetched_at": "2026-08-10T12:33:12+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r13.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/13/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3450,
+  "sha256": "45f7a16e395661a6",
+  "fetched_at": "2026-08-10T12:33:12+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r14.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/14/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14125,
+  "sha256": "8e248523d3d552e9",
+  "fetched_at": "2026-08-10T12:33:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r14.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/14/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3451,
+  "sha256": "5afb9cc3250066f0",
+  "fetched_at": "2026-08-10T12:33:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r15.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/15/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14125,
+  "sha256": "a2ac8690cad8d659",
+  "fetched_at": "2026-08-10T12:33:15+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r15.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/15/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3451,
+  "sha256": "2c3d5b5a83d4ee85",
+  "fetched_at": "2026-08-10T12:33:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r16.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/16/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14778,
+  "sha256": "8f98a4f07693fe00",
+  "fetched_at": "2026-08-10T12:33:17+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r16.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/16/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3451,
+  "sha256": "6fa2393c3890c536",
+  "fetched_at": "2026-08-10T12:33:17+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r17.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/17/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14779,
+  "sha256": "42fa6d5d829ebcf3",
+  "fetched_at": "2026-08-10T12:33:18+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r17.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/17/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "c448206ef1b4abf0",
+  "fetched_at": "2026-08-10T12:33:19+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r18.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/18/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14779,
+  "sha256": "3be74ad603ea4e11",
+  "fetched_at": "2026-08-10T12:33:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r18.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/18/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "f46edd2e3e03e481",
+  "fetched_at": "2026-08-10T12:33:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r19.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/19/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 15416,
+  "sha256": "014d69b43d7f78ef",
+  "fetched_at": "2026-08-10T12:33:23+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r19.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/19/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "2cc4c10d609432b6",
+  "fetched_at": "2026-08-10T12:33:24+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r20.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/20/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 15417,
+  "sha256": "5eb4b0ce93001c5f",
+  "fetched_at": "2026-08-10T12:33:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r20.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/20/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "6f6dd0ce05a34ac6",
+  "fetched_at": "2026-08-10T12:33:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r21.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/21/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 15419,
+  "sha256": "50288fa6f407e8d5",
+  "fetched_at": "2026-08-10T12:33:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r21.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/21/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "0005f2175ee9ceb5",
+  "fetched_at": "2026-08-10T12:33:28+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r22.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/22/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 15419,
+  "sha256": "d8742564e9747ead",
+  "fetched_at": "2026-08-10T12:33:28+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r22.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/22/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "71373466ef944776",
+  "fetched_at": "2026-08-10T12:33:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r23.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/23/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 15419,
+  "sha256": "91fa3181033882e8",
+  "fetched_at": "2026-08-10T12:33:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r23.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/23/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "9df284a10e0a8b86",
+  "fetched_at": "2026-08-10T12:33:31+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/driver_standings_r24.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/24/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 16061,
+  "sha256": "b3d1031390e1a41f",
+  "fetched_at": "2026-08-10T12:33:32+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2024/constructor_standings_r24.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2024/24/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3452,
+  "sha256": "c63537e7f909f7f9",
+  "fetched_at": "2026-08-10T12:33:33+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/meetings.json",
+  "url": "https://api.openf1.org/v1/meetings?year=2024",
+  "rows": 25,
+  "bytes": 20894,
+  "sha256": "c4265f4c0cdd0a77",
+  "fetched_at": "2026-08-10T12:33:40+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/sessions.json",
+  "url": "https://api.openf1.org/v1/sessions?year=2024",
+  "rows": 123,
+  "bytes": 52866,
+  "sha256": "d17363eaabfc46e3",
+  "fetched_at": "2026-08-10T12:33:41+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9472/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9472",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "195acc244950c9c0",
+  "fetched_at": "2026-08-10T12:33:42+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9472/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9472",
+  "rows": 43,
+  "bytes": 9235,
+  "sha256": "d8edbfe4868273e4",
+  "fetched_at": "2026-08-10T12:33:43+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9472/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9472",
+  "rows": 63,
+  "bytes": 11305,
+  "sha256": "c1d7a74b45a3bcfd",
+  "fetched_at": "2026-08-10T12:33:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9472/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9472",
+  "rows": 157,
+  "bytes": 40538,
+  "sha256": "191d1ef5b1f570a1",
+  "fetched_at": "2026-08-10T12:33:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9480/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9480",
+  "rows": 20,
+  "bytes": 9218,
+  "sha256": "6ba46f84dccca876",
+  "fetched_at": "2026-08-10T12:33:47+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9480/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9480",
+  "rows": 19,
+  "bytes": 4069,
+  "sha256": "87b279d481b1b756",
+  "fetched_at": "2026-08-10T12:33:49+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9480/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9480",
+  "rows": 39,
+  "bytes": 7000,
+  "sha256": "3238d32db13ef21a",
+  "fetched_at": "2026-08-10T12:33:52+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9480/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9480",
+  "rows": 146,
+  "bytes": 37693,
+  "sha256": "253e1f86ecc4ef56",
+  "fetched_at": "2026-08-10T12:33:53+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9488/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9488",
+  "rows": 19,
+  "bytes": 8889,
+  "sha256": "9f0cb74042832d6b",
+  "fetched_at": "2026-08-10T12:33:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9488/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9488",
+  "rows": 36,
+  "bytes": 7726,
+  "sha256": "2ce7e67a5d04db1d",
+  "fetched_at": "2026-08-10T12:33:58+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9488/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9488",
+  "rows": 55,
+  "bytes": 9883,
+  "sha256": "5c8f8278bde28283",
+  "fetched_at": "2026-08-10T12:34:00+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9488/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9488",
+  "rows": 144,
+  "bytes": 37248,
+  "sha256": "1a0ffd3878277586",
+  "fetched_at": "2026-08-10T12:34:01+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9496/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9496",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "0998953027c6686b",
+  "fetched_at": "2026-08-10T12:34:02+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9496/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9496",
+  "rows": 54,
+  "bytes": 11652,
+  "sha256": "a13816db990722be",
+  "fetched_at": "2026-08-10T12:34:04+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9496/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9496",
+  "rows": 74,
+  "bytes": 13312,
+  "sha256": "322b8be83c7087d7",
+  "fetched_at": "2026-08-10T12:34:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9496/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9496",
+  "rows": 181,
+  "bytes": 46881,
+  "sha256": "4e3fd7f1d2d15c4c",
+  "fetched_at": "2026-08-10T12:34:06+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9673/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9673",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "4d1d1bfa835415bb",
+  "fetched_at": "2026-08-10T12:34:10+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9673/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9673",
+  "rows": 40,
+  "bytes": 8588,
+  "sha256": "e42840cafb34f99e",
+  "fetched_at": "2026-08-10T12:34:12+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9673/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9673",
+  "rows": 60,
+  "bytes": 10815,
+  "sha256": "499af41b68dfe744",
+  "fetched_at": "2026-08-10T12:34:13+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9673/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9673",
+  "rows": 165,
+  "bytes": 42723,
+  "sha256": "e72e56325b949509",
+  "fetched_at": "2026-08-10T12:34:15+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9507/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9507",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "12f56f55982be800",
+  "fetched_at": "2026-08-10T12:34:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9507/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9507",
+  "rows": 28,
+  "bytes": 6018,
+  "sha256": "1a17c3b8625dcf0d",
+  "fetched_at": "2026-08-10T12:34:17+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9507/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9507",
+  "rows": 48,
+  "bytes": 8666,
+  "sha256": "723ab2d198e6102b",
+  "fetched_at": "2026-08-10T12:34:19+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9507/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9507",
+  "rows": 150,
+  "bytes": 38851,
+  "sha256": "16c8eaa36cdb056d",
+  "fetched_at": "2026-08-10T12:34:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9515/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9515",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "c3c1bde7aa898803",
+  "fetched_at": "2026-08-10T12:34:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9515/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9515",
+  "rows": 27,
+  "bytes": 5798,
+  "sha256": "3d30a4bd2891f3ee",
+  "fetched_at": "2026-08-10T12:34:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9515/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9515",
+  "rows": 47,
+  "bytes": 8474,
+  "sha256": "6b31626ed46ce0fa",
+  "fetched_at": "2026-08-10T12:34:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9515/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9515",
+  "rows": 143,
+  "bytes": 37033,
+  "sha256": "ef81e57ce7009026",
+  "fetched_at": "2026-08-10T12:34:28+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9523/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9523",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "bf4d7811dd075401",
+  "fetched_at": "2026-08-10T12:34:33+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9523/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9523",
+  "rows": 23,
+  "bytes": 4989,
+  "sha256": "a004329ff2b54acf",
+  "fetched_at": "2026-08-10T12:34:36+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9523/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9523",
+  "rows": 43,
+  "bytes": 7734,
+  "sha256": "b47bcbd5d0853382",
+  "fetched_at": "2026-08-10T12:34:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9523/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9523",
+  "rows": 200,
+  "bytes": 51674,
+  "sha256": "629b6c00eefed20d",
+  "fetched_at": "2026-08-10T12:34:40+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9531/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9531",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "e7d94268ab35d6f7",
+  "fetched_at": "2026-08-10T12:34:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9531/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9531",
+  "rows": 42,
+  "bytes": 9025,
+  "sha256": "f744652ef22925bc",
+  "fetched_at": "2026-08-10T12:34:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9531/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9531",
+  "rows": 62,
+  "bytes": 11458,
+  "sha256": "55193c5b33aefe8c",
+  "fetched_at": "2026-08-10T12:34:48+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9531/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9531",
+  "rows": 113,
+  "bytes": 29114,
+  "sha256": "3d208affa3a72a10",
+  "fetched_at": "2026-08-10T12:34:50+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9539/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9539",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "8927b39a31c887c3",
+  "fetched_at": "2026-08-10T12:34:51+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9539/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9539",
+  "rows": 42,
+  "bytes": 9022,
+  "sha256": "e1e5845b38708dfc",
+  "fetched_at": "2026-08-10T12:34:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9539/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9539",
+  "rows": 62,
+  "bytes": 11166,
+  "sha256": "94b619bf00c2d716",
+  "fetched_at": "2026-08-10T12:34:57+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9539/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9539",
+  "rows": 154,
+  "bytes": 39865,
+  "sha256": "3c6fd066fb7218f5",
+  "fetched_at": "2026-08-10T12:34:58+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9550/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9550",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "a06c7ee2fe8605f1",
+  "fetched_at": "2026-08-10T12:35:00+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9550/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9550",
+  "rows": 45,
+  "bytes": 9665,
+  "sha256": "e01145f5354be889",
+  "fetched_at": "2026-08-10T12:35:04+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9550/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9550",
+  "rows": 65,
+  "bytes": 11736,
+  "sha256": "1bbd641773112f72",
+  "fetched_at": "2026-08-10T12:35:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9550/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9550",
+  "rows": 143,
+  "bytes": 36855,
+  "sha256": "77dbd4a90ab86e44",
+  "fetched_at": "2026-08-10T12:35:08+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9558/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9558",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "db1638f57fbac71c",
+  "fetched_at": "2026-08-10T12:35:12+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9558/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9558",
+  "rows": 45,
+  "bytes": 9669,
+  "sha256": "696ea5f281a13b6a",
+  "fetched_at": "2026-08-10T12:35:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9558/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9558",
+  "rows": 65,
+  "bytes": 11909,
+  "sha256": "204b125e1266a847",
+  "fetched_at": "2026-08-10T12:35:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9558/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9558",
+  "rows": 147,
+  "bytes": 37913,
+  "sha256": "4ca3c384c9dd3902",
+  "fetched_at": "2026-08-10T12:35:18+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9566/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9566",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "fdaf22328de33e7f",
+  "fetched_at": "2026-08-10T12:35:19+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9566/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9566",
+  "rows": 40,
+  "bytes": 8585,
+  "sha256": "1dc11dfddcac0caf",
+  "fetched_at": "2026-08-10T12:35:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9566/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9566",
+  "rows": 60,
+  "bytes": 10801,
+  "sha256": "c48e31604a6b224b",
+  "fetched_at": "2026-08-10T12:35:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9566/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9566",
+  "rows": 155,
+  "bytes": 39959,
+  "sha256": "7687bc226f92254d",
+  "fetched_at": "2026-08-10T12:35:23+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9574/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9574",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "311ef62661b4fe9c",
+  "fetched_at": "2026-08-10T12:35:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9574/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9574",
+  "rows": 34,
+  "bytes": 7299,
+  "sha256": "156ea639fafecf89",
+  "fetched_at": "2026-08-10T12:35:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9574/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9574",
+  "rows": 58,
+  "bytes": 10453,
+  "sha256": "b84f77c72cd6bfbf",
+  "fetched_at": "2026-08-10T12:35:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9574/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9574",
+  "rows": 137,
+  "bytes": 35246,
+  "sha256": "59bceef0288398d8",
+  "fetched_at": "2026-08-10T12:35:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9582/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9582",
+  "rows": 20,
+  "bytes": 9358,
+  "sha256": "be52404fd48c0a3d",
+  "fetched_at": "2026-08-10T12:35:35+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9582/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9582",
+  "rows": 26,
+  "bytes": 5588,
+  "sha256": "33efa5ff81b7b3ca",
+  "fetched_at": "2026-08-10T12:35:37+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9582/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9582",
+  "rows": 46,
+  "bytes": 8294,
+  "sha256": "7bc63670020c84f6",
+  "fetched_at": "2026-08-10T12:35:41+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9582/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9582",
+  "rows": 153,
+  "bytes": 39629,
+  "sha256": "641b74e0e98e7fe7",
+  "fetched_at": "2026-08-10T12:35:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9590/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9590",
+  "rows": 20,
+  "bytes": 9216,
+  "sha256": "546f187ad526de1b",
+  "fetched_at": "2026-08-10T12:35:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9590/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9590",
+  "rows": 30,
+  "bytes": 6446,
+  "sha256": "1860721396888301",
+  "fetched_at": "2026-08-10T12:35:48+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9590/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9590",
+  "rows": 50,
+  "bytes": 9009,
+  "sha256": "b3a370177b7c98bd",
+  "fetched_at": "2026-08-10T12:35:49+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9590/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9590",
+  "rows": 133,
+  "bytes": 34309,
+  "sha256": "b9069883bdd4b716",
+  "fetched_at": "2026-08-10T12:35:51+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9598/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9598",
+  "rows": 20,
+  "bytes": 9063,
+  "sha256": "db6564e4c538b7cf",
+  "fetched_at": "2026-08-10T12:35:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9598/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9598",
+  "rows": 22,
+  "bytes": 4727,
+  "sha256": "ae9899ac1cf05a0f",
+  "fetched_at": "2026-08-10T12:35:59+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9598/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9598",
+  "rows": 42,
+  "bytes": 7567,
+  "sha256": "88cf61294624635e",
+  "fetched_at": "2026-08-10T12:36:03+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9598/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9598",
+  "rows": 152,
+  "bytes": 39283,
+  "sha256": "0c950cc618a1720f",
+  "fetched_at": "2026-08-10T12:36:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9606/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9606",
+  "rows": 20,
+  "bytes": 9216,
+  "sha256": "26acf018aba04a56",
+  "fetched_at": "2026-08-10T12:36:06+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9606/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9606",
+  "rows": 23,
+  "bytes": 4942,
+  "sha256": "2edd0b6b7ae27a4e",
+  "fetched_at": "2026-08-10T12:36:08+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9606/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9606",
+  "rows": 43,
+  "bytes": 7752,
+  "sha256": "227eb522a1e0fbde",
+  "fetched_at": "2026-08-10T12:36:13+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9606/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9606",
+  "rows": 160,
+  "bytes": 41411,
+  "sha256": "0eb98a03781df870",
+  "fetched_at": "2026-08-10T12:36:15+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9617/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9617",
+  "rows": 20,
+  "bytes": 9054,
+  "sha256": "bb85c00fc6a7d8ea",
+  "fetched_at": "2026-08-10T12:36:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9617/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9617",
+  "rows": 23,
+  "bytes": 5006,
+  "sha256": "9a388654f855290c",
+  "fetched_at": "2026-08-10T12:36:17+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9617/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9617",
+  "rows": 43,
+  "bytes": 7759,
+  "sha256": "bbb19bafc24da4b0",
+  "fetched_at": "2026-08-10T12:36:18+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9617/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9617",
+  "rows": 155,
+  "bytes": 40115,
+  "sha256": "e2b2a5ceedef78c2",
+  "fetched_at": "2026-08-10T12:36:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9625/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9625",
+  "rows": 20,
+  "bytes": 9054,
+  "sha256": "9abc80f44b82d6d6",
+  "fetched_at": "2026-08-10T12:36:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9625/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9625",
+  "rows": 21,
+  "bytes": 4570,
+  "sha256": "ae5151954f5f0b46",
+  "fetched_at": "2026-08-10T12:36:22+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9625/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9625",
+  "rows": 41,
+  "bytes": 7410,
+  "sha256": "42c52a1b22e9e7b4",
+  "fetched_at": "2026-08-10T12:36:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9625/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9625",
+  "rows": 159,
+  "bytes": 41017,
+  "sha256": "b61692e813971b8c",
+  "fetched_at": "2026-08-10T12:36:27+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9636/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9636",
+  "rows": 20,
+  "bytes": 8901,
+  "sha256": "9d5d3cef32e18fed",
+  "fetched_at": "2026-08-10T12:36:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9636/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9636",
+  "rows": 35,
+  "bytes": 7622,
+  "sha256": "2793a9ddc2fa6fca",
+  "fetched_at": "2026-08-10T12:36:33+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9636/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9636",
+  "rows": 54,
+  "bytes": 10090,
+  "sha256": "3dd341bb49ceffe6",
+  "fetched_at": "2026-08-10T12:36:37+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9636/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9636",
+  "rows": 201,
+  "bytes": 51797,
+  "sha256": "b880ba4eb10c3cd4",
+  "fetched_at": "2026-08-10T12:36:42+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9644/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9644",
+  "rows": 20,
+  "bytes": 9054,
+  "sha256": "35a169b9a9758c13",
+  "fetched_at": "2026-08-10T12:36:43+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9644/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9644",
+  "rows": 39,
+  "bytes": 8488,
+  "sha256": "8e3e57a5d9acaf92",
+  "fetched_at": "2026-08-10T12:36:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9644/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9644",
+  "rows": 59,
+  "bytes": 10629,
+  "sha256": "682580f535cdd91b",
+  "fetched_at": "2026-08-10T12:36:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9644/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9644",
+  "rows": 143,
+  "bytes": 36894,
+  "sha256": "4ac7be6f17c955e4",
+  "fetched_at": "2026-08-10T12:36:49+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9655/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9655",
+  "rows": 20,
+  "bytes": 9054,
+  "sha256": "a7244e37d35bb235",
+  "fetched_at": "2026-08-10T12:36:54+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9655/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9655",
+  "rows": 60,
+  "bytes": 12974,
+  "sha256": "aaba93fb00eba4e3",
+  "fetched_at": "2026-08-10T12:36:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9655/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9655",
+  "rows": 82,
+  "bytes": 14805,
+  "sha256": "02da0dedecfec2d9",
+  "fetched_at": "2026-08-10T12:36:56+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9655/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9655",
+  "rows": 151,
+  "bytes": 38960,
+  "sha256": "730c170b963ecc3d",
+  "fetched_at": "2026-08-10T12:36:58+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9662/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9662",
+  "rows": 20,
+  "bytes": 8908,
+  "sha256": "6e99d25a9ed377c3",
+  "fetched_at": "2026-08-10T12:36:59+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9662/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9662",
+  "rows": 28,
+  "bytes": 6097,
+  "sha256": "f99e005fa9448e03",
+  "fetched_at": "2026-08-10T12:37:00+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9662/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9662",
+  "rows": 48,
+  "bytes": 8657,
+  "sha256": "62541af070fa0047",
+  "fetched_at": "2026-08-10T12:37:01+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2024/session_9662/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9662",
+  "rows": 148,
+  "bytes": 38300,
+  "sha256": "8c81c9ecbdcdfd56",
+  "fetched_at": "2026-08-10T12:37:04+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/races.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/races.json?limit=100",
+  "rows": 1,
+  "bytes": 19379,
+  "sha256": "0c52426800b6366c",
+  "fetched_at": "2026-08-10T12:37:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r01.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/1/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13238,
+  "sha256": "368ea61e26cb9ac2",
+  "fetched_at": "2026-08-10T12:37:15+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r01.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/1/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3465,
+  "sha256": "63d78073efec4d28",
+  "fetched_at": "2026-08-10T12:37:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r02.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/2/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13317,
+  "sha256": "2ca4fc734c6e01f4",
+  "fetched_at": "2026-08-10T12:37:18+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r02.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/2/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3465,
+  "sha256": "0a4b376427159ea2",
+  "fetched_at": "2026-08-10T12:37:19+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r03.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/3/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13318,
+  "sha256": "be81dbe2f70fa9ce",
+  "fetched_at": "2026-08-10T12:37:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r03.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/3/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3467,
+  "sha256": "ad075a61f1a38b1b",
+  "fetched_at": "2026-08-10T12:37:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r04.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/4/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13320,
+  "sha256": "530084737b27cdc8",
+  "fetched_at": "2026-08-10T12:37:22+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r04.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/4/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3467,
+  "sha256": "e427ba268fb96fee",
+  "fetched_at": "2026-08-10T12:37:23+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r05.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/5/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13322,
+  "sha256": "8929f630e1d328f2",
+  "fetched_at": "2026-08-10T12:37:24+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r05.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/5/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3469,
+  "sha256": "dc4563ca58254e1b",
+  "fetched_at": "2026-08-10T12:37:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r06.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/6/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13324,
+  "sha256": "e80531b4ccbc6656",
+  "fetched_at": "2026-08-10T12:37:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r06.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/6/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3470,
+  "sha256": "f281c81935618c8f",
+  "fetched_at": "2026-08-10T12:37:27+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r07.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/7/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13324,
+  "sha256": "9849333019d3d368",
+  "fetched_at": "2026-08-10T12:37:28+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r07.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/7/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3471,
+  "sha256": "6158baeeebb5e454",
+  "fetched_at": "2026-08-10T12:37:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r08.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/8/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13326,
+  "sha256": "fa55f86776f4c358",
+  "fetched_at": "2026-08-10T12:37:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r08.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/8/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3471,
+  "sha256": "ba0a6f84aa173342",
+  "fetched_at": "2026-08-10T12:37:31+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r09.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/9/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13326,
+  "sha256": "d6451cbec3683426",
+  "fetched_at": "2026-08-10T12:37:32+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r09.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/9/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3472,
+  "sha256": "3d4b3b2c38d54f91",
+  "fetched_at": "2026-08-10T12:37:33+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r10.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/10/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13331,
+  "sha256": "b6693a398e019795",
+  "fetched_at": "2026-08-10T12:37:34+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r10.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/10/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3477,
+  "sha256": "27d7ab20572de4d5",
+  "fetched_at": "2026-08-10T12:37:35+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r11.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/11/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13992,
+  "sha256": "c60e3a88b94706ad",
+  "fetched_at": "2026-08-10T12:37:37+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r11.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/11/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3477,
+  "sha256": "005fdd0281266b6b",
+  "fetched_at": "2026-08-10T12:37:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r12.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/12/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 13993,
+  "sha256": "b79681414189df36",
+  "fetched_at": "2026-08-10T12:37:39+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r12.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/12/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3478,
+  "sha256": "77400a6f058b8c07",
+  "fetched_at": "2026-08-10T12:37:40+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r13.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/13/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14646,
+  "sha256": "a6d1d9e1eea8371d",
+  "fetched_at": "2026-08-10T12:37:41+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r13.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/13/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3478,
+  "sha256": "e9c23cb356a8ac83",
+  "fetched_at": "2026-08-10T12:37:42+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r14.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/14/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14648,
+  "sha256": "77a2fa5d8425674c",
+  "fetched_at": "2026-08-10T12:37:43+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r14.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/14/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3479,
+  "sha256": "6a6973d75b36a451",
+  "fetched_at": "2026-08-10T12:37:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r15.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/15/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14648,
+  "sha256": "6142d9b8865fed62",
+  "fetched_at": "2026-08-10T12:37:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r15.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/15/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3479,
+  "sha256": "bd3b05b925ce3600",
+  "fetched_at": "2026-08-10T12:37:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r16.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/16/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14649,
+  "sha256": "29c0af7fc90df25b",
+  "fetched_at": "2026-08-10T12:37:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r16.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/16/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3479,
+  "sha256": "ed14b92cedeefdae",
+  "fetched_at": "2026-08-10T12:37:47+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r17.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/17/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14650,
+  "sha256": "bde1268b94ab2906",
+  "fetched_at": "2026-08-10T12:37:48+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r17.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/17/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3479,
+  "sha256": "be19b3f94535c784",
+  "fetched_at": "2026-08-10T12:37:49+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r18.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/18/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14650,
+  "sha256": "1f88678ed7d72620",
+  "fetched_at": "2026-08-10T12:37:50+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r18.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/18/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3481,
+  "sha256": "d2e89b82dd6189fc",
+  "fetched_at": "2026-08-10T12:37:51+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r19.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/19/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14650,
+  "sha256": "2677f9299c9a0601",
+  "fetched_at": "2026-08-10T12:37:52+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r19.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/19/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3481,
+  "sha256": "146ead466c22e20f",
+  "fetched_at": "2026-08-10T12:37:53+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r20.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/20/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14651,
+  "sha256": "311d85908c2a8f87",
+  "fetched_at": "2026-08-10T12:37:54+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r20.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/20/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3481,
+  "sha256": "3523f98f2be87bd8",
+  "fetched_at": "2026-08-10T12:37:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r21.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/21/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14651,
+  "sha256": "b8eaeef7f43bdc2c",
+  "fetched_at": "2026-08-10T12:37:56+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r21.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/21/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3481,
+  "sha256": "a3405ff34d0ebc9f",
+  "fetched_at": "2026-08-10T12:37:57+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/driver_standings_r22.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/22/driverStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 14651,
+  "sha256": "ac85feab05df2e96",
+  "fetched_at": "2026-08-10T12:37:58+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_ergast/2023/constructor_standings_r22.json",
+  "url": "https://api.jolpi.ca/ergast/f1/2023/22/constructorStandings.json?limit=100",
+  "rows": 1,
+  "bytes": 3481,
+  "sha256": "12db3da07445efd5",
+  "fetched_at": "2026-08-10T12:37:59+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/meetings.json",
+  "url": "https://api.openf1.org/v1/meetings?year=2023",
+  "rows": 24,
+  "bytes": 20091,
+  "sha256": "53066ec83ec7881f",
+  "fetched_at": "2026-08-10T12:38:01+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/sessions.json",
+  "url": "https://api.openf1.org/v1/sessions?year=2023",
+  "rows": 118,
+  "bytes": 50734,
+  "sha256": "4209031094c2fb83",
+  "fetched_at": "2026-08-10T12:38:02+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7953/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=7953",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "fd2c5a8baa426a0f",
+  "fetched_at": "2026-08-10T12:38:03+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7953/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=7953",
+  "rows": 70,
+  "bytes": 12569,
+  "sha256": "34074f520a79c267",
+  "fetched_at": "2026-08-10T12:38:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7953/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=7953",
+  "rows": 161,
+  "bytes": 41668,
+  "sha256": "d9a69eeecf7d9580",
+  "fetched_at": "2026-08-10T12:38:06+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7779/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=7779",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "69b0103599d9a3ac",
+  "fetched_at": "2026-08-10T12:38:08+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7779/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=7779",
+  "rows": 44,
+  "bytes": 7930,
+  "sha256": "0055fed775f80097",
+  "fetched_at": "2026-08-10T12:38:10+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7779/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=7779",
+  "rows": 148,
+  "bytes": 38311,
+  "sha256": "47325f42203ff645",
+  "fetched_at": "2026-08-10T12:38:11+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7787/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=7787",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "ccadb0d136775495",
+  "fetched_at": "2026-08-10T12:38:12+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7787/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=7787",
+  "rows": 85,
+  "bytes": 15249,
+  "sha256": "23e14e2cec58865e",
+  "fetched_at": "2026-08-10T12:38:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_7787/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=7787",
+  "rows": 222,
+  "bytes": 57414,
+  "sha256": "8a6981e1ce2ca209",
+  "fetched_at": "2026-08-10T12:38:15+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9070/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9070",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "dbf9a487b2b9e468",
+  "fetched_at": "2026-08-10T12:38:16+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9070/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9070",
+  "rows": 43,
+  "bytes": 7737,
+  "sha256": "816960fc250c9121",
+  "fetched_at": "2026-08-10T12:38:18+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9070/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9070",
+  "rows": 160,
+  "bytes": 41343,
+  "sha256": "10607b1b6bbe472c",
+  "fetched_at": "2026-08-10T12:38:20+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9078/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9078",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "922e423d444db30f",
+  "fetched_at": "2026-08-10T12:38:21+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9078/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9078",
+  "rows": 40,
+  "bytes": 7206,
+  "sha256": "deb07aade56e99bb",
+  "fetched_at": "2026-08-10T12:38:23+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9078/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9078",
+  "rows": 155,
+  "bytes": 40144,
+  "sha256": "fc8fcf9dc312e9cc",
+  "fetched_at": "2026-08-10T12:38:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9094/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9094",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "b81aa1c649eb31e2",
+  "fetched_at": "2026-08-10T12:38:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9094/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9094",
+  "rows": 57,
+  "bytes": 10414,
+  "sha256": "86ec427f9c227ef2",
+  "fetched_at": "2026-08-10T12:38:34+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9094/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9094",
+  "rows": 176,
+  "bytes": 45536,
+  "sha256": "9d75095fec2da3e3",
+  "fetched_at": "2026-08-10T12:38:36+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9102/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9102",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "6d5df7b60e1854cc",
+  "fetched_at": "2026-08-10T12:38:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9102/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9102",
+  "rows": 43,
+  "bytes": 9235,
+  "sha256": "02f5db3e1ccb6cf3",
+  "fetched_at": "2026-08-10T12:38:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9102/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9102",
+  "rows": 63,
+  "bytes": 11338,
+  "sha256": "7a7eab110f718ce1",
+  "fetched_at": "2026-08-10T12:38:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9102/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9102",
+  "rows": 154,
+  "bytes": 39801,
+  "sha256": "56f4d581b64b6364",
+  "fetched_at": "2026-08-10T12:38:46+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9110/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9110",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "c5146bf755500da2",
+  "fetched_at": "2026-08-10T12:38:47+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9110/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9110",
+  "rows": 33,
+  "bytes": 7085,
+  "sha256": "faf3e8f7e0ff27d3",
+  "fetched_at": "2026-08-10T12:38:51+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9110/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9110",
+  "rows": 53,
+  "bytes": 9554,
+  "sha256": "a3b80f54c121e4f5",
+  "fetched_at": "2026-08-10T12:38:52+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9110/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9110",
+  "rows": 162,
+  "bytes": 41960,
+  "sha256": "bf30b8fb7b3e3b6b",
+  "fetched_at": "2026-08-10T12:38:54+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9118/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9118",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "d83b5421c8cea5c5",
+  "fetched_at": "2026-08-10T12:38:56+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9118/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9118",
+  "rows": 63,
+  "bytes": 13514,
+  "sha256": "c7e24af8a35b715e",
+  "fetched_at": "2026-08-10T12:38:57+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9118/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9118",
+  "rows": 83,
+  "bytes": 14959,
+  "sha256": "2a3e1533c2adef23",
+  "fetched_at": "2026-08-10T12:38:59+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9118/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9118",
+  "rows": 153,
+  "bytes": 39372,
+  "sha256": "f971e5e2b035fc8a",
+  "fetched_at": "2026-08-10T12:39:04+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9126/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9126",
+  "rows": 20,
+  "bytes": 8765,
+  "sha256": "53c9b644398b2119",
+  "fetched_at": "2026-08-10T12:39:05+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9126/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9126",
+  "rows": 24,
+  "bytes": 5158,
+  "sha256": "4a097160e72040b6",
+  "fetched_at": "2026-08-10T12:39:06+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9126/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9126",
+  "rows": 44,
+  "bytes": 7929,
+  "sha256": "2f881bd6f3160b7f",
+  "fetched_at": "2026-08-10T12:39:07+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9126/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9126",
+  "rows": 151,
+  "bytes": 39111,
+  "sha256": "c10bcaab3816961e",
+  "fetched_at": "2026-08-10T12:39:09+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9133/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9133",
+  "rows": 20,
+  "bytes": 8652,
+  "sha256": "0dcf3f048d4ddde3",
+  "fetched_at": "2026-08-10T12:39:10+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9133/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9133",
+  "rows": 36,
+  "bytes": 7730,
+  "sha256": "4a9b23c7df73c8f7",
+  "fetched_at": "2026-08-10T12:39:14+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9133/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9133",
+  "rows": 56,
+  "bytes": 10091,
+  "sha256": "42f7d91f7140023a",
+  "fetched_at": "2026-08-10T12:39:24+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9133/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9133",
+  "rows": 164,
+  "bytes": 42273,
+  "sha256": "4f4c595150b84f09",
+  "fetched_at": "2026-08-10T12:39:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9141/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9141",
+  "rows": 20,
+  "bytes": 8652,
+  "sha256": "884b620cae685b6d",
+  "fetched_at": "2026-08-10T12:39:31+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9141/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9141",
+  "rows": 37,
+  "bytes": 7938,
+  "sha256": "c5fc41bd717535f4",
+  "fetched_at": "2026-08-10T12:39:32+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9141/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9141",
+  "rows": 57,
+  "bytes": 10271,
+  "sha256": "961945e48a5acfca",
+  "fetched_at": "2026-08-10T12:39:36+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9141/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9141",
+  "rows": 150,
+  "bytes": 38653,
+  "sha256": "04a50e9cc25c1c36",
+  "fetched_at": "2026-08-10T12:39:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9149/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9149",
+  "rows": 20,
+  "bytes": 8640,
+  "sha256": "e64041130718d029",
+  "fetched_at": "2026-08-10T12:39:40+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9149/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9149",
+  "rows": 101,
+  "bytes": 21755,
+  "sha256": "725d4e2d7d96116e",
+  "fetched_at": "2026-08-10T12:39:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9149/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9149",
+  "rows": 121,
+  "bytes": 22232,
+  "sha256": "90708b1ca7f37a55",
+  "fetched_at": "2026-08-10T12:39:47+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9149/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9149",
+  "rows": 209,
+  "bytes": 54132,
+  "sha256": "2560d95c289861f9",
+  "fetched_at": "2026-08-10T12:39:53+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9157/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9157",
+  "rows": 20,
+  "bytes": 8640,
+  "sha256": "ab4a0d377d770334",
+  "fetched_at": "2026-08-10T12:39:55+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9157/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9157",
+  "rows": 156,
+  "bytes": 40364,
+  "sha256": "56a03861fb1bef99",
+  "fetched_at": "2026-08-10T12:39:57+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9165/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9165",
+  "rows": 25,
+  "bytes": 5372,
+  "sha256": "1f8df1bb9f6941f4",
+  "fetched_at": "2026-08-10T12:40:22+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9165/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9165",
+  "rows": 44,
+  "bytes": 7941,
+  "sha256": "a07ebd244a854553",
+  "fetched_at": "2026-08-10T12:40:23+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9165/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9165",
+  "rows": 176,
+  "bytes": 45582,
+  "sha256": "710da36928c18c14",
+  "fetched_at": "2026-08-10T12:40:25+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9173/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9173",
+  "rows": 20,
+  "bytes": 8640,
+  "sha256": "42f672be29f11a80",
+  "fetched_at": "2026-08-10T12:40:26+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9173/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9173",
+  "rows": 43,
+  "bytes": 9234,
+  "sha256": "9d459e19b2de6e6a",
+  "fetched_at": "2026-08-10T12:40:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9173/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9173",
+  "rows": 63,
+  "bytes": 11340,
+  "sha256": "af3e2ee2b298e022",
+  "fetched_at": "2026-08-10T12:40:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9173/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9173",
+  "rows": 158,
+  "bytes": 40894,
+  "sha256": "aa1ec69bbbee357a",
+  "fetched_at": "2026-08-10T12:40:31+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9221/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9221",
+  "rows": 20,
+  "bytes": 8640,
+  "sha256": "efef96c547b4389c",
+  "fetched_at": "2026-08-10T12:40:34+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9221/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9221",
+  "rows": 54,
+  "bytes": 11598,
+  "sha256": "6ebcc41f36430153",
+  "fetched_at": "2026-08-10T12:40:35+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9221/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9221",
+  "rows": 73,
+  "bytes": 13190,
+  "sha256": "21cab3c427e22f55",
+  "fetched_at": "2026-08-10T12:40:37+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9221/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9221",
+  "rows": 159,
+  "bytes": 41157,
+  "sha256": "4a64df453a23f7bc",
+  "fetched_at": "2026-08-10T12:40:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9213/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9213",
+  "rows": 20,
+  "bytes": 8652,
+  "sha256": "8d018bc574a859a8",
+  "fetched_at": "2026-08-10T12:40:39+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9213/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9213",
+  "rows": 36,
+  "bytes": 7733,
+  "sha256": "571eb6083e908ecb",
+  "fetched_at": "2026-08-10T12:40:42+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9213/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9213",
+  "rows": 56,
+  "bytes": 10114,
+  "sha256": "0acf7c8cbde73595",
+  "fetched_at": "2026-08-10T12:40:44+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9213/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9213",
+  "rows": 168,
+  "bytes": 43270,
+  "sha256": "652646e32c2afe00",
+  "fetched_at": "2026-08-10T12:40:45+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9205/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9205",
+  "rows": 67,
+  "bytes": 14425,
+  "sha256": "9914e7ab1941364c",
+  "fetched_at": "2026-08-10T12:41:29+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9205/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9205",
+  "rows": 87,
+  "bytes": 15607,
+  "sha256": "ae5b9f8a11d23b2a",
+  "fetched_at": "2026-08-10T12:41:30+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9205/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9205",
+  "rows": 183,
+  "bytes": 47208,
+  "sha256": "e22fd2ce885fc4b1",
+  "fetched_at": "2026-08-10T12:41:31+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9189/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9189",
+  "rows": 20,
+  "bytes": 8652,
+  "sha256": "be69ef044e9df579",
+  "fetched_at": "2026-08-10T12:41:32+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9189/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9189",
+  "rows": 31,
+  "bytes": 6658,
+  "sha256": "52ff2e5377963e3a",
+  "fetched_at": "2026-08-10T12:41:34+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9189/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9189",
+  "rows": 51,
+  "bytes": 9183,
+  "sha256": "2fe16d2de0f7307e",
+  "fetched_at": "2026-08-10T12:41:36+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9189/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9189",
+  "rows": 108,
+  "bytes": 27848,
+  "sha256": "20dae2f161c6e2b8",
+  "fetched_at": "2026-08-10T12:41:37+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9197/drivers.json",
+  "url": "https://api.openf1.org/v1/drivers?session_key=9197",
+  "rows": 20,
+  "bytes": 8652,
+  "sha256": "1aa6b56f16299db3",
+  "fetched_at": "2026-08-10T12:41:38+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9197/pit.json",
+  "url": "https://api.openf1.org/v1/pit?session_key=9197",
+  "rows": 37,
+  "bytes": 7947,
+  "sha256": "cf23846e73e68f46",
+  "fetched_at": "2026-08-10T12:41:39+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9197/stints.json",
+  "url": "https://api.openf1.org/v1/stints?session_key=9197",
+  "rows": 57,
+  "bytes": 10266,
+  "sha256": "d7232eb468b6bd20",
+  "fetched_at": "2026-08-10T12:41:40+00:00"
+ },
+ {
+  "file": "01_Raw_Data/api_openf1/2023/session_9197/weather.json",
+  "url": "https://api.openf1.org/v1/weather?session_key=9197",
+  "rows": 156,
+  "bytes": 40403,
+  "sha256": "da2cea3b3037c5d6",
+  "fetched_at": "2026-08-10T12:41:44+00:00"
+ }
+]

@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-08-11T06:20:41+00:00",
+  "finished_at_utc": "2026-08-11T06:20:42+00:00",
+  "scope": {
+    "from": 2000,
+    "to": 2024
+  },
+  "database": "03_Data_Warehouse\\f1_dw.duckdb",
+  "database_sha256": "86f818bbf7ec47ace2ec048ef9cef92963a50b6508c8429f958a2124c2dd8337",
+  "source_rows": {
+    "races_scope": 479,
+    "results_scope": 10079,
+    "pit_scope": 11371
+  },
+  "source_metrics": {
+    "total_points": 37069.0,
+    "total_pit_duration_ms": 969155965
+  },
+  "table_rows": {
+    "dim_date": 9132,
+    "dim_driver": 126,
+    "dim_constructor": 38,
+    "dim_circuit": 38,
+    "dim_race": 479,
+    "dim_status": 139,
+    "dim_tyre": 6,
+    "dim_weather": 14,
+    "fact_race_result": 10079,
+    "fact_pit_stop": 11371
+  },
+  "openf1_races_matched": 46
+}

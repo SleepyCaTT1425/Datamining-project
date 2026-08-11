@@ -1,0 +1,461 @@
+﻿season,round,constructor_id,constructor_name,nationality,position,points,wins
+2023,1,red_bull,Red Bull,Austrian,1,43,1
+2023,1,aston_martin,Aston Martin,British,2,23,0
+2023,1,mercedes,Mercedes,German,3,16,0
+2023,1,ferrari,Ferrari,Italian,4,12,0
+2023,1,alfa,Alfa Romeo,Swiss,5,4,0
+2023,1,alpine,Alpine F1 Team,French,6,2,0
+2023,1,williams,Williams,British,7,1,0
+2023,1,alphatauri,AlphaTauri,Italian,8,0,0
+2023,1,haas,Haas F1 Team,American,9,0,0
+2023,1,mclaren,McLaren,British,10,0,0
+2023,2,red_bull,Red Bull,Austrian,1,87,2
+2023,2,aston_martin,Aston Martin,British,2,38,0
+2023,2,mercedes,Mercedes,German,3,38,0
+2023,2,ferrari,Ferrari,Italian,4,26,0
+2023,2,alpine,Alpine F1 Team,French,5,8,0
+2023,2,alfa,Alfa Romeo,Swiss,6,4,0
+2023,2,haas,Haas F1 Team,American,7,1,0
+2023,2,williams,Williams,British,8,1,0
+2023,2,alphatauri,AlphaTauri,Italian,9,0,0
+2023,2,mclaren,McLaren,British,10,0,0
+2023,3,red_bull,Red Bull,Austrian,1,123,3
+2023,3,aston_martin,Aston Martin,British,2,65,0
+2023,3,mercedes,Mercedes,German,3,56,0
+2023,3,ferrari,Ferrari,Italian,4,26,0
+2023,3,mclaren,McLaren,British,5,12,0
+2023,3,alpine,Alpine F1 Team,French,6,8,0
+2023,3,haas,Haas F1 Team,American,7,7,0
+2023,3,alfa,Alfa Romeo,Swiss,8,6,0
+2023,3,alphatauri,AlphaTauri,Italian,9,1,0
+2023,3,williams,Williams,British,10,1,0
+2023,4,red_bull,Red Bull,Austrian,1,180,4
+2023,4,aston_martin,Aston Martin,British,2,87,0
+2023,4,mercedes,Mercedes,German,3,76,0
+2023,4,ferrari,Ferrari,Italian,4,62,0
+2023,4,mclaren,McLaren,British,5,14,0
+2023,4,alpine,Alpine F1 Team,French,6,8,0
+2023,4,haas,Haas F1 Team,American,7,7,0
+2023,4,alfa,Alfa Romeo,Swiss,8,6,0
+2023,4,alphatauri,AlphaTauri,Italian,9,2,0
+2023,4,williams,Williams,British,10,1,0
+2023,5,red_bull,Red Bull,Austrian,1,224,5
+2023,5,aston_martin,Aston Martin,British,2,102,0
+2023,5,mercedes,Mercedes,German,3,96,0
+2023,5,ferrari,Ferrari,Italian,4,78,0
+2023,5,mclaren,McLaren,British,5,14,0
+2023,5,alpine,Alpine F1 Team,French,6,14,0
+2023,5,haas,Haas F1 Team,American,7,8,0
+2023,5,alfa,Alfa Romeo,Swiss,8,6,0
+2023,5,alphatauri,AlphaTauri,Italian,9,2,0
+2023,5,williams,Williams,British,10,1,0
+2023,6,red_bull,Red Bull,Austrian,1,249,6
+2023,6,aston_martin,Aston Martin,British,2,120,0
+2023,6,mercedes,Mercedes,German,3,119,0
+2023,6,ferrari,Ferrari,Italian,4,90,0
+2023,6,alpine,Alpine F1 Team,French,5,35,0
+2023,6,mclaren,McLaren,British,6,17,0
+2023,6,haas,Haas F1 Team,American,7,8,0
+2023,6,alfa,Alfa Romeo,Swiss,8,6,0
+2023,6,alphatauri,AlphaTauri,Italian,9,2,0
+2023,6,williams,Williams,British,10,1,0
+2023,7,red_bull,Red Bull,Austrian,1,287,7
+2023,7,mercedes,Mercedes,German,2,152,0
+2023,7,aston_martin,Aston Martin,British,3,134,0
+2023,7,ferrari,Ferrari,Italian,4,100,0
+2023,7,alpine,Alpine F1 Team,French,5,40,0
+2023,7,mclaren,McLaren,British,6,17,0
+2023,7,haas,Haas F1 Team,American,7,8,0
+2023,7,alfa,Alfa Romeo,Swiss,8,8,0
+2023,7,alphatauri,AlphaTauri,Italian,9,2,0
+2023,7,williams,Williams,British,10,1,0
+2023,8,red_bull,Red Bull,Austrian,1,321,8
+2023,8,mercedes,Mercedes,German,2,167,0
+2023,8,aston_martin,Aston Martin,British,3,154,0
+2023,8,ferrari,Ferrari,Italian,4,122,0
+2023,8,alpine,Alpine F1 Team,French,5,44,0
+2023,8,mclaren,McLaren,British,6,17,0
+2023,8,alfa,Alfa Romeo,Swiss,7,9,0
+2023,8,haas,Haas F1 Team,American,8,8,0
+2023,8,williams,Williams,British,9,7,0
+2023,8,alphatauri,AlphaTauri,Italian,10,2,0
+2023,9,red_bull,Red Bull,Austrian,1,377,9
+2023,9,mercedes,Mercedes,German,2,178,0
+2023,9,aston_martin,Aston Martin,British,3,175,0
+2023,9,ferrari,Ferrari,Italian,4,154,0
+2023,9,alpine,Alpine F1 Team,French,5,47,0
+2023,9,mclaren,McLaren,British,6,29,0
+2023,9,haas,Haas F1 Team,American,7,11,0
+2023,9,alfa,Alfa Romeo,Swiss,8,9,0
+2023,9,williams,Williams,British,9,7,0
+2023,9,alphatauri,AlphaTauri,Italian,10,2,0
+2023,10,red_bull,Red Bull,Austrian,1,411,10
+2023,10,mercedes,Mercedes,German,2,203,0
+2023,10,aston_martin,Aston Martin,British,3,181,0
+2023,10,ferrari,Ferrari,Italian,4,157,0
+2023,10,mclaren,McLaren,British,5,59,0
+2023,10,alpine,Alpine F1 Team,French,6,47,0
+2023,10,williams,Williams,British,7,11,0
+2023,10,haas,Haas F1 Team,American,8,11,0
+2023,10,alfa,Alfa Romeo,Swiss,9,9,0
+2023,10,alphatauri,AlphaTauri,Italian,10,2,0
+2023,11,red_bull,Red Bull,Austrian,1,452,11
+2023,11,mercedes,Mercedes,German,2,223,0
+2023,11,aston_martin,Aston Martin,British,3,184,0
+2023,11,ferrari,Ferrari,Italian,4,167,0
+2023,11,mclaren,McLaren,British,5,87,0
+2023,11,alpine,Alpine F1 Team,French,6,47,0
+2023,11,williams,Williams,British,7,11,0
+2023,11,haas,Haas F1 Team,American,8,11,0
+2023,11,alfa,Alfa Romeo,Swiss,9,9,0
+2023,11,alphatauri,AlphaTauri,Italian,10,2,0
+2023,12,red_bull,Red Bull,Austrian,1,503,12
+2023,12,mercedes,Mercedes,German,2,247,0
+2023,12,aston_martin,Aston Martin,British,3,196,0
+2023,12,ferrari,Ferrari,Italian,4,191,0
+2023,12,mclaren,McLaren,British,5,103,0
+2023,12,alpine,Alpine F1 Team,French,6,57,0
+2023,12,williams,Williams,British,7,11,0
+2023,12,haas,Haas F1 Team,American,8,11,0
+2023,12,alfa,Alfa Romeo,Swiss,9,9,0
+2023,12,alphatauri,AlphaTauri,Italian,10,3,0
+2023,13,red_bull,Red Bull,Austrian,1,540,13
+2023,13,mercedes,Mercedes,German,2,255,0
+2023,13,aston_martin,Aston Martin,British,3,215,0
+2023,13,ferrari,Ferrari,Italian,4,201,0
+2023,13,mclaren,McLaren,British,5,111,0
+2023,13,alpine,Alpine F1 Team,French,6,73,0
+2023,13,williams,Williams,British,7,15,0
+2023,13,haas,Haas F1 Team,American,8,11,0
+2023,13,alfa,Alfa Romeo,Swiss,9,9,0
+2023,13,alphatauri,AlphaTauri,Italian,10,3,0
+2023,14,red_bull,Red Bull,Austrian,1,583,14
+2023,14,mercedes,Mercedes,German,2,273,0
+2023,14,ferrari,Ferrari,Italian,3,228,0
+2023,14,aston_martin,Aston Martin,British,4,217,0
+2023,14,mclaren,McLaren,British,5,115,0
+2023,14,alpine,Alpine F1 Team,French,6,73,0
+2023,14,williams,Williams,British,7,21,0
+2023,14,haas,Haas F1 Team,American,8,11,0
+2023,14,alfa,Alfa Romeo,Swiss,9,10,0
+2023,14,alphatauri,AlphaTauri,Italian,10,3,0
+2023,15,red_bull,Red Bull,Austrian,1,597,14
+2023,15,mercedes,Mercedes,German,2,289,0
+2023,15,ferrari,Ferrari,Italian,3,265,1
+2023,15,aston_martin,Aston Martin,British,4,217,0
+2023,15,mclaren,McLaren,British,5,139,0
+2023,15,alpine,Alpine F1 Team,French,6,81,0
+2023,15,williams,Williams,British,7,21,0
+2023,15,haas,Haas F1 Team,American,8,12,0
+2023,15,alfa,Alfa Romeo,Swiss,9,10,0
+2023,15,alphatauri,AlphaTauri,Italian,10,5,0
+2023,16,red_bull,Red Bull,Austrian,1,623,15
+2023,16,mercedes,Mercedes,German,2,305,0
+2023,16,ferrari,Ferrari,Italian,3,285,1
+2023,16,aston_martin,Aston Martin,British,4,221,0
+2023,16,mclaren,McLaren,British,5,172,0
+2023,16,alpine,Alpine F1 Team,French,6,84,0
+2023,16,williams,Williams,British,7,21,0
+2023,16,haas,Haas F1 Team,American,8,12,0
+2023,16,alfa,Alfa Romeo,Swiss,9,10,0
+2023,16,alphatauri,AlphaTauri,Italian,10,5,0
+2023,17,red_bull,Red Bull,Austrian,1,657,16
+2023,17,mercedes,Mercedes,German,2,326,0
+2023,17,ferrari,Ferrari,Italian,3,298,1
+2023,17,aston_martin,Aston Martin,British,4,230,0
+2023,17,mclaren,McLaren,British,5,219,0
+2023,17,alpine,Alpine F1 Team,French,6,90,0
+2023,17,williams,Williams,British,7,23,0
+2023,17,alfa,Alfa Romeo,Swiss,8,16,0
+2023,17,haas,Haas F1 Team,American,9,12,0
+2023,17,alphatauri,AlphaTauri,Italian,10,5,0
+2023,18,red_bull,Red Bull,Austrian,1,706,17
+2023,18,mercedes,Mercedes,German,2,344,0
+2023,18,ferrari,Ferrari,Italian,3,322,1
+2023,18,mclaren,McLaren,British,4,242,0
+2023,18,aston_martin,Aston Martin,British,5,236,0
+2023,18,alpine,Alpine F1 Team,French,6,100,0
+2023,18,williams,Williams,British,7,26,0
+2023,18,alfa,Alfa Romeo,Swiss,8,16,0
+2023,18,haas,Haas F1 Team,American,9,12,0
+2023,18,alphatauri,AlphaTauri,Italian,10,10,0
+2023,19,red_bull,Red Bull,Austrian,1,731,18
+2023,19,mercedes,Mercedes,German,2,371,0
+2023,19,ferrari,Ferrari,Italian,3,349,1
+2023,19,mclaren,McLaren,British,4,256,0
+2023,19,aston_martin,Aston Martin,British,5,236,0
+2023,19,alpine,Alpine F1 Team,French,6,101,0
+2023,19,williams,Williams,British,7,28,0
+2023,19,alphatauri,AlphaTauri,Italian,8,16,0
+2023,19,alfa,Alfa Romeo,Swiss,9,16,0
+2023,19,haas,Haas F1 Team,American,10,12,0
+2023,20,red_bull,Red Bull,Austrian,1,782,19
+2023,20,mercedes,Mercedes,German,2,382,0
+2023,20,ferrari,Ferrari,Italian,3,362,1
+2023,20,mclaren,McLaren,British,4,282,0
+2023,20,aston_martin,Aston Martin,British,5,261,0
+2023,20,alpine,Alpine F1 Team,French,6,108,0
+2023,20,williams,Williams,British,7,28,0
+2023,20,alphatauri,AlphaTauri,Italian,8,21,0
+2023,20,alfa,Alfa Romeo,Swiss,9,16,0
+2023,20,haas,Haas F1 Team,American,10,12,0
+2023,21,red_bull,Red Bull,Austrian,1,822,20
+2023,21,mercedes,Mercedes,German,2,392,0
+2023,21,ferrari,Ferrari,Italian,3,388,1
+2023,21,mclaren,McLaren,British,4,284,0
+2023,21,aston_martin,Aston Martin,British,5,273,0
+2023,21,alpine,Alpine F1 Team,French,6,120,0
+2023,21,williams,Williams,British,7,28,0
+2023,21,alphatauri,AlphaTauri,Italian,8,21,0
+2023,21,alfa,Alfa Romeo,Swiss,9,16,0
+2023,21,haas,Haas F1 Team,American,10,12,0
+2023,22,red_bull,Red Bull,Austrian,1,860,21
+2023,22,mercedes,Mercedes,German,2,409,0
+2023,22,ferrari,Ferrari,Italian,3,406,1
+2023,22,mclaren,McLaren,British,4,302,0
+2023,22,aston_martin,Aston Martin,British,5,280,0
+2023,22,alpine,Alpine F1 Team,French,6,120,0
+2023,22,williams,Williams,British,7,28,0
+2023,22,alphatauri,AlphaTauri,Italian,8,25,0
+2023,22,alfa,Alfa Romeo,Swiss,9,16,0
+2023,22,haas,Haas F1 Team,American,10,12,0
+2024,1,red_bull,Red Bull,Austrian,1,44,1
+2024,1,ferrari,Ferrari,Italian,2,27,0
+2024,1,mercedes,Mercedes,German,3,16,0
+2024,1,mclaren,McLaren,British,4,12,0
+2024,1,aston_martin,Aston Martin,British,5,3,0
+2024,1,sauber,Sauber,Swiss,6,0,0
+2024,1,haas,Haas F1 Team,American,7,0,0
+2024,1,rb,RB F1 Team,Italian,8,0,0
+2024,1,williams,Williams,British,9,0,0
+2024,1,alpine,Alpine F1 Team,French,10,0,0
+2024,2,red_bull,Red Bull,Austrian,1,87,2
+2024,2,ferrari,Ferrari,Italian,2,49,0
+2024,2,mclaren,McLaren,British,3,28,0
+2024,2,mercedes,Mercedes,German,4,26,0
+2024,2,aston_martin,Aston Martin,British,5,13,0
+2024,2,haas,Haas F1 Team,American,6,1,0
+2024,2,williams,Williams,British,7,0,0
+2024,2,sauber,Sauber,Swiss,8,0,0
+2024,2,rb,RB F1 Team,Italian,9,0,0
+2024,2,alpine,Alpine F1 Team,French,10,0,0
+2024,3,red_bull,Red Bull,Austrian,1,97,2
+2024,3,ferrari,Ferrari,Italian,2,93,1
+2024,3,mclaren,McLaren,British,3,55,0
+2024,3,mercedes,Mercedes,German,4,26,0
+2024,3,aston_martin,Aston Martin,British,5,25,0
+2024,3,rb,RB F1 Team,Italian,6,6,0
+2024,3,haas,Haas F1 Team,American,7,4,0
+2024,3,williams,Williams,British,8,0,0
+2024,3,sauber,Sauber,Swiss,9,0,0
+2024,3,alpine,Alpine F1 Team,French,10,0,0
+2024,4,red_bull,Red Bull,Austrian,1,141,3
+2024,4,ferrari,Ferrari,Italian,2,120,1
+2024,4,mclaren,McLaren,British,3,69,0
+2024,4,mercedes,Mercedes,German,4,34,0
+2024,4,aston_martin,Aston Martin,British,5,33,0
+2024,4,rb,RB F1 Team,Italian,6,7,0
+2024,4,haas,Haas F1 Team,American,7,4,0
+2024,4,williams,Williams,British,8,0,0
+2024,4,sauber,Sauber,Swiss,9,0,0
+2024,4,alpine,Alpine F1 Team,French,10,0,0
+2024,5,red_bull,Red Bull,Austrian,1,195,4
+2024,5,ferrari,Ferrari,Italian,2,151,1
+2024,5,mclaren,McLaren,British,3,96,0
+2024,5,mercedes,Mercedes,German,4,52,0
+2024,5,aston_martin,Aston Martin,British,5,40,0
+2024,5,rb,RB F1 Team,Italian,6,7,0
+2024,5,haas,Haas F1 Team,American,7,5,0
+2024,5,williams,Williams,British,8,0,0
+2024,5,alpine,Alpine F1 Team,French,9,0,0
+2024,5,sauber,Sauber,Swiss,10,0,0
+2024,6,red_bull,Red Bull,Austrian,1,239,4
+2024,6,ferrari,Ferrari,Italian,2,187,1
+2024,6,mclaren,McLaren,British,3,124,1
+2024,6,mercedes,Mercedes,German,4,64,0
+2024,6,aston_martin,Aston Martin,British,5,42,0
+2024,6,rb,RB F1 Team,Italian,6,19,0
+2024,6,haas,Haas F1 Team,American,7,7,0
+2024,6,alpine,Alpine F1 Team,French,8,1,0
+2024,6,williams,Williams,British,9,0,0
+2024,6,sauber,Sauber,Swiss,10,0,0
+2024,7,red_bull,Red Bull,Austrian,1,268,5
+2024,7,ferrari,Ferrari,Italian,2,212,1
+2024,7,mclaren,McLaren,British,3,154,1
+2024,7,mercedes,Mercedes,German,4,79,0
+2024,7,aston_martin,Aston Martin,British,5,44,0
+2024,7,rb,RB F1 Team,Italian,6,20,0
+2024,7,haas,Haas F1 Team,American,7,7,0
+2024,7,alpine,Alpine F1 Team,French,8,1,0
+2024,7,williams,Williams,British,9,0,0
+2024,7,sauber,Sauber,Swiss,10,0,0
+2024,8,red_bull,Red Bull,Austrian,1,276,5
+2024,8,ferrari,Ferrari,Italian,2,252,2
+2024,8,mclaren,McLaren,British,3,184,1
+2024,8,mercedes,Mercedes,German,4,96,0
+2024,8,aston_martin,Aston Martin,British,5,44,0
+2024,8,rb,RB F1 Team,Italian,6,24,0
+2024,8,haas,Haas F1 Team,American,7,7,0
+2024,8,williams,Williams,British,8,2,0
+2024,8,alpine,Alpine F1 Team,French,9,2,0
+2024,8,sauber,Sauber,Swiss,10,0,0
+2024,9,red_bull,Red Bull,Austrian,1,301,6
+2024,9,ferrari,Ferrari,Italian,2,252,2
+2024,9,mclaren,McLaren,British,3,212,1
+2024,9,mercedes,Mercedes,German,4,124,0
+2024,9,aston_martin,Aston Martin,British,5,58,0
+2024,9,rb,RB F1 Team,Italian,6,28,0
+2024,9,haas,Haas F1 Team,American,7,7,0
+2024,9,alpine,Alpine F1 Team,French,8,5,0
+2024,9,williams,Williams,British,9,2,0
+2024,9,sauber,Sauber,Swiss,10,0,0
+2024,10,red_bull,Red Bull,Austrian,1,330,7
+2024,10,ferrari,Ferrari,Italian,2,270,2
+2024,10,mclaren,McLaren,British,3,237,1
+2024,10,mercedes,Mercedes,German,4,151,0
+2024,10,aston_martin,Aston Martin,British,5,58,0
+2024,10,rb,RB F1 Team,Italian,6,28,0
+2024,10,alpine,Alpine F1 Team,French,7,8,0
+2024,10,haas,Haas F1 Team,American,8,7,0
+2024,10,williams,Williams,British,9,2,0
+2024,10,sauber,Sauber,Swiss,10,0,0
+2024,11,red_bull,Red Bull,Austrian,1,355,7
+2024,11,ferrari,Ferrari,Italian,2,291,2
+2024,11,mclaren,McLaren,British,3,268,1
+2024,11,mercedes,Mercedes,German,4,196,1
+2024,11,aston_martin,Aston Martin,British,5,58,0
+2024,11,rb,RB F1 Team,Italian,6,30,0
+2024,11,haas,Haas F1 Team,American,7,19,0
+2024,11,alpine,Alpine F1 Team,French,8,9,0
+2024,11,williams,Williams,British,9,2,0
+2024,11,sauber,Sauber,Swiss,10,0,0
+2024,12,red_bull,Red Bull,Austrian,1,373,7
+2024,12,ferrari,Ferrari,Italian,2,302,2
+2024,12,mclaren,McLaren,British,3,295,1
+2024,12,mercedes,Mercedes,German,4,221,2
+2024,12,aston_martin,Aston Martin,British,5,68,0
+2024,12,rb,RB F1 Team,Italian,6,31,0
+2024,12,haas,Haas F1 Team,American,7,27,0
+2024,12,alpine,Alpine F1 Team,French,8,9,0
+2024,12,williams,Williams,British,9,4,0
+2024,12,sauber,Sauber,Swiss,10,0,0
+2024,13,red_bull,Red Bull,Austrian,1,389,7
+2024,13,mclaren,McLaren,British,2,338,2
+2024,13,ferrari,Ferrari,Italian,3,322,2
+2024,13,mercedes,Mercedes,German,4,241,2
+2024,13,aston_martin,Aston Martin,British,5,69,0
+2024,13,rb,RB F1 Team,Italian,6,33,0
+2024,13,haas,Haas F1 Team,American,7,27,0
+2024,13,alpine,Alpine F1 Team,French,8,9,0
+2024,13,williams,Williams,British,9,4,0
+2024,13,sauber,Sauber,Swiss,10,0,0
+2024,14,red_bull,Red Bull,Austrian,1,408,7
+2024,14,mclaren,McLaren,British,2,366,2
+2024,14,ferrari,Ferrari,Italian,3,345,2
+2024,14,mercedes,Mercedes,German,4,266,3
+2024,14,aston_martin,Aston Martin,British,5,73,0
+2024,14,rb,RB F1 Team,Italian,6,34,0
+2024,14,haas,Haas F1 Team,American,7,27,0
+2024,14,alpine,Alpine F1 Team,French,8,11,0
+2024,14,williams,Williams,British,9,4,0
+2024,14,sauber,Sauber,Swiss,10,0,0
+2024,15,red_bull,Red Bull,Austrian,1,434,7
+2024,15,mclaren,McLaren,British,2,404,3
+2024,15,ferrari,Ferrari,Italian,3,370,2
+2024,15,mercedes,Mercedes,German,4,276,3
+2024,15,aston_martin,Aston Martin,British,5,74,0
+2024,15,rb,RB F1 Team,Italian,6,34,0
+2024,15,haas,Haas F1 Team,American,7,27,0
+2024,15,alpine,Alpine F1 Team,French,8,13,0
+2024,15,williams,Williams,British,9,4,0
+2024,15,sauber,Sauber,Swiss,10,0,0
+2024,16,red_bull,Red Bull,Austrian,1,446,7
+2024,16,mclaren,McLaren,British,2,438,3
+2024,16,ferrari,Ferrari,Italian,3,407,3
+2024,16,mercedes,Mercedes,German,4,292,3
+2024,16,aston_martin,Aston Martin,British,5,74,0
+2024,16,rb,RB F1 Team,Italian,6,34,0
+2024,16,haas,Haas F1 Team,American,7,28,0
+2024,16,alpine,Alpine F1 Team,French,8,13,0
+2024,16,williams,Williams,British,9,6,0
+2024,16,sauber,Sauber,Swiss,10,0,0
+2024,17,mclaren,McLaren,British,1,476,4
+2024,17,red_bull,Red Bull,Austrian,2,456,7
+2024,17,ferrari,Ferrari,Italian,3,425,3
+2024,17,mercedes,Mercedes,German,4,309,3
+2024,17,aston_martin,Aston Martin,British,5,82,0
+2024,17,rb,RB F1 Team,Italian,6,34,0
+2024,17,haas,Haas F1 Team,American,7,29,0
+2024,17,williams,Williams,British,8,16,0
+2024,17,alpine,Alpine F1 Team,French,9,13,0
+2024,17,sauber,Sauber,Swiss,10,0,0
+2024,18,mclaren,McLaren,British,1,516,5
+2024,18,red_bull,Red Bull,Austrian,2,475,7
+2024,18,ferrari,Ferrari,Italian,3,441,3
+2024,18,mercedes,Mercedes,German,4,329,3
+2024,18,aston_martin,Aston Martin,British,5,86,0
+2024,18,rb,RB F1 Team,Italian,6,34,0
+2024,18,haas,Haas F1 Team,American,7,31,0
+2024,18,williams,Williams,British,8,16,0
+2024,18,alpine,Alpine F1 Team,French,9,13,0
+2024,18,sauber,Sauber,Swiss,10,0,0
+2024,19,mclaren,McLaren,British,1,544,5
+2024,19,red_bull,Red Bull,Austrian,2,504,7
+2024,19,ferrari,Ferrari,Italian,3,496,4
+2024,19,mercedes,Mercedes,German,4,344,3
+2024,19,aston_martin,Aston Martin,British,5,86,0
+2024,19,haas,Haas F1 Team,American,6,38,0
+2024,19,rb,RB F1 Team,Italian,7,36,0
+2024,19,williams,Williams,British,8,17,0
+2024,19,alpine,Alpine F1 Team,French,9,13,0
+2024,19,sauber,Sauber,Swiss,10,0,0
+2024,20,mclaren,McLaren,British,1,566,5
+2024,20,ferrari,Ferrari,Italian,2,537,5
+2024,20,red_bull,Red Bull,Austrian,3,512,7
+2024,20,mercedes,Mercedes,German,4,366,3
+2024,20,aston_martin,Aston Martin,British,5,86,0
+2024,20,haas,Haas F1 Team,American,6,46,0
+2024,20,rb,RB F1 Team,Italian,7,36,0
+2024,20,williams,Williams,British,8,17,0
+2024,20,alpine,Alpine F1 Team,French,9,14,0
+2024,20,sauber,Sauber,Swiss,10,0,0
+2024,21,mclaren,McLaren,British,1,593,5
+2024,21,ferrari,Ferrari,Italian,2,557,5
+2024,21,red_bull,Red Bull,Austrian,3,544,8
+2024,21,mercedes,Mercedes,German,4,382,3
+2024,21,aston_martin,Aston Martin,British,5,86,0
+2024,21,alpine,Alpine F1 Team,French,6,49,0
+2024,21,haas,Haas F1 Team,American,7,46,0
+2024,21,rb,RB F1 Team,Italian,8,44,0
+2024,21,williams,Williams,British,9,17,0
+2024,21,sauber,Sauber,Swiss,10,0,0
+2024,22,mclaren,McLaren,British,1,608,5
+2024,22,ferrari,Ferrari,Italian,2,584,5
+2024,22,red_bull,Red Bull,Austrian,3,555,8
+2024,22,mercedes,Mercedes,German,4,425,4
+2024,22,aston_martin,Aston Martin,British,5,86,0
+2024,22,haas,Haas F1 Team,American,6,50,0
+2024,22,alpine,Alpine F1 Team,French,7,49,0
+2024,22,rb,RB F1 Team,Italian,8,46,0
+2024,22,williams,Williams,British,9,17,0
+2024,22,sauber,Sauber,Swiss,10,0,0
+2024,23,mclaren,McLaren,British,1,640,5
+2024,23,ferrari,Ferrari,Italian,2,619,5
+2024,23,red_bull,Red Bull,Austrian,3,581,9
+2024,23,mercedes,Mercedes,German,4,446,4
+2024,23,aston_martin,Aston Martin,British,5,92,0
+2024,23,alpine,Alpine F1 Team,French,6,59,0
+2024,23,haas,Haas F1 Team,American,7,54,0
+2024,23,rb,RB F1 Team,Italian,8,46,0
+2024,23,williams,Williams,British,9,17,0
+2024,23,sauber,Sauber,Swiss,10,4,0
+2024,24,mclaren,McLaren,British,1,666,6
+2024,24,ferrari,Ferrari,Italian,2,652,5
+2024,24,red_bull,Red Bull,Austrian,3,589,9
+2024,24,mercedes,Mercedes,German,4,468,4
+2024,24,aston_martin,Aston Martin,British,5,94,0
+2024,24,alpine,Alpine F1 Team,French,6,65,0
+2024,24,haas,Haas F1 Team,American,7,58,0
+2024,24,rb,RB F1 Team,Italian,8,46,0
+2024,24,williams,Williams,British,9,17,0
+2024,24,sauber,Sauber,Swiss,10,4,0
