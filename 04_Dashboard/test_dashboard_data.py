@@ -13,6 +13,7 @@ from dashboard_data import (
     build_insights,
     calculate_kpis,
     dnf_by_circuit,
+    filter_standing_progression,
     load_dashboard_data,
     strategy_finish_by_circuit,
     strategy_finish_comparison,
@@ -96,6 +97,26 @@ class DashboardDataTests(unittest.TestCase):
         insights = build_insights(self.races.iloc[:1], self.pits.iloc[:1])
         self.assertGreaterEqual(len(insights), 5)
 
+    def test_standing_progression_filters_without_summing_snapshots(self) -> None:
+        standings = pd.DataFrame(
+            {
+                "season_year": [2024, 2024, 2024, 2024],
+                "round_no": [1, 2, 1, 2],
+                "driver_name": ["One", "One", "Two", "Two"],
+                "championship_position": [2, 1, 1, 2],
+                "championship_points": [18.0, 43.0, 25.0, 37.0],
+                "championship_wins": [0, 1, 1, 1],
+            }
+        )
+        result = filter_standing_progression(standings, "Driver", 2024, ["One"])
+        self.assertEqual(result["round_no"].tolist(), [1, 2])
+        self.assertEqual(result["championship_points"].tolist(), [18.0, 43.0])
+        self.assertNotIn("points_sum", result.columns)
+
+    def test_standing_progression_rejects_unknown_entity_type(self) -> None:
+        with self.assertRaises(ValueError):
+            filter_standing_progression(pd.DataFrame(), "Team", 2024)
+
     def test_loader_queries_current_warehouse_schema(self) -> None:
         project_root = Path(__file__).resolve().parents[1]
         ddl = (project_root / "03_Data_Warehouse" / "create_tables.sql").read_text(
@@ -154,14 +175,30 @@ class DashboardDataTests(unittest.TestCase):
                     "stint_length_laps, race_progress_pct) "
                     "VALUES (1, 20240302, 1, 1, 1, 1, 1, 1, 1, 20, 21.5, TRUE, 0, 20, 35.1)"
                 )
+                connection.execute(
+                    "INSERT INTO fact_driver_standing_snapshot "
+                    "(driver_standing_snapshot_key, date_key, race_key, driver_key, "
+                    "championship_position, championship_points, championship_wins) "
+                    "VALUES (1, 20240302, 1, 1, 1, 25, 1)"
+                )
+                connection.execute(
+                    "INSERT INTO fact_constructor_standing_snapshot "
+                    "(constructor_standing_snapshot_key, date_key, race_key, constructor_key, "
+                    "championship_position, championship_points, championship_wins) "
+                    "VALUES (1, 20240302, 1, 1, 1, 25, 1)"
+                )
             finally:
                 connection.close()
 
-            race_rows, pit_rows = load_dashboard_data(database)
+            race_rows, pit_rows, driver_rows, constructor_rows = load_dashboard_data(database)
             self.assertEqual(race_rows.loc[0, "constructor_name"], "Team One")
             self.assertEqual(race_rows.loc[0, "points"], 25.0)
             self.assertEqual(pit_rows.loc[0, "compound"], "MEDIUM")
             self.assertEqual(pit_rows.loc[0, "pit_duration_sec"], 21.5)
+            self.assertEqual(driver_rows.loc[0, "driver_name"], "Driver One")
+            self.assertEqual(driver_rows.loc[0, "championship_points"], 25.0)
+            self.assertEqual(constructor_rows.loc[0, "constructor_name"], "Team One")
+            self.assertEqual(constructor_rows.loc[0, "source_name"], "Ergast API")
 
 
 if __name__ == "__main__":

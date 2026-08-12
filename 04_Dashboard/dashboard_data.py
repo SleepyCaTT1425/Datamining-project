@@ -90,8 +90,53 @@ JOIN dim_weather AS w USING (weather_key)
 """
 
 
-def load_dashboard_data(database_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load the two bounded fact datasets with their conformed dimensions."""
+DRIVER_STANDING_SQL = """
+SELECT
+    f.driver_standing_snapshot_key,
+    f.race_key,
+    f.driver_key,
+    r.season_year,
+    r.round_no,
+    r.race_name,
+    d.full_name AS driver_name,
+    f.championship_position,
+    CAST(f.championship_points AS DOUBLE) AS championship_points,
+    f.championship_wins,
+    'Ergast API' AS source_name
+FROM fact_driver_standing_snapshot AS f
+JOIN dim_race AS r USING (race_key)
+JOIN dim_driver AS d USING (driver_key)
+"""
+
+
+CONSTRUCTOR_STANDING_SQL = """
+SELECT
+    f.constructor_standing_snapshot_key,
+    f.race_key,
+    f.constructor_key,
+    r.season_year,
+    r.round_no,
+    r.race_name,
+    c.constructor_name,
+    c.team_lineage_name,
+    f.championship_position,
+    CAST(f.championship_points AS DOUBLE) AS championship_points,
+    f.championship_wins,
+    'Ergast API' AS source_name
+FROM fact_constructor_standing_snapshot AS f
+JOIN dim_race AS r USING (race_key)
+JOIN dim_constructor AS c USING (constructor_key)
+"""
+
+
+def load_dashboard_data(
+    database_path: Path,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load dashboard facts with conformed dimensions and source lineage.
+
+    Standing facts contain cumulative snapshots. Callers must select a round or
+    plot the snapshot series; they must not sum championship points across rounds.
+    """
     if not database_path.is_file():
         raise FileNotFoundError(f"Data warehouse not found: {database_path}")
 
@@ -99,9 +144,51 @@ def load_dashboard_data(database_path: Path) -> tuple[pd.DataFrame, pd.DataFrame
     try:
         race_results = connection.execute(RACE_RESULT_SQL).fetchdf()
         pit_stops = connection.execute(PIT_STOP_SQL).fetchdf()
+        driver_standings = connection.execute(DRIVER_STANDING_SQL).fetchdf()
+        constructor_standings = connection.execute(CONSTRUCTOR_STANDING_SQL).fetchdf()
     finally:
         connection.close()
-    return race_results, pit_stops
+    return race_results, pit_stops, driver_standings, constructor_standings
+
+
+def filter_standing_progression(
+    standings: pd.DataFrame,
+    entity_type: str,
+    season_year: int,
+    entities: Iterable[str] = (),
+) -> pd.DataFrame:
+    """Return one season's cumulative standings snapshots for selected entities.
+
+    ``championship_points`` and ``championship_wins`` are already cumulative at
+    each round. This helper only filters and sorts rows; it intentionally never
+    aggregates or sums across rounds.
+    """
+    entity_column = {
+        "Driver": "driver_name",
+        "Constructor": "constructor_name",
+    }.get(entity_type)
+    if entity_column is None:
+        raise ValueError("entity_type must be 'Driver' or 'Constructor'")
+
+    required = {
+        "season_year",
+        "round_no",
+        entity_column,
+        "championship_position",
+        "championship_points",
+        "championship_wins",
+    }
+    missing = required.difference(standings.columns)
+    if missing:
+        raise ValueError(f"Standing data is missing columns: {sorted(missing)}")
+
+    filtered = standings[standings["season_year"].eq(season_year)].copy()
+    selected = list(entities)
+    if selected:
+        filtered = filtered[filtered[entity_column].isin(selected)]
+    return filtered.sort_values([entity_column, "round_no"], kind="stable").reset_index(
+        drop=True
+    )
 
 
 def apply_filters(

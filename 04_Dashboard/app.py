@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+import altair as alt
 import duckdb
 import pandas as pd
 import plotly.express as px
@@ -15,6 +16,7 @@ from dashboard_data import (
     calculate_kpis,
     dnf_by_circuit,
     driver_positions_gained,
+    filter_standing_progression,
     load_dashboard_data,
     pit_time_by_team_season,
     strategy_finish_by_circuit,
@@ -65,7 +67,7 @@ st.markdown(
 @st.cache_data(show_spinner=False)
 def cached_dashboard_data(
     database_path: str, database_modified_ns: int
-) -> tuple[pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Cache deterministic warehouse reads and invalidate after ETL rewrites the DB."""
     del database_modified_ns
     return load_dashboard_data(Path(database_path))
@@ -103,7 +105,7 @@ if not DATABASE_PATH.is_file():
 
 try:
     with st.spinner("กำลังอ่านข้อมูลจาก Data Warehouse..."):
-        race_data, pit_data = cached_dashboard_data(
+        race_data, pit_data, driver_standings, constructor_standings = cached_dashboard_data(
             str(DATABASE_PATH), DATABASE_PATH.stat().st_mtime_ns
         )
 except (duckdb.Error, OSError, ValueError) as error:
@@ -242,6 +244,108 @@ with right:
         )
         fig.update_xaxes(dtick=1)
         render_plot(fig, "pit-time-trend")
+
+st.divider()
+chart_title(
+    "ข้อมูล snapshot จาก Ergast API แสดงอันดับ คะแนน และจำนวนชัยชนะสะสมหลังจบแต่ละรอบ ห้ามนำค่าจากหลายรอบมาบวกกัน",
+    "Championship standings progression by round",
+)
+
+standing_kind = st.segmented_control(
+    "Standing type",
+    options=["Driver", "Constructor"],
+    default="Driver",
+    key="standing-kind",
+)
+standing_data = (
+    driver_standings if standing_kind == "Driver" else constructor_standings
+)
+if standing_data.empty:
+    st.info("No Ergast standings snapshots are available in the warehouse.")
+else:
+    standing_seasons = sorted(standing_data["season_year"].dropna().unique())
+    standing_season = st.selectbox(
+        "Season for championship snapshots",
+        options=standing_seasons,
+        index=len(standing_seasons) - 1,
+        format_func=lambda value: str(int(value)),
+        key="standing-season",
+    )
+    standing_entity_column = (
+        "driver_name" if standing_kind == "Driver" else "constructor_name"
+    )
+    selected_season_data = standing_data[
+        standing_data["season_year"].eq(standing_season)
+    ]
+    entity_options = sorted(
+        selected_season_data[standing_entity_column].dropna().unique()
+    )
+    final_round = selected_season_data["round_no"].max()
+    default_entities = (
+        selected_season_data[selected_season_data["round_no"].eq(final_round)]
+        .sort_values("championship_position")[standing_entity_column]
+        .dropna()
+        .head(5)
+        .tolist()
+    )
+    selected_entities = st.multiselect(
+        f"{standing_kind}s to show",
+        options=entity_options,
+        default=default_entities,
+        placeholder=f"Select {standing_kind.lower()}s (default: top five)",
+        key="standing-entities",
+    )
+    standing_metric = st.segmented_control(
+        "Snapshot measure",
+        options=["Championship position", "Championship points", "Championship wins"],
+        default="Championship position",
+        key="standing-metric",
+    )
+    progression = filter_standing_progression(
+        standing_data, standing_kind, standing_season, selected_entities
+    )
+    metric_column = {
+        "Championship position": "championship_position",
+        "Championship points": "championship_points",
+        "Championship wins": "championship_wins",
+    }[standing_metric]
+    if progression.empty:
+        st.info("No standings snapshots match the selected season and entities.")
+    else:
+        y_scale = (
+            alt.Scale(reverse=True)
+            if metric_column == "championship_position"
+            else alt.Scale()
+        )
+        standings_chart = (
+            alt.Chart(progression)
+            .mark_line(point=True)
+            .encode(
+                x=alt.X("round_no:Q", title="Round", axis=alt.Axis(tickMinStep=1)),
+                y=alt.Y(
+                    f"{metric_column}:Q",
+                    title=standing_metric,
+                    scale=y_scale,
+                ),
+                color=alt.Color(f"{standing_entity_column}:N", title=standing_kind),
+                tooltip=[
+                    alt.Tooltip(f"{standing_entity_column}:N", title=standing_kind),
+                    alt.Tooltip("round_no:Q", title="Round"),
+                    alt.Tooltip("race_name:N", title="Race"),
+                    alt.Tooltip("championship_position:Q", title="Position"),
+                    alt.Tooltip("championship_points:Q", title="Points", format=".2f"),
+                    alt.Tooltip("championship_wins:Q", title="Wins"),
+                    alt.Tooltip("source_name:N", title="Source"),
+                ],
+            )
+            .properties(height=380)
+            .interactive()
+        )
+        st.altair_chart(standings_chart, width="stretch")
+        st.caption(
+            "Each point is the Ergast cumulative championship snapshot after that round; "
+            "points and wins are not summed across rounds."
+        )
 
 left, right = st.columns(2)
 with left:

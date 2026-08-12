@@ -326,11 +326,11 @@ Tables ถูกสร้างเป็น temporary DuckDB แล้ว replac
 | Multi-source coverage | Ergast/OpenF1 match and use rates | PASS |
 | Overall | 82/82 checks | PASS |
 
-Automated Python tests ผ่าน 12/12 tests และครอบคลุม Ergast enrichment/scope, standings grains, OpenF1 pit reconciliation, duration fallback, semantic separation ของ stationary time, dashboard metrics, filters และ query helpers
+Automated Python tests ผ่าน 14/14 tests และครอบคลุม Ergast enrichment/scope, standings grains, OpenF1 pit reconciliation, duration fallback, semantic separation ของ stationary time, dashboard metrics, filters และ query helpers
 
 ## 7. Interactive Dashboard
 
-Dashboard พัฒนาด้วย Streamlit + Plotly และ query DuckDB โดยตรง
+Dashboard พัฒนาด้วย Streamlit + Plotly + Altair และ query DuckDB โดยตรง
 
 Live URL: https://sleepycatt1425-datamining-project-dashboardapp.streamlit.app/
 
@@ -350,6 +350,7 @@ Live URL: https://sleepycatt1425-datamining-project-dashboardapp.streamlit.app/
 | Tyre and Weather Strategy | BQ4 grouped comparison | season/team/driver/circuit filters |
 | Positions Gained by Driver | BQ5 driver comparison | driver and season filters |
 | Pit Strategy vs Finish Position | BQ6 strategy comparison by circuit | circuit and global filters |
+| Championship Standings Progression by Round | Ergast driver/constructor championship snapshot progression | standing type, season, entities, and snapshot measure |
 
 ### 7.3 Interactive Controls
 
@@ -357,7 +358,16 @@ Live URL: https://sleepycatt1425-datamining-project-dashboardapp.streamlit.app/
 - constructor multiselect
 - driver multiselect
 - circuit multiselect
+- standing type selector (Driver or Constructor)
+- standings season selector
+- standings entity multiselect
+- snapshot measure selector (Position, Points, or Wins)
 - CSV download of filtered constructor-points summary
+
+The standings visualization reads the Ergast periodic-snapshot fact tables. Each
+point represents the cumulative championship position, points, or wins after a
+specific round; it is plotted by round and is not summed across rounds. The
+position axis is reversed so championship position 1 appears at the top.
 
 Dashboard สร้าง insight/recommendation อย่างน้อย 5 ข้อตาม active filters และมี sample thresholds/fallback warnings เพื่อไม่สรุปจากกลุ่มข้อมูลที่เล็กเกินไป
 
@@ -375,7 +385,7 @@ Dashboard สร้าง insight/recommendation อย่างน้อย 5 �
 
 ## 9. Generative AI Usage and Verification
 
-AI Usage Log บันทึก 5 prompts สำคัญ พร้อมคำแนะนำ สิ่งที่นำไปใช้/แก้ไข และวิธีตรวจสอบ
+AI Usage Log บันทึก 6 prompts สำคัญ พร้อมคำแนะนำ สิ่งที่นำไปใช้/แก้ไข และวิธีตรวจสอบ
 
 | Prompt | งานที่ AI ช่วย | การตรวจสอบ |
 |---|---|---|
@@ -383,7 +393,8 @@ AI Usage Log บันทึก 5 prompts สำคัญ พร้อมคำ�
 | Deployment preparation | track database/dependencies และ deployment coordinates | checksum, Git status, dashboard tests |
 | Ergast lineage repair | race verification และ periodic snapshot facts | red-green tests, row/grain/FK checks |
 | OpenF1 pit integration | cross-source duration reconciliation | 1,472/1,480 matches, delta tolerance, grain checks |
-| Luna review | review schema drift tests และ null-safe validation | 12 tests, 82 checks และ regenerated artifacts |
+| Luna review | review schema drift tests และ null-safe validation | 14 tests, 82 checks และ regenerated artifacts |
+| Luna High standings integration | load Ergast standings facts และเพิ่ม progression chart | 14 tests, warehouse row counts, and Streamlit AppTest |
 
 AI output ไม่ถูกถือว่าเป็นหลักฐานด้วยตัวเอง ข้อเสนอที่เกี่ยวกับข้อมูลถูกตรวจด้วย source metadata, row counts, explicit formulas, database validation, regression tests และ dashboard runtime tests
 

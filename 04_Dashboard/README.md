@@ -34,10 +34,10 @@ Local URL: `http://localhost:8501`
 | Requirement | Implementation | สถานะ |
 |---|---|:---:|
 | Headline measures ≥3 | Total Points, DNF Rate, Average Valid Pit Stop | ✓ |
-| Charts ≥5 | 6 Plotly charts | ✓ |
+| Charts ≥5 | 6 Plotly charts + 1 Altair standings chart | ✓ |
 | Time analysis ≥1 | points by season และ pit performance by season | ✓ |
 | Comparison chart ≥1 | teams, circuits, drivers, tyres และ pit strategies | ✓ |
-| Interactive controls ≥2 | season range, constructor, driver, circuit | ✓ |
+| Interactive controls ≥2 | season range, constructor, driver, circuit, standing type, season, entities, metric | ✓ |
 | Insights/recommendations ≥5 | filter-aware generator รับประกันอย่างน้อย 5 ข้อ | ✓ |
 
 ## Business Question to Chart Mapping
@@ -94,6 +94,16 @@ Local URL: `http://localhost:8501`
 | Dependencies | root `requirements.txt` |
 
 เมื่อ push เข้า `main` Streamlit จะ redeploy จาก source และ database snapshot ที่ track อยู่ใน GitHub
+
+## Ergast championship snapshots
+
+The dashboard also reads `fact_driver_standing_snapshot` and
+`fact_constructor_standing_snapshot` from the warehouse. The **Championship
+standings progression by round** section lets users switch between Driver and
+Constructor, choose a season and entities, and choose Position, Points, or Wins.
+These are cumulative Ergast snapshots after each round, so the visualization
+plots each snapshot and never sums points or wins across rounds. Position uses a
+reversed ranking axis so P1 appears at the top.
 
 ## Test
 
