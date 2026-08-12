@@ -26,7 +26,7 @@ Local URL: `http://localhost:8501`
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `app.py` | Streamlit layout, controls, KPI cards, charts และ insight rendering |
-| `dashboard_data.py` | DuckDB queries, filtering, metric calculations และ insight builders |
+| `dashboard_queries.py` | DuckDB queries, filtering, metric calculations และ insight builders |
 | `test_dashboard_data.py` | tests สำหรับ query helpers, metrics, filters และ business logic |
 
 ## Dashboard Requirements Coverage
@@ -111,4 +111,4 @@ reversed ranking axis so P1 appears at the top.
 python -m pytest -q
 ```
 
-ผลล่าสุด: 12/12 repository tests ผ่าน โดยครอบคลุม query, filter, metric และ insight helpers ส่วน UI runtime ควร smoke-test จาก live app หลัง deployment ทุกครั้ง
+ผลล่าสุด: 15/15 repository tests ผ่าน โดยครอบคลุม query, filter, metric และ insight helpers ส่วน UI runtime ควร smoke-test จาก live app หลัง deployment ทุกครั้ง

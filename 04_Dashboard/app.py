@@ -10,7 +10,7 @@ import duckdb
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from dashboard_data import (
+from dashboard_queries import (
     apply_filters,
     build_insights,
     calculate_kpis,

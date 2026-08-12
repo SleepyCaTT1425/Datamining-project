@@ -5,7 +5,7 @@
 - Date: 2026-08-12
 - Prompt: Extend the Streamlit dashboard so the Ergast driver and constructor cumulative-standing facts are visible and interactive.
 - AI suggestion: Load both snapshot facts with dimension joins and source labels; add a season/entity/metric progression chart; never sum cumulative snapshots across rounds; reverse the position axis so P1 is shown at the top.
-- Used or edited by group: Updated `04_Dashboard/dashboard_data.py`, `04_Dashboard/app.py`, dashboard tests, and the dashboard README. The chart supports Driver/Constructor, season, entity, and Position/Points/Wins selections.
+- Used or edited by group: Updated `04_Dashboard/dashboard_queries.py`, `04_Dashboard/app.py`, dashboard tests, and the dashboard README. The chart supports Driver/Constructor, season, entity, and Position/Points/Wins selections.
 - Verification: Dashboard unit tests passed 8/8, warehouse loader returned 10,079 race rows, 11,371 pit rows, 981 driver snapshots, and 460 constructor snapshots; one-off Streamlit AppTest completed with zero runtime exceptions.
 
 ## Prompt 1 — Streamlit Dashboard Implementation

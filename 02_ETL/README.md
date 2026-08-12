@@ -111,7 +111,7 @@ Pipeline สร้างฐานข้อมูลใน temporary file ก่�
 | Check group | ผล |
 |---|---:|
 | Warehouse checks | 82/82 PASS |
-| Python tests | 12/12 PASS |
+| Python tests | 15/15 PASS |
 | Race fact rows | 10,079 |
 | Pit-stop fact rows | 11,371 |
 | Ergast driver snapshots | 981 |

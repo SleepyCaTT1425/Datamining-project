@@ -4,7 +4,7 @@
 
 โครงการนี้สร้างกระบวนการ Data Analytics แบบครบวงจรจากข้อมูล Formula 1 สามแหล่ง ได้แก่ Formula 1 CSV, Ergast/Jolpica API และ OpenF1 API ข้อมูลถูกเก็บเป็น raw evidence, profile ปัญหาคุณภาพ, flatten เป็น staging, clean และ integrate ก่อนโหลดเข้า DuckDB Star Schema แล้วนำเสนอผ่าน Interactive Streamlit Dashboard
 
-Warehouse ครอบคลุมผลการแข่งขันปี 2000–2024 จำนวน 10,079 race-result rows และ pit stops จำนวน 11,371 rows พร้อม standings snapshots จาก Ergast API และ tyre/weather enrichment จาก OpenF1 API แบบจำกัดช่วงปี 2023–2024 โครงสร้างปลายทางมี 4 fact tables, 8 dimension tables และผ่าน automated warehouse validation 82/82 checks รวมถึง Python tests 12/12 tests
+Warehouse ครอบคลุมผลการแข่งขันปี 2000–2024 จำนวน 10,079 race-result rows และ pit stops จำนวน 11,371 rows พร้อม standings snapshots จาก Ergast API และ tyre/weather enrichment จาก OpenF1 API แบบจำกัดช่วงปี 2023–2024 โครงสร้างปลายทางมี 4 fact tables, 8 dimension tables และผ่าน automated warehouse validation 82/82 checks รวมถึง Python tests 15/15 tests
 
 การรวมหลายแหล่งไม่ได้ทำเพียงวางไฟล์ไว้ร่วมกัน: Ergast races ถูกใช้ตรวจสอบ 46 races, Ergast standings ถูกสร้างเป็น periodic snapshot facts 981 และ 460 rows ส่วน OpenF1 pit stops เชื่อมกับ canonical pit fact ได้ 1,472 จาก 1,480 rows โดย matched durations ทั้งหมดต่างกันไม่เกิน 100 ms และไม่เปลี่ยน grain หรือจำนวนแถวของ fact เดิม
 
@@ -326,7 +326,7 @@ Tables ถูกสร้างเป็น temporary DuckDB แล้ว replac
 | Multi-source coverage | Ergast/OpenF1 match and use rates | PASS |
 | Overall | 82/82 checks | PASS |
 
-Automated Python tests ผ่าน 14/14 tests และครอบคลุม Ergast enrichment/scope, standings grains, OpenF1 pit reconciliation, duration fallback, semantic separation ของ stationary time, dashboard metrics, filters และ query helpers
+Automated Python tests ผ่าน 15/15 tests และครอบคลุม Ergast enrichment/scope, standings grains, OpenF1 pit reconciliation, duration fallback, semantic separation ของ stationary time, dashboard metrics, filters และ query helpers
 
 ## 7. Interactive Dashboard
 
@@ -394,7 +394,7 @@ AI Usage Log บันทึก 6 prompts สำคัญ พร้อมคำ�
 | Ergast lineage repair | race verification และ periodic snapshot facts | red-green tests, row/grain/FK checks |
 | OpenF1 pit integration | cross-source duration reconciliation | 1,472/1,480 matches, delta tolerance, grain checks |
 | Luna review | review schema drift tests และ null-safe validation | 14 tests, 82 checks และ regenerated artifacts |
-| Luna High standings integration | load Ergast standings facts และเพิ่ม progression chart | 14 tests, warehouse row counts, and Streamlit AppTest |
+| Luna High standings integration | load Ergast standings facts, rename the dashboard query module, and add the progression chart | 15 tests, warehouse row counts, and Streamlit AppTest |
 
 AI output ไม่ถูกถือว่าเป็นหลักฐานด้วยตัวเอง ข้อเสนอที่เกี่ยวกับข้อมูลถูกตรวจด้วย source metadata, row counts, explicit formulas, database validation, regression tests และ dashboard runtime tests
 

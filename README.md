@@ -77,7 +77,7 @@ python -m streamlit run 04_Dashboard/app.py
 | Fact tables | 4 |
 | Dimension tables | 8 |
 | Warehouse validation | 82/82 PASS |
-| Automated tests | 12/12 PASS |
+| Automated tests | 15/15 PASS |
 | OpenF1 race matches | 46 |
 | OpenF1 pit-stop matches | 1,472/1,480 |
 | Ergast race verifications | 46/46 |

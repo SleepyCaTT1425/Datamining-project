@@ -8,7 +8,7 @@ from pathlib import Path
 
 import duckdb
 import pandas as pd
-from dashboard_data import (
+from dashboard_queries import (
     apply_filters,
     build_insights,
     calculate_kpis,
@@ -65,6 +65,11 @@ class DashboardDataTests(unittest.TestCase):
             circuits=["Y"],
         )
         self.assertEqual(filtered["race_result_key"].tolist(), [3])
+
+    def test_dashboard_queries_is_the_deployable_import_boundary(self) -> None:
+        """Catch a deployment mixing app.py with an obsolete query module."""
+        self.assertTrue(callable(filter_standing_progression))
+        self.assertFalse(Path(__file__).with_name("dashboard_data.py").exists())
 
     def test_kpis_use_valid_pit_stops_only(self) -> None:
         kpis = calculate_kpis(self.races, self.pits)
