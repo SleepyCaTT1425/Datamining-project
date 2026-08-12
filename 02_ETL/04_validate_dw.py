@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[1]
 WAREHOUSE = ROOT / "03_Data_Warehouse"
 DEFAULT_DB = WAREHOUSE / "f1_dw.duckdb"
 DEFAULT_REPORT = WAREHOUSE / "validation_report.md"
-SUMMARY_PATH = WAREHOUSE / "etl_run_summary.json"
 
 EXPECTED_TABLES = {
     "dim_date": "date_key", "dim_driver": "driver_key", "dim_constructor": "constructor_key",
@@ -56,6 +55,10 @@ def scalar(connection, query: str):
     return connection.execute(query).fetchone()[0]
 
 
+def summary_path_for_database(database_path: Path) -> Path:
+    return database_path.with_name("etl_run_summary.json")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate Formula 1 DuckDB warehouse")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
@@ -64,7 +67,8 @@ def main() -> None:
     if not args.db.exists():
         parser.error(f"Database not found: {args.db}")
 
-    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8")) if SUMMARY_PATH.exists() else {}
+    summary_path = summary_path_for_database(args.db)
+    summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
     checks: list[dict] = []
 
     def check(name: str, actual, expected, detail: str = ""):

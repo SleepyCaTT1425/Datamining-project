@@ -139,3 +139,65 @@ def test_openf1_stationary_stop_duration_is_not_used_as_pit_lane_time() -> None:
 
     with pytest.raises(ValueError, match="pit_duration nor lane_duration"):
         etl.openf1_pit_lane_duration(frame)
+
+
+def test_status_grouping_keeps_common_mechanical_failures_out_of_other() -> None:
+    etl = load_etl_module()
+
+    for status in [
+        "Tyre",
+        "Steering",
+        "Electronics",
+        "Exhaust",
+        "Rear wing",
+        "Battery",
+        "ERS",
+        "Front wing",
+        "Pneumatics",
+        "Undertray",
+        "Vibrations",
+        "Technical",
+    ]:
+        group, is_finished, is_mechanical = etl.status_attributes(status)
+        assert group == "Mechanical"
+        assert not is_finished
+        assert is_mechanical
+
+
+def test_non_start_statuses_are_not_race_dnfs() -> None:
+    etl = load_etl_module()
+
+    assert not etl.is_race_dnf("Did not qualify", "Other")
+    assert not etl.is_race_dnf("Withdrew", "Other")
+    assert etl.is_race_dnf("Engine", "Mechanical")
+
+
+def test_constructor_era_sequence_is_ordered_within_lineage() -> None:
+    etl = load_etl_module()
+    sources = etl.load_sources(2000, 2024)
+    openf1_race_map = etl.build_openf1_race_map(sources)
+    ergast_race_map = etl.build_ergast_race_map(sources)
+    dimensions, _ = etl.build_dimensions(
+        sources, openf1_race_map, ergast_race_map
+    )
+
+    junior_team = (
+        dimensions["dim_constructor"]
+        .query("team_lineage_name == 'Red Bull Junior Team'")
+        .sort_values("era_start_year")
+    )
+
+    assert junior_team["constructor_name"].tolist() == [
+        "Minardi",
+        "Toro Rosso",
+        "AlphaTauri",
+        "RB F1 Team",
+    ]
+    assert junior_team["era_seq"].tolist() == [1, 2, 3, 4]
+
+
+def test_summary_path_follows_database_argument(tmp_path: Path) -> None:
+    etl = load_etl_module()
+    custom_db = tmp_path / "custom.duckdb"
+
+    assert etl.summary_path_for_database(custom_db) == tmp_path / "etl_run_summary.json"

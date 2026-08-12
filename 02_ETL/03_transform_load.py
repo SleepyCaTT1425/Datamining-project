@@ -88,8 +88,15 @@ MECHANICAL_WORDS = {
     "engine", "gearbox", "transmission", "clutch", "hydraulics", "electrical",
     "radiator", "suspension", "brakes", "differential", "overheating", "mechanical",
     "fuel", "oil", "water", "power", "driveshaft", "wheel", "throttle", "turbo",
+    "tyre", "steering", "electronics", "exhaust", "rear wing", "battery", "ers",
+    "front wing", "pneumatics", "undertray", "vibrations", "technical", "drivetrain",
+    "ignition", "alternator", "injection", "distributor", "cv joint", "spark plugs",
+    "axle", "magneto", "supercharger", "brake duct", "cooling system", "track rod",
+    "broken wing", "heat shield fire", "chassis", "halfshaft", "crankshaft", "stalled",
+    "fire", "launch control", "driver seat", "seat",
 }
 ACCIDENT_WORDS = {"accident", "collision", "spun", "damage", "puncture", "debris"}
+NON_START_STATUSES = {"did not qualify", "did not prequalify", "107% rule", "withdrew"}
 
 
 def normalize_text(value):
@@ -107,6 +114,10 @@ def read_stage(name: str) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"Missing staging file: {path}")
     return pd.read_csv(path, low_memory=False)
+
+
+def summary_path_for_database(database_path: Path) -> Path:
+    return database_path.with_name("etl_run_summary.json")
 
 
 def nullable_int(series: pd.Series) -> pd.Series:
@@ -190,6 +201,13 @@ def status_attributes(status_text: str) -> tuple[str, bool, bool]:
     if any(word in text_value for word in MECHANICAL_WORDS):
         return "Mechanical", False, True
     return "Other", False, False
+
+
+def is_race_dnf(status_text: str, status_group: str) -> bool:
+    text_value = (status_text or "").lower()
+    if text_value in NON_START_STATUSES:
+        return False
+    return status_group not in {"Finished", "Lapped"}
 
 
 def load_sources(scope_from: int, scope_to: int) -> dict[str, pd.DataFrame]:
@@ -390,6 +408,10 @@ def build_dimensions(
         lambda row: LINEAGES.get(row["constructorRef"], normalize_text(row["name"])), axis=1
     )
     lineage_keys = {name: i + 1 for i, name in enumerate(sorted(constructors["lineage"].unique()))}
+    constructors = constructors.sort_values(
+        ["lineage", "min", "max", "constructorId"]
+    ).reset_index(drop=True)
+    constructors["era_seq"] = constructors.groupby("lineage").cumcount() + 1
     constructors = constructors.sort_values("constructorId").reset_index(drop=True)
     dim_constructor = pd.DataFrame({
         "constructor_key": range(1, len(constructors) + 1),
@@ -397,7 +419,7 @@ def build_dimensions(
         "constructor_name": constructors["name"].map(normalize_text),
         "team_lineage_key": constructors["lineage"].map(lineage_keys),
         "team_lineage_name": constructors["lineage"],
-        "era_seq": 1,
+        "era_seq": constructors["era_seq"],
         "era_start_year": constructors["min"].astype(int),
         "era_end_year": constructors["max"].astype(int),
         "nationality": constructors["nationality"].map(normalize_text),
@@ -484,7 +506,7 @@ def build_facts(sources, dims, race_map, weather_by_session):
     driver_lookup = dims["dim_driver"][["driver_id", "driver_key", "driver_code"]]
     constructor_lookup = dims["dim_constructor"][["constructor_id", "constructor_key"]]
     circuit_lookup = dims["dim_circuit"][["circuit_id", "circuit_key"]]
-    status_lookup = dims["dim_status"][["status_id", "status_key", "status_group"]]
+    status_lookup = dims["dim_status"][["status_id", "status_key", "status_text", "status_group"]]
 
     fact = results.merge(races, on="raceId", how="left", validate="many_to_one")
     fact = fact.merge(race_lookup, left_on="raceId", right_on="race_id", validate="many_to_one")
@@ -509,7 +531,10 @@ def build_facts(sources, dims, race_map, weather_by_session):
     fact["is_win"] = fact["position"].eq(1)
     fact["is_podium"] = fact["position"].between(1, 3)
     fact["is_points_finish"] = fact["points"].fillna(0).gt(0)
-    fact["is_dnf"] = ~fact["status_group"].isin(["Finished", "Lapped"])
+    fact["is_dnf"] = fact.apply(
+        lambda row: is_race_dnf(row["status_text"], row["status_group"]),
+        axis=1,
+    )
     fact = fact.sort_values("resultId").reset_index(drop=True)
     fact_race_result = pd.DataFrame({
         "race_result_key": range(1, len(fact) + 1), "result_id": fact["resultId"].astype(int),
@@ -802,7 +827,8 @@ def main() -> None:
         ),
         "ergast_races_verified": int(ergast_race_map["ergast_verified"].sum()),
     }
-    SUMMARY_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    summary_path = summary_path_for_database(args.db)
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\nLoaded:")
     for name, count in table_rows.items():
         print(f"  {name:<22} {count:>8,}")
@@ -813,7 +839,8 @@ def main() -> None:
         f"({openf1_pit_stops_verified} verified)"
     )
     print(f"Ergast race verifications: {summary['ergast_races_verified']}")
-    print(f"Summary: {SUMMARY_PATH.relative_to(ROOT)}")
+    summary_display = summary_path.relative_to(ROOT) if summary_path.is_relative_to(ROOT) else summary_path
+    print(f"Summary: {summary_display}")
 
 
 if __name__ == "__main__":
